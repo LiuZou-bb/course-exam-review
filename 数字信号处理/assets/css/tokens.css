@@ -1,0 +1,177 @@
+/* ==========================================================================
+   tokens.css — 亮色/深色主题变量令牌、Reset、基础排版与通用工具类
+   ========================================================================== */
+
+:root,
+html[data-theme="light"] {
+  --bg-page: #F6F8FB;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EEF3F9;
+  --bg-hover: #E5EDF7;
+  --text-primary: #172233;
+  --text-secondary: #526075;
+  --text-muted: #7B899F;
+  --accent-primary: #1D5FD6;
+  --accent-primary-hover: #174DB0;
+  --accent-soft: #EBF2FF;
+  --border-default: #DCE3EE;
+  --border-strong: #C5D1E3;
+
+  --color-danger: #C92A2A;
+  --color-danger-bg: #FFF1F1;
+  --color-danger-border: #F5B7B7;
+
+  --color-warning: #B45309;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FCD34D;
+
+  --color-success: #15803D;
+  --color-success-bg: #ECFDF3;
+  --color-success-border: #86EFAC;
+
+  --color-info: #0369A1;
+  --color-info-bg: #F0F9FF;
+
+  --shadow-sm: 0 1px 2px rgba(23, 34, 51, 0.06);
+  --shadow-md: 0 6px 18px rgba(23, 34, 51, 0.08);
+  --shadow-lg: 0 16px 40px rgba(15, 20, 29, 0.16);
+
+  --svg-axis: #526075;
+  --svg-grid: #DCE3EE;
+  --svg-primary: #1D5FD6;
+  --svg-secondary: #0F766E;
+  --svg-danger: #C92A2A;
+  --svg-warning: #D97706;
+  --svg-roc: rgba(29, 95, 214, 0.14);
+  --svg-roc-alt: rgba(217, 119, 6, 0.14);
+  --svg-label: #172233;
+  --svg-halo: #FFFFFF;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --topbar-h: 56px;
+  --sidebar-w: 260px;
+
+  --font-sans: "PingFang SC", "Microsoft YaHei UI", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, monospace;
+}
+
+html[data-theme="dark"] {
+  --bg-page: #0F141D;
+  --bg-surface: #171F2C;
+  --bg-subtle: #1F2A3B;
+  --bg-hover: #27354A;
+  --text-primary: #E6EDF7;
+  --text-secondary: #96A5BC;
+  --text-muted: #70829B;
+  --accent-primary: #4F8CFF;
+  --accent-primary-hover: #73A5FF;
+  --accent-soft: #1A2B49;
+  --border-default: #2A374C;
+  --border-strong: #3A4B66;
+
+  --color-danger: #FF6B6B;
+  --color-danger-bg: #2E161A;
+  --color-danger-border: #7F2931;
+
+  --color-warning: #FBBF24;
+  --color-warning-bg: #2B2212;
+  --color-warning-border: #785513;
+
+  --color-success: #34D399;
+  --color-success-bg: #112A22;
+  --color-success-border: #1E6A52;
+
+  --color-info: #38BDF8;
+  --color-info-bg: #102A3A;
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 22px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.55);
+
+  --svg-axis: #96A5BC;
+  --svg-grid: #2A374C;
+  --svg-primary: #60A5FA;
+  --svg-secondary: #2DD4BF;
+  --svg-danger: #F87171;
+  --svg-warning: #FBBF24;
+  --svg-roc: rgba(96, 165, 250, 0.18);
+  --svg-roc-alt: rgba(251, 191, 36, 0.16);
+  --svg-label: #E6EDF7;
+  --svg-halo: #171F2C;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 15px;
+  scroll-behavior: smooth;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+a {
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+kbd {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.math-fallback {
+  font-family: var(--font-mono);
+  font-style: italic;
+  background: var(--bg-subtle);
+  padding: 1px 5px;
+  border-radius: 4px;
+}

@@ -1,0 +1,218 @@
+/* ==========================================================================
+   responsive.css — PC / 平板 / 手机端三级响应式与触控适配
+   ========================================================================== */
+
+@media (max-width: 1023px) {
+  .mobile-only {
+    display: inline-flex;
+  }
+
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: var(--shadow-lg);
+    width: 280px;
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .main-wrap,
+  .main-content {
+    margin-left: 0;
+    padding: 16px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .alerts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .heatmap-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14.5px;
+  }
+
+  .topbar {
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .brand-title {
+    font-size: 0.92rem;
+  }
+
+  .topbar-center {
+    flex: 0 0 auto;
+  }
+
+  .search-trigger {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+  }
+
+  .search-placeholder,
+  .search-kbd,
+  .progress-pill {
+    display: none;
+  }
+
+  .icon-btn {
+    min-width: 40px;
+    height: 40px;
+  }
+
+  .main-wrap,
+  .main-content {
+    padding: 12px 10px 40px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .card,
+  .kp-card {
+    padding: 14px 12px;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .kp-anchor-bar {
+    position: static;
+    max-width: 100%;
+  }
+
+  .stats-grid,
+  .heatmap-grid,
+  .two-col-grid,
+  .alert-compare {
+    grid-template-columns: 1fr;
+  }
+
+  .kp-header,
+  .kp-card-header {
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .kp-title-wrap,
+  .kp-header-main,
+  .kp-card h3,
+  .kp-title,
+  .kp-badges,
+  .badge,
+  .chip-link,
+  .kp-pill,
+  .logic-flow,
+  .flow-node {
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .logic-flow {
+    flex-wrap: wrap;
+    overflow-x: auto;
+  }
+
+  .flow-node {
+    flex-shrink: 1;
+  }
+
+  .concept-item,
+  .accordion,
+  .accordion-body,
+  .pitfall-box,
+  .example-box,
+  .video-bind-box,
+  .video-bind-item,
+  .cross-ref-bar,
+  .formula-card,
+  .svg-card,
+  .quiz-card,
+  .quiz-stem,
+  .quiz-analysis,
+  .step-reveal-item,
+  .alert-card {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .concept-item,
+  .accordion-body,
+  .pitfall-box,
+  .example-box,
+  .quiz-stem,
+  .quiz-analysis,
+  .step-reveal-item,
+  .cross-ref-bar {
+    overflow-x: auto;
+  }
+
+  .accordion-body {
+    padding: 0 10px 10px 14px;
+  }
+
+  .kp-status-group {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .video-bind-item,
+  .video-map-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .video-bind-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .btn,
+  .status-btn,
+  .filter-tab,
+  .watch-toggle {
+    min-height: 44px;
+  }
+
+  .formula-card,
+  .table-scroll-wrap,
+  .svg-scroll-wrap {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .modal-dialog {
+    width: calc(100vw - 16px);
+    max-height: 92vh;
+    margin: 4vh auto;
+  }
+
+  .lightbox-dialog {
+    width: calc(100vw - 12px);
+    max-width: none;
+  }
+}

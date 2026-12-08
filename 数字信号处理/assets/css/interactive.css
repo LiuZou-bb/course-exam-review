@@ -1,0 +1,615 @@
+/* ==========================================================================
+   interactive.css — 任务 4B 专属样式：大题专区、考点自测错题本、100 分模拟考场
+   ========================================================================== */
+
+/* ---------- 1. 大题与计算专区 ---------- */
+.bp-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.bp-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: all 0.14s;
+}
+
+.bp-tab:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.bp-tab.active {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #fff;
+}
+
+.bp-tab.active .badge-kp {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.bp-video-strip {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  margin: 12px 0;
+}
+
+.bp-video-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.bp-video-chip.watched {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+
+.redline-box {
+  background: var(--color-danger-bg);
+  border: 1px solid var(--color-danger-border);
+  border-left: 4px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  margin: 12px 0 16px;
+}
+
+.redline-title {
+  font-weight: 700;
+  color: var(--color-danger);
+  font-size: 0.92rem;
+  margin-bottom: 6px;
+}
+
+.redline-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.88rem;
+}
+
+.redline-list li {
+  margin-bottom: 4px;
+}
+
+/* 背诵遮罩模式 */
+.cloze-target {
+  position: relative;
+  transition: filter 0.2s, background 0.2s;
+  border-radius: var(--radius-sm);
+}
+
+.cloze-active .cloze-target:not(.revealed) {
+  cursor: pointer;
+  user-select: none;
+  background: var(--bg-subtle);
+  border: 1px dashed var(--accent-primary);
+  padding: 8px 10px;
+}
+
+.cloze-active .cloze-target:not(.revealed) > * {
+  filter: blur(7px);
+  opacity: 0.18;
+  pointer-events: none;
+}
+
+.cloze-active .cloze-target:not(.revealed)::after {
+  content: "👁 点击揭晓背诵内容与公式";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  pointer-events: none;
+}
+
+/* 母题按步展开 */
+.step-reveal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.step-reveal-item {
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--accent-primary);
+  font-size: 0.9rem;
+}
+
+.step-reveal-item.is-hidden {
+  display: none;
+}
+
+/* KP-19 IIR 6 步 6 组合背诵器 */
+.iir-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  margin-bottom: 12px;
+}
+
+.iir-switch-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.iir-switch-label {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin-right: 4px;
+}
+
+.iir-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.iir-step-card {
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  background: var(--bg-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.iir-step-card.is-key-step {
+  border-color: var(--color-warning-border);
+  border-left: 4px solid var(--color-warning);
+  background: var(--color-warning-bg);
+}
+
+.iir-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.iir-formula-box {
+  position: relative;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  overflow-x: auto;
+}
+
+.iir-flip-mode .iir-formula-box:not(.flipped) {
+  cursor: pointer;
+  border-style: dashed;
+  border-color: var(--accent-primary);
+  min-height: 48px;
+}
+
+.iir-flip-mode .iir-formula-box:not(.flipped) > * {
+  visibility: hidden;
+}
+
+.iir-flip-mode .iir-formula-box:not(.flipped)::after {
+  content: "🔄 点击翻转核对本步核心公式";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+}
+
+.handcalc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* ---------- 2. 考点自测与错题本 ---------- */
+.quiz-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  margin-bottom: 14px;
+}
+
+.quiz-select {
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  font-size: 0.85rem;
+}
+
+.quiz-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 14px;
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+
+.quiz-card.state-correct {
+  border-left: 4px solid var(--color-success);
+}
+
+.quiz-card.state-wrong {
+  border-left: 4px solid var(--color-danger);
+}
+
+.quiz-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.quiz-stem {
+  font-size: 0.98rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.quiz-options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.quiz-opt-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  font-size: 0.92rem;
+  transition: all 0.14s;
+}
+
+.quiz-opt-btn:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+}
+
+.quiz-opt-btn.selected {
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+  font-weight: 600;
+}
+
+.quiz-opt-btn.is-correct {
+  border-color: var(--color-success);
+  background: var(--color-success-bg);
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.quiz-opt-btn.is-wrong {
+  border-color: var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.quiz-blank-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.quiz-blank-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-page);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+}
+
+.quiz-analysis {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  font-size: 0.9rem;
+}
+
+.quiz-analysis-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-default);
+}
+
+/* ---------- 3. 100 分全真模拟考场 ---------- */
+.exam-topbar {
+  position: sticky;
+  top: calc(var(--topbar-h) + 8px);
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-md);
+  margin-bottom: 16px;
+}
+
+.exam-timer {
+  font-family: var(--font-mono);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.exam-timer.urgent {
+  color: var(--color-danger);
+  background: var(--color-danger-bg);
+}
+
+.exam-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 230px;
+  gap: 16px;
+  align-items: start;
+}
+
+.exam-sheet {
+  position: sticky;
+  top: calc(var(--topbar-h) + 76px);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  max-height: calc(100vh - var(--topbar-h) - 96px);
+  overflow-y: auto;
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin: 8px 0 12px;
+}
+
+.sheet-btn {
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.sheet-btn.answered {
+  background: var(--accent-soft);
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.sheet-btn.graded-ok {
+  background: var(--color-success-bg);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.sheet-btn.graded-err {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger);
+  color: var(--color-danger);
+}
+
+.sheet-btn.graded-subj {
+  background: var(--color-warning-bg);
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.exam-section-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.exam-section-title {
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--accent-soft);
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.exam-draft-area {
+  width: 100%;
+  min-height: 74px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-default);
+  background: var(--bg-page);
+  font-family: inherit;
+  font-size: 0.88rem;
+  resize: vertical;
+}
+
+.rubric-box {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+}
+
+.rubric-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  margin-top: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.rubric-check-item input[type="checkbox"] {
+  margin-top: 3px;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent-primary);
+}
+
+.score-stepper {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--color-warning-border);
+}
+
+.diag-card {
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.diag-score-hero {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.diag-total {
+  font-family: var(--font-mono);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--accent-primary);
+}
+
+.rescue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.rescue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--color-danger);
+}
+
+.mobile-sheet-bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .exam-layout {
+    grid-template-columns: 1fr;
+  }
+  .exam-sheet {
+    position: static;
+    max-height: none;
+  }
+  .iir-steps-grid,
+  .handcalc-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .exam-topbar {
+    position: static;
+  }
+  .bp-tab,
+  .quiz-opt-btn,
+  .sheet-btn {
+    min-height: 44px;
+  }
+  .sheet-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
