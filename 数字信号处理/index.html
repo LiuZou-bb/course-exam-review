@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>数字信号处理（DSP）期末高分冲刺</title>
+  <title>数字信号处理（DSP）期末做题速通</title>
   <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css" />
   <link rel="stylesheet" href="./assets/css/tokens.css" />
   <link rel="stylesheet" href="./assets/css/layout.css" />
@@ -18,25 +18,23 @@
       <button type="button" id="btn-menu" class="icon-btn mobile-only" aria-label="展开导航菜单" aria-expanded="false">
         <span class="hamburger-icon" aria-hidden="true">☰</span>
       </button>
-      <a href="#/dashboard" class="brand" aria-label="返回复习总览">
+      <a href="#/dashboard" class="brand" aria-label="返回考点速览">
         <span class="brand-badge">DSP</span>
-        <span class="brand-title">数字信号处理复习</span>
+        <span class="brand-title">数字信号处理做题速通</span>
       </a>
     </div>
 
     <div class="topbar-center">
       <button type="button" id="btn-search-open" class="search-trigger" aria-label="打开全局搜索">
         <span class="search-icon" aria-hidden="true">🔍</span>
-        <span class="search-placeholder">搜索考点、公式、网课、题型…</span>
+        <span class="search-placeholder">搜索考点、公式、题型、红线…</span>
         <kbd class="search-kbd">Ctrl K</kbd>
       </button>
     </div>
 
     <div class="topbar-right">
-      <div id="topbar-progress" class="progress-pill" title="考点掌握与网课观看总进度">
-        <span>KP 0/24</span>
-        <span class="pill-sep">·</span>
-        <span>网课 0/28</span>
+      <div id="topbar-progress" class="progress-pill" title="已掌握考点进度">
+        <span>考点 0/24</span>
       </div>
       <button type="button" id="btn-theme" class="icon-btn" title="切换亮色/夜间深色主题" aria-label="切换主题">
         <span id="theme-icon" aria-hidden="true">🌙</span>
@@ -54,34 +52,30 @@
   <div class="app-shell">
     <aside id="sidebar" class="sidebar" aria-label="主导航">
       <nav class="nav-group">
-        <div class="nav-label">核心复习导航</div>
+        <div class="nav-label">期末实战导航</div>
         <a href="#/dashboard" class="nav-item" data-nav="dashboard">
-          <span class="nav-icon">📊</span><span>复习总览</span>
+          <span class="nav-icon">📊</span><span>考点速览</span>
         </a>
         <div class="nav-section">
           <a href="#/chapter/Chap-1" class="nav-item" data-nav="chapter">
-            <span class="nav-icon">📘</span><span>按章精讲 (Chap-1~7)</span>
+            <span class="nav-icon">📘</span><span>按章做题 (Chap-1~7)</span>
           </a>
           <div id="sidebar-chapters" class="nav-sublist"></div>
         </div>
-        <a href="#/videos" class="nav-item" data-nav="videos">
-          <span class="nav-icon">🎬</span><span>28 集网课学习地图</span>
-          <span id="nav-video-badge" class="nav-badge">0/19</span>
-        </a>
         <a href="#/big-problems" class="nav-item" data-nav="big-problems">
-          <span class="nav-icon">🧮</span><span>大题与计算专区</span>
+          <span class="nav-icon">🧮</span><span>7 大题专项</span>
           <span class="nav-badge badge-warm">7 专题</span>
         </a>
         <a href="#/quiz" class="nav-item" data-nav="quiz">
-          <span class="nav-icon">✏️</span><span>考点自测与错题本</span>
+          <span class="nav-icon">✏️</span><span>原题自测</span>
           <span id="nav-wrong-badge" class="nav-badge hidden">0 错</span>
         </a>
         <a href="#/exam" class="nav-item" data-nav="exam">
-          <span class="nav-icon">📝</span><span>100 分全真模拟考场</span>
+          <span class="nav-icon">📝</span><span>100 分模拟卷</span>
         </a>
       </nav>
       <div class="sidebar-footer">
-        <div class="sidebar-tip">无编程题 · 禁带计算器 · 严守三大口径</div>
+        <div class="sidebar-tip">24 必考点 · 禁计算器 · 无编程题</div>
       </div>
     </aside>
 
@@ -90,7 +84,7 @@
         当前浏览器限制本地存储，已自动切换为内存模式，建议随时通过右上角 💾 导出进度备份。
       </div>
       <div id="app-view" class="app-view" tabindex="-1">
-        <div class="loading-state">正在加载数字信号处理复习数据…</div>
+        <div class="loading-state">正在加载数字信号处理做题数据…</div>
       </div>
     </main>
   </div>
@@ -101,7 +95,7 @@
     <div class="modal-dialog search-dialog">
       <div class="search-input-wrap">
         <span aria-hidden="true">🔍</span>
-        <input type="text" id="search-input" class="search-input" placeholder="输入考点名 / KP-19 / V12 / FFT / 双线性 / 题型…" autocomplete="off" />
+        <input type="text" id="search-input" class="search-input" placeholder="输入考点名 / KP-19 / FFT / 双线性 / 题型…" autocomplete="off" />
         <button type="button" class="icon-btn btn-sm" data-close-modal="search-modal" aria-label="关闭搜索">✕</button>
       </div>
       <div id="search-results" class="search-results"></div>
@@ -154,10 +148,9 @@
   <script defer src="./assets/js/math_render.js"></script>
   <script defer src="./assets/js/svg_engine.js"></script>
   <script defer src="./assets/js/search.js"></script>
-  <!-- 6 大视图模块 -->
+  <!-- 5 大实战视图模块 -->
   <script defer src="./assets/js/view_dashboard.js"></script>
   <script defer src="./assets/js/view_chapter.js"></script>
-  <script defer src="./assets/js/view_videos.js"></script>
   <script defer src="./assets/js/view_big_problems.js"></script>
   <script defer src="./assets/js/view_quiz.js"></script>
   <script defer src="./assets/js/view_mock_exam.js"></script>

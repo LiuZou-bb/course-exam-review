@@ -1,6 +1,6 @@
 /**
- * view_big_problems.js — 视图 4：大题与计算专区
- * 包含：7 大必考专题模板/红线/采分点/母题分步演练、KP-19 6步6组合背诵器、禁计算器手算速诀表
+ * view_big_problems.js — 视图 3：7 大题专项
+ * 包含：7 大必考专题模板/红线/采分点/原题例题可折叠实战、KP-19 6步6组合背诵器、禁计算器手算速诀表
  * 约定接口：window.DSP.views.bigProblems.render(container, query)
  */
 (function () {
@@ -13,8 +13,7 @@
     iirMethod: "双线性变换法",
     iirType: "高通",
     iirFlipMode: false,
-    handCalcOpen: false,
-    exampleStepProgress: {}
+    handCalcOpen: false
   };
 
   function esc(s) {
@@ -34,27 +33,6 @@
     return rt(s);
   }
 
-  function renderVideoChips(videos) {
-    if (!videos || !videos.length) return "";
-    var chips = videos.map(function (vid) {
-      var vObj = DSP.helpers.getVideoById(vid);
-      var watched = DSP.store.isVideoWatched(vid);
-      var title = vObj ? vObj.title : vid;
-      return (
-        '<button type="button" class="bp-video-chip' + (watched ? " watched" : "") + '" data-bp-watch="' + esc(vid) + '" title="点击切换已看打卡状态：' + esc(title) + '">' +
-        '<span>' + (watched ? "✓" : "○") + "</span>" +
-        '<span class="mono">' + esc(vid) + "</span>" +
-        '<span>' + esc(title) + "</span></button>" +
-        '<a class="btn btn-sm" href="#/videos?v=' + esc(vid) + '" title="前往网课地图定位">地图</a>'
-      );
-    }).join("");
-    return (
-      '<div class="bp-video-strip">' +
-      '<span style="font-size:0.84rem;font-weight:700">🎬 关联网课（点芯片即打卡）：</span>' +
-      chips + "</div>"
-    );
-  }
-
   function renderTopicBody(topic) {
     var kp = DSP.helpers.getKpById(topic.kpId);
     var chapId = DSP.helpers.getKpChapterId(topic.kpId);
@@ -68,14 +46,11 @@
       '<div class="kp-title-wrap">' +
       '<h2 class="kp-title"><span class="badge badge-big mono">' + esc(topic.id) + "</span>" + rt(topic.title) + "</h2>" +
       '<div class="kp-badges">' +
-      '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(topic.kpId) + '">📌 精讲 ' + esc(topic.kpId + " " + kpName) + "</a>" +
+      '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(topic.kpId) + '">📌 考点解法 ' + esc(topic.kpId + " " + kpName) + "</a>" +
       '<span class="badge badge-score">' + rt(topic.scoreHint || "") + "</span>" +
-      '<a class="chip-link" href="#/quiz?kp=' + esc(topic.kpId) + '">✏️ 刷对应考点题</a>' +
+      '<a class="chip-link" href="#/quiz?kp=' + esc(topic.kpId) + '">✏️ 刷对应原题</a>' +
       "</div></div></div>"
     );
-
-    // 关联网课快捷打卡
-    parts.push(renderVideoChips(topic.videos));
 
     // 高危扣分红线置顶红框
     if (topic.redLines && topic.redLines.length) {
@@ -131,37 +106,9 @@
       );
     }
 
-    // 经典母题演练
-    var examples = topic.masterExamples || [];
-    if (examples.length) {
-      parts.push('<div class="kp-block"><h4 class="kp-block-title">🎯 经典母题分步演算</h4>');
-      examples.forEach(function (ex, idx) {
-        var exKey = topic.id + "-" + idx;
-        var shown = state.exampleStepProgress[exKey];
-        if (typeof shown !== "number") shown = 0;
-        var steps = ex.steps || [];
-        var stepHtml = steps.map(function (s, sIdx) {
-          return '<div class="step-reveal-item' + (sIdx >= shown ? " is-hidden" : "") + '">' + rt(s) + "</div>";
-        }).join("");
-        parts.push(
-          '<div class="example-box" data-ex-key="' + esc(exKey) + '">' +
-          '<div class="concept-head"><span>' + rt(ex.title) + "</span>" +
-          (ex.source ? '<span class="badge-source">' + esc(ex.source) + "</span>" : "") + "</div>" +
-          '<div style="margin:8px 0"><strong>题目：</strong>' + rt(ex.stem) + "</div>" +
-          (ex.diagramSpec ? DSP.svg.renderCard(ex.diagramSpec) : "") +
-          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">' +
-          '<button type="button" class="btn btn-primary btn-sm" data-ex-next="' + esc(exKey) + '" data-ex-total="' + steps.length + '">' +
-          (shown < steps.length ? "▶ 展开第 " + (shown + 1) + " 步（共 " + steps.length + " 步）" : "✓ 已展开全部演算步骤") + "</button>" +
-          '<button type="button" class="btn btn-sm" data-ex-all="' + esc(exKey) + '" data-ex-total="' + steps.length + '">全部展开</button>' +
-          '<button type="button" class="btn btn-sm" data-ex-reset="' + esc(exKey) + '">收起重练</button>' +
-          "</div>" +
-          '<div class="step-reveal-list">' + stepHtml + "</div>" +
-          (shown >= steps.length ? '<div class="example-answer">✅ 最终参考答案：' + rt(ex.answer) + "</div>" : "") +
-          "</div>"
-        );
-      });
-      parts.push("</div>");
-    }
+    // 原题例题可折叠实战区（2 道主原题 + 折叠其余原题）
+    var exHtml = DSP.helpers.renderExampleList(topic.examples, topic.moreExamples, topic.id);
+    if (exHtml) parts.push('<div class="kp-block">' + exHtml + "</div>");
 
     parts.push("</article>");
     return parts.join("");
@@ -348,8 +295,8 @@
 
     container.innerHTML =
       '<div class="section-header">' +
-      '<div><h1 class="page-title">🧮 大题与计算专区（7 大必考题型 · 约 64 分）</h1>' +
-      '<p class="page-subtitle">分步作答模板 + 背诵遮罩 + 阅卷采分点 + 经典母题演练 + KP-19 6组合背诵器 + 禁计算器速诀表</p></div>' +
+      '<div><h1 class="page-title">🧮 7 大题专项（约 64 分）</h1>' +
+      '<p class="page-subtitle">标准作答模板 + 背诵遮罩 + 采分点 + 原题例题折叠实战 + KP-19 6组合背诵器 + 禁计算器速诀表</p></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn btn-sm" id="btn-jump-iir">🎯 KP-19 背诵器</button>' +
       '<button type="button" class="btn btn-sm" id="btn-jump-handcalc">⚡ 手算速诀表</button>' +
@@ -361,6 +308,7 @@
 
     DSP.math.resetRenderedFlag(container);
     DSP.math.renderInlineIn(container);
+    DSP.helpers.bindExampleEvents(container);
     bindEvents(container);
   }
 
@@ -372,17 +320,6 @@
         P.state.topicId = tid;
         if (tid === "BP-04") P.state.handCalcOpen = true;
         renderView(container);
-      });
-    });
-
-    // 关联网课快捷打卡
-    container.querySelectorAll("[data-bp-watch]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var vid = btn.getAttribute("data-bp-watch");
-        var next = DSP.store.toggleVideoWatched(vid);
-        btn.classList.toggle("watched", next);
-        btn.firstElementChild.textContent = next ? "✓" : "○";
-        DSP.helpers.showToast(vid + (next ? " 已打卡为已看" : " 已取消已看"));
       });
     });
 
@@ -404,33 +341,6 @@
     container.querySelectorAll("[data-cloze-item]").forEach(function (el) {
       el.addEventListener("click", function () {
         if (P.state.clozeMode) el.classList.toggle("revealed");
-      });
-    });
-
-    // 母题分步展开
-    container.querySelectorAll("[data-ex-next]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-ex-next");
-        var total = Number(btn.getAttribute("data-ex-total")) || 0;
-        var cur = P.state.exampleStepProgress[key] || 0;
-        if (cur < total) {
-          P.state.exampleStepProgress[key] = cur + 1;
-          renderView(container);
-        }
-      });
-    });
-    container.querySelectorAll("[data-ex-all]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-ex-all");
-        P.state.exampleStepProgress[key] = Number(btn.getAttribute("data-ex-total")) || 99;
-        renderView(container);
-      });
-    });
-    container.querySelectorAll("[data-ex-reset]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-ex-reset");
-        P.state.exampleStepProgress[key] = 0;
-        renderView(container);
       });
     });
 

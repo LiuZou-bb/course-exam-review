@@ -40,36 +40,6 @@
   color: #fff;
 }
 
-.bp-video-strip {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 10px 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-default);
-  margin: 12px 0;
-}
-
-.bp-video-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--bg-surface);
-  border: 1px solid var(--border-strong);
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-
-.bp-video-chip.watched {
-  background: var(--color-success-bg);
-  border-color: var(--color-success-border);
-  color: var(--color-success);
-}
-
 .redline-box {
   background: var(--color-danger-bg);
   border: 1px solid var(--color-danger-border);
@@ -192,6 +162,8 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .iir-step-card.is-key-step {
@@ -204,9 +176,11 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   font-size: 0.84rem;
   font-weight: 700;
+  min-width: 0;
 }
 
 .iir-formula-box {

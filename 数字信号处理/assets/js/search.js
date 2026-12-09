@@ -12,41 +12,29 @@
     indexItems = [];
     var d = window.DSP_DATA || {};
     var chapters = DSP.helpers.getAllChapters();
+
     // 1. 24 考点
     chapters.forEach(function (ch) {
       (ch.kps || []).forEach(function (kp) {
         var fText = (kp.formulas || []).map(function (f) { return f.label + " " + f.latex; }).join(" ");
-        var cText = (kp.concepts || []).map(function (c) { return c.title + " " + c.content; }).join(" ");
+        var hText = (kp.howToSolve || []).join(" ") + " " + (kp.pitfalls || []).join(" ");
+        var eText = (kp.examples || []).map(function (e) { return (e.source || "") + " " + (e.question || ""); }).join(" ");
         indexItems.push({
-          group: "考点精讲",
+          group: "按章做题（24 考点）",
           id: kp.id,
           title: kp.id + " · " + kp.name,
           sub: ch.id + " · " + kp.examType + " · " + kp.scoreHint,
           route: "#/chapter/" + ch.id + "?kp=" + kp.id,
-          haystack: (kp.id + " " + kp.name + " " + ch.id + " " + ch.title + " " + kp.examType + " " + fText + " " + cText).toLowerCase()
+          haystack: (kp.id + " " + kp.name + " " + ch.id + " " + ch.title + " " + kp.examType + " " + fText + " " + hText + " " + eText).toLowerCase()
         });
       });
     });
 
-    // 2. 28 集网课
-    var videos = (d.meta && d.meta.videoCatalog) || [];
-    var pLabel = { must: "高频必看", support: "基础铺垫", skip: "可跳过" };
-    videos.forEach(function (v) {
-      indexItems.push({
-        group: "28 集网课",
-        id: v.id,
-        title: v.id + " · " + v.title,
-        sub: v.chapter + " · " + (pLabel[v.priority] || v.priority) + " · " + v.focus,
-        route: "#/videos?v=" + v.id,
-        haystack: (v.id + " " + v.title + " " + v.chapter + " " + (pLabel[v.priority] || "") + " " + v.focus + " " + (v.kpIds || []).join(" ")).toLowerCase()
-      });
-    });
-
-    // 3. 7 大必考专题
+    // 2. 7 大必考专题
     var topics = (d.big_problems && d.big_problems.topics) || [];
     topics.forEach(function (t) {
       indexItems.push({
-        group: "大题专区",
+        group: "7 大题专项",
         id: t.id,
         title: t.id + " · " + t.title,
         sub: t.kpId + " · " + t.scoreHint,
@@ -55,11 +43,11 @@
       });
     });
 
-    // 4. 三大权威口径
+    // 3. 3 条考场防扣分红线
     var alerts = (d.meta && d.meta.authorityAlerts) || [];
     alerts.forEach(function (a) {
       indexItems.push({
-        group: "三大考场红线",
+        group: "考场防扣分红线",
         id: a.id,
         title: a.title,
         sub: (a.kpIds || []).join(" / ") + " · " + a.rule.slice(0, 56),
@@ -87,7 +75,7 @@
     activeIdx = 0;
 
     if (!currentMatches.length) {
-      box.innerHTML = '<div class="loading-state">未找到匹配内容，请尝试关键词如 KP-19、FFT、双线性、V12、FIR</div>';
+      box.innerHTML = '<div class="loading-state">未找到匹配内容，请尝试关键词如 KP-19、FFT、双线性、卷积、FIR</div>';
       return;
     }
 

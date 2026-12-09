@@ -145,15 +145,14 @@
       }
       var loss = Math.max(0, sc - got);
       if (loss > 0 && q.kpId) {
-        if (!kpLoss[q.kpId]) kpLoss[q.kpId] = { kpId: q.kpId, loss: 0, videos: {} };
+        if (!kpLoss[q.kpId]) kpLoss[q.kpId] = { kpId: q.kpId, loss: 0 };
         kpLoss[q.kpId].loss += loss;
-        if (q.videoId) kpLoss[q.kpId].videos[q.videoId] = true;
       }
     });
 
     var weakList = Object.keys(kpLoss).map(function (k) {
       var entry = kpLoss[k];
-      return { kpId: entry.kpId, loss: Math.round(entry.loss * 10) / 10, videoIds: Object.keys(entry.videos) };
+      return { kpId: entry.kpId, loss: Math.round(entry.loss * 10) / 10 };
     }).sort(function (a, b) { return b.loss - a.loss; });
 
     return {
@@ -244,17 +243,12 @@
       ? sum.weakList.map(function (w) {
           var kp = DSP.helpers.getKpById(w.kpId);
           var cid = DSP.helpers.getKpChapterId(w.kpId);
-          var vidLinks = w.videoIds.map(function (vid) {
-            var vo = DSP.helpers.getVideoById(vid);
-            return '<a class="chip-link" href="#/videos?v=' + esc(vid) + '">🎬 ' + esc(vid + (vo ? " " + vo.title : "")) + "</a>";
-          }).join("");
           return (
             '<div class="rescue-item">' +
             '<div><strong>' + esc(w.kpId + (kp ? " " + kp.name : "")) + '</strong> <span class="badge btn-danger mono">失分 -' + w.loss + " 分</span></div>" +
             '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
-            '<a class="chip-link" href="#/chapter/' + esc(cid) + "?kp=" + esc(w.kpId) + '">📘 回看精讲</a>' +
-            vidLinks +
-            '<a class="chip-link" href="#/quiz?kp=' + esc(w.kpId) + '">✏️ 刷对应题</a>' +
+            '<a class="chip-link" href="#/chapter/' + esc(cid) + "?kp=" + esc(w.kpId) + '">📘 直达考点解法</a>' +
+            '<a class="chip-link" href="#/quiz?kp=' + esc(w.kpId) + '">✏️ 刷本点原题</a>' +
             "</div></div>"
           );
         }).join("")
@@ -277,7 +271,7 @@
       '<span class="muted" style="font-size:0.82rem">提示：在下方勾选 7 道大题采分点后，此处总分与急救清单将实时更新。</span>' +
       "</div>" +
       '<div class="progress-bar-group">' + catRows + "</div>" +
-      '<h3 class="card-title" style="margin:14px 0 6px">🚑 优先回看网课与考点急救清单（按失分从高到低）</h3>' +
+      '<h3 class="card-title" style="margin:14px 0 6px">🚑 考点急救清单（按失分从高到低排序）</h3>' +
       '<div class="rescue-list">' + rescueHtml + "</div>" +
       "</section>"
     );
@@ -361,8 +355,8 @@
         "</div>" +
         '<div><strong>解析：</strong>' + rt(q.analysis || "") + "</div>" +
         '<div class="quiz-analysis-actions">' +
-        '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 精讲 ' + esc(q.kpId) + "</a>" +
-        (q.videoId ? '<a class="chip-link" href="#/videos?v=' + esc(q.videoId) + '">🎬 网课 ' + esc(q.videoId) + "</a>" : "") +
+        '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 考点解法 ' + esc(q.kpId) + "</a>" +
+        '<a class="chip-link" href="#/quiz?kp=' + esc(q.kpId) + '">✏️ 刷本点原题</a>' +
         "</div></div>";
     }
 
@@ -417,8 +411,8 @@
         '<button type="button" class="btn btn-sm" data-ex-zero="' + esc(item.key) + '">0分</button>' +
         "</div></div>" +
         '<div class="quiz-analysis-actions">' +
-        '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 回看精讲 ' + esc(q.kpId) + "</a>" +
-        (q.videoId ? '<a class="chip-link" href="#/videos?v=' + esc(q.videoId) + '">🎬 对应网课 ' + esc(q.videoId) + "</a>" : "") +
+        '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 直达考点解法 ' + esc(q.kpId) + "</a>" +
+        '<a class="chip-link" href="#/quiz?kp=' + esc(q.kpId) + '">✏️ 刷本点原题</a>' +
         "</div></div>";
     }
 

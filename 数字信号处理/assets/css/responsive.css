@@ -26,7 +26,8 @@
     min-width: 0;
   }
 
-  .stats-grid {
+  .stats-grid,
+  .stats-grid.stats-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -100,6 +101,7 @@
   }
 
   .stats-grid,
+  .stats-grid.stats-grid-3,
   .heatmap-grid,
   .two-col-grid,
   .alert-compare {
@@ -145,8 +147,9 @@
   .accordion-body,
   .pitfall-box,
   .example-box,
-  .video-bind-box,
-  .video-bind-item,
+  .example-item,
+  .example-body,
+  .more-examples-drawer,
   .cross-ref-bar,
   .formula-card,
   .svg-card,
@@ -154,6 +157,8 @@
   .quiz-stem,
   .quiz-analysis,
   .step-reveal-item,
+  .iir-step-card,
+  .iir-step-head,
   .alert-card {
     min-width: 0;
     max-width: 100%;
@@ -165,11 +170,23 @@
   .accordion-body,
   .pitfall-box,
   .example-box,
+  .example-body,
   .quiz-stem,
   .quiz-analysis,
   .step-reveal-item,
   .cross-ref-bar {
     overflow-x: auto;
+  }
+
+  summary.example-summary {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding: 10px;
+  }
+
+  .example-preview {
+    flex-basis: 100%;
+    padding-left: 14px;
   }
 
   .accordion-body {
@@ -181,21 +198,9 @@
     justify-content: flex-start;
   }
 
-  .video-bind-item,
-  .video-map-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .video-bind-actions {
-    width: 100%;
-    justify-content: space-between;
-  }
-
   .btn,
   .status-btn,
-  .filter-tab,
-  .watch-toggle {
+  .filter-tab {
     min-height: 44px;
   }
 

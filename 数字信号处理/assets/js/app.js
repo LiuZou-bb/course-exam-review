@@ -42,13 +42,8 @@
     var stats = DSP.store.getStats();
     var pill = document.getElementById("topbar-progress");
     if (pill) {
-      pill.innerHTML =
-        "<span>KP " + stats.masteredKps + "/" + stats.totalKps + "</span>" +
-        '<span class="pill-sep">·</span>' +
-        "<span>网课 " + stats.allWatched + "/" + stats.totalVideos + "</span>";
+      pill.innerHTML = "<span>考点 " + stats.masteredKps + "/" + stats.totalKps + "</span>";
     }
-    var vBadge = document.getElementById("nav-video-badge");
-    if (vBadge) vBadge.textContent = stats.mustWatched + "/" + stats.totalMustVideos;
 
     var wBadge = document.getElementById("nav-wrong-badge");
     if (wBadge) {
@@ -82,7 +77,6 @@
   function updateActiveNav(path) {
     var key = "dashboard";
     if (path.indexOf("/chapter/") === 0) key = "chapter";
-    else if (path === "/videos") key = "videos";
     else if (path === "/big-problems") key = "big-problems";
     else if (path === "/quiz") key = "quiz";
     else if (path === "/exam") key = "exam";
@@ -103,6 +97,14 @@
     var parsed = parseHash();
     var path = parsed.path;
     var q = parsed.query;
+
+    // 废弃路径统一回退考点速览
+    if (path.indexOf("/video") === 0) {
+      window.location.replace("#/dashboard");
+      path = "/dashboard";
+      q = {};
+    }
+
     setDrawerOpen(false);
     updateActiveNav(path);
 
@@ -116,24 +118,21 @@
       }
       DSP.store.setLastVisited(parsed.raw, lbl);
       DSP.views.chapter.render(container, cid, q);
-    } else if (path === "/videos") {
-      DSP.store.setLastVisited("#/videos", "28 集网课学习地图");
-      DSP.views.videos.render(container, q);
     } else if (path === "/big-problems") {
-      DSP.store.setLastVisited(parsed.raw, "大题与计算专区");
+      DSP.store.setLastVisited(parsed.raw, "7 大题专项");
       DSP.views.bigProblems.render(container, q);
     } else if (path === "/quiz") {
-      DSP.store.setLastVisited(parsed.raw, "考点自测与错题本");
+      DSP.store.setLastVisited(parsed.raw, "原题自测");
       DSP.views.quiz.render(container, q);
     } else if (path === "/exam") {
-      DSP.store.setLastVisited("#/exam", "100 分全真模拟考场");
+      DSP.store.setLastVisited("#/exam", "100 分模拟卷");
       DSP.views.exam.render(container, q);
     } else {
       DSP.views.dashboard.render(container, q);
     }
 
     updateGlobalChrome();
-    if (!q.kp && !q.v) window.scrollTo({ top: 0, behavior: "auto" });
+    if (!q.kp) window.scrollTo({ top: 0, behavior: "auto" });
   }
 
   DSP.app = { routeView: routeView, updateGlobalChrome: updateGlobalChrome, applyTheme: applyTheme, setDrawerOpen: setDrawerOpen };
@@ -149,8 +148,8 @@
     if (!modal || !body) return;
     var stats = DSP.store.getStats();
     body.innerHTML =
-      '<p class="muted" style="margin-top:0">当前进度：已掌握 <strong>' + stats.masteredKps + "/24</strong> 考点，已看 <strong>" +
-      stats.allWatched + "/28</strong> 集网课（高频必看 " + stats.mustWatched + "/19），错题本 <strong>" + stats.wrongCount + "</strong> 题。</p>" +
+      '<p class="muted" style="margin-top:0">当前进度：已掌握 <strong>' + stats.masteredKps + "/24</strong> 考点，错题本 <strong>" +
+      stats.wrongCount + "</strong> 题，最近模拟考得分 <strong>" + (stats.latestExamScore != null ? stats.latestExamScore + " 分" : "--") + "</strong>。</p>" +
       '<div class="backup-actions">' +
       '<button type="button" class="btn btn-primary" id="btn-export-json">⬇️ 导出 JSON 进度备份</button>' +
       '<label class="btn" style="cursor:pointer">⬆️ 导入 JSON 备份恢复<input type="file" id="input-import-json" accept=".json" class="hidden" /></label>' +
@@ -198,7 +197,7 @@
     });
 
     body.querySelector("#btn-reset-practice").addEventListener("click", function () {
-      if (!window.confirm("确认清空全部刷题记录、错题本与模拟考成绩吗？（保留考点掌握与网课打卡）")) return;
+      if (!window.confirm("确认清空全部刷题记录、错题本与模拟考成绩吗？（保留考点掌握状态）")) return;
       DSP.store.resetPractice();
       modal.classList.add("hidden");
       DSP.app.routeView();
@@ -206,7 +205,7 @@
     });
 
     body.querySelector("#btn-reset-all").addEventListener("click", function () {
-      if (!window.confirm("确认重置所有学习进度（含考点、网课、错题本与模考）吗？此操作不可撤销。")) return;
+      if (!window.confirm("确认重置所有学习进度（含考点、错题本与模考）吗？此操作不可撤销。")) return;
       DSP.store.resetAll();
       modal.classList.add("hidden");
       DSP.app.routeView();
@@ -240,7 +239,6 @@
       btnBackup.addEventListener("click", openBackupModal);
     }
 
-    // 统一关闭任意模态弹层 & SVG 卡片交互委托
     document.addEventListener("click", function (ev) {
       var closeTarget = ev.target.closest("[data-close-modal]");
       if (closeTarget) {

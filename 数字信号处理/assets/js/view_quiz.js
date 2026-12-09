@@ -1,5 +1,5 @@
 /**
- * view_quiz.js — 视图 5：考点自测与错题本
+ * view_quiz.js — 视图 4：原题自测与错题本（v2.0）
  * 消费 window.DSP_DATA.quiz_and_exam.quizBank
  * 约定接口：window.DSP.views.quiz.render(container, query)
  */
@@ -12,6 +12,7 @@
     kp: "all",
     type: "all",
     status: "all", // all | todo | wrong
+    onlyOriginal: false, // 仅看原题快速开关
     randomIds: null, // 若非 null，表示处于“随机 10 题速测”模式
     pendingAnswers: {}, // 非即时批改模式下的临时选择
     batchSubmitted: false
@@ -109,6 +110,7 @@
       if (state.chapter !== "all" && DSP.helpers.getKpChapterId(q.kpId) !== state.chapter) return false;
       if (state.kp !== "all" && q.kpId !== state.kp) return false;
       if (state.type !== "all" && q.type !== state.type) return false;
+      if (state.onlyOriginal && q.originType === "generated") return false;
       if (state.status === "todo" && st.quizRecords[q.id]) return false;
       if (state.status === "wrong" && st.wrongIds.indexOf(q.id) === -1) return false;
       return true;
@@ -189,6 +191,8 @@
       '<option value="todo"' + (st.status === "todo" ? " selected" : "") + ">仅看未做</option>" +
       '<option value="wrong"' + (st.status === "wrong" ? " selected" : "") + ">仅看错题本 (" + wrongCnt + ")</option>" +
       "</select>" +
+      '<button type="button" class="btn btn-sm' + (st.onlyOriginal ? " btn-primary" : "") + '" id="btn-quiz-only-orig">' +
+      (st.onlyOriginal ? "✓ 仅看原题" : "🏷️ 仅看原题") + "</button>" +
       '<button type="button" class="btn btn-primary btn-sm" id="btn-quiz-random10">🎲 随机抽取 10 题速测</button>' +
       '<button type="button" class="btn btn-sm" id="btn-quiz-instant">' + (instant ? "⚡ 即时批改：开" : "📝 整组交卷模式") + "</button>" +
       '<button type="button" class="btn btn-sm" id="btn-quiz-reset">↺ 重置筛选</button>' +
@@ -207,8 +211,7 @@
 
     var kp = DSP.helpers.getKpById(q.kpId);
     var chapId = DSP.helpers.getKpChapterId(q.kpId);
-    var vObj = DSP.helpers.getVideoById(q.videoId);
-    var vidLabel = q.videoId + (vObj ? " " + vObj.title : "");
+    var originBadge = DSP.helpers.renderOriginBadge(q.originType, q.source);
 
     var inputHtml = "";
     if (q.type === "single" || q.type === "judge") {
@@ -244,12 +247,11 @@
         '<strong style="color:' + (rec.isCorrect ? "var(--color-success)" : "var(--color-danger)") + '">' +
         (rec.isCorrect ? "✅ 回答正确！" : "❌ 回答有误（标准答案：" + DSP.quizEngine.formatAnswerHtml(q.answer) + "）") +
         "</strong>" +
-        (q.sourceTag ? '<span class="badge-source">' + esc(q.sourceTag) + "</span>" : "") +
+        originBadge +
         "</div>" +
         '<div><strong>解析：</strong>' + rt(q.analysis || "") + "</div>" +
         '<div class="quiz-analysis-actions">' +
-        '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 回看精讲（' + esc(q.kpId + (kp ? " " + kp.name : "")) + "）</a>" +
-        (q.videoId ? '<a class="chip-link" href="#/videos?v=' + esc(q.videoId) + '">🎬 去看对应网课（' + esc(vidLabel) + "）</a>" : "") +
+        '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 回看考点解法（' + esc(q.kpId + (kp ? " " + kp.name : "")) + "）</a>" +
         (isWrongBook
           ? '<button type="button" class="btn btn-sm" data-q-rm-wrong="' + esc(q.id) + '">✓ 我已搞懂，移出错题本</button>'
           : '<button type="button" class="btn btn-sm" data-q-add-wrong="' + esc(q.id) + '">📌 加入错题本</button>') +
@@ -263,6 +265,7 @@
       '<span class="badge badge-kp mono">#' + (index + 1) + " · " + esc(q.id) + "</span>" +
       '<span class="badge badge-normal">' + esc(TYPE_LABEL[q.type] || q.type) + "</span>" +
       '<span class="badge badge-score mono">' + esc(q.kpId) + "</span>" +
+      originBadge +
       (isWrongBook ? '<span class="badge btn-danger">错题本</span>' : "") +
       "</div>" +
       '<span class="muted" style="font-size:0.78rem">' + (rec ? "已练 " + rec.attempts + " 次" : "未作答") + "</span>" +
@@ -339,8 +342,8 @@
 
     container.innerHTML =
       '<div class="section-header">' +
-      '<div><h1 class="page-title">✏️ 考点自测与错题本</h1>' +
-      '<p class="page-subtitle">单选 / 判断 / 等价填空智能判分，答错自动入错题本，每题均支持一键回看精讲与对应网课</p></div></div>' +
+      '<div><h1 class="page-title">✏️ 原题自测与错题本</h1>' +
+      '<p class="page-subtitle">单选 / 判断 / 等价填空智能判分，醒目标注原题出处，答错自动入错题本并一键回看考点解法</p></div></div>' +
       renderStats(bank, filtered) +
       Q.renderFilterBar(bank) +
       banner +
@@ -397,11 +400,20 @@
       });
     }
 
-    // 随机 10 题 / 切换批改模式 / 重置筛选
+    // 仅看原题 / 随机 10 题 / 切换批改模式 / 重置筛选
+    var btnOnlyOrig = container.querySelector("#btn-quiz-only-orig");
+    if (btnOnlyOrig) {
+      btnOnlyOrig.addEventListener("click", function () {
+        Q.state.randomIds = null;
+        Q.state.onlyOriginal = !Q.state.onlyOriginal;
+        renderView(container);
+      });
+    }
     var btnRand = container.querySelector("#btn-quiz-random10");
     if (btnRand) {
       btnRand.addEventListener("click", function () {
-        Q.state.randomIds = Q.pickRandomTen(bank);
+        var pool = Q.state.onlyOriginal ? bank.filter(function (q) { return q.originType !== "generated"; }) : bank;
+        Q.state.randomIds = Q.pickRandomTen(pool);
         Q.state.pendingAnswers = {};
         Q.state.batchSubmitted = false;
         renderView(container);
@@ -410,7 +422,8 @@
     var btnReroll = container.querySelector("#btn-reroll-10");
     if (btnReroll) {
       btnReroll.addEventListener("click", function () {
-        Q.state.randomIds = Q.pickRandomTen(bank);
+        var pool = Q.state.onlyOriginal ? bank.filter(function (q) { return q.originType !== "generated"; }) : bank;
+        Q.state.randomIds = Q.pickRandomTen(pool);
         Q.state.pendingAnswers = {};
         Q.state.batchSubmitted = false;
         renderView(container);
@@ -436,6 +449,7 @@
       Q.state.kp = "all";
       Q.state.type = "all";
       Q.state.status = "all";
+      Q.state.onlyOriginal = false;
       Q.state.randomIds = null;
       Q.state.batchSubmitted = false;
       renderView(container);

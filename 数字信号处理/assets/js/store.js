@@ -1,5 +1,5 @@
 /**
- * store.js — 学习状态持久化（localStorage）、数据索引工具与 JSON 备份管理
+ * store.js — 学习状态持久化（localStorage）、数据索引工具与全站共享例题渲染器
  * 挂载于 window.DSP.store 与 window.DSP.helpers
  */
 (function () {
@@ -10,11 +10,10 @@
 
   function createDefaultState() {
     return {
-      schemaVersion: 1,
+      schemaVersion: 2,
       updatedAt: new Date().toISOString(),
       prefs: {
         theme: "light",
-        hideSkippedVideos: false,
         quizInstantJudge: true
       },
       lastVisited: {
@@ -22,7 +21,6 @@
         label: "Chap-1 时域离散信号与系统"
       },
       kpStatus: {},
-      watchedVideos: [],
       quizRecords: {},
       wrongIds: [],
       mockExam: {
@@ -37,21 +35,31 @@
     };
   }
 
+  function sanitizeRoute(route) {
+    var r = typeof route === "string" ? route : "#/chapter/Chap-1";
+    if (!r || r.indexOf("#/video") === 0) return "#/chapter/Chap-1";
+    return r;
+  }
+
   function mergeState(raw) {
     var def = createDefaultState();
     if (!raw || typeof raw !== "object") return def;
     def.updatedAt = typeof raw.updatedAt === "string" ? raw.updatedAt : def.updatedAt;
     if (raw.prefs && typeof raw.prefs === "object") {
-      def.prefs = Object.assign(def.prefs, raw.prefs);
+      if (raw.prefs.theme === "dark" || raw.prefs.theme === "light") def.prefs.theme = raw.prefs.theme;
+      if (typeof raw.prefs.quizInstantJudge === "boolean") def.prefs.quizInstantJudge = raw.prefs.quizInstantJudge;
     }
     if (raw.lastVisited && typeof raw.lastVisited === "object") {
-      def.lastVisited = Object.assign(def.lastVisited, raw.lastVisited);
+      var cleanRoute = sanitizeRoute(raw.lastVisited.route);
+      def.lastVisited = {
+        route: cleanRoute,
+        label: cleanRoute === raw.lastVisited.route && raw.lastVisited.label
+          ? String(raw.lastVisited.label)
+          : "Chap-1 时域离散信号与系统"
+      };
     }
     if (raw.kpStatus && typeof raw.kpStatus === "object") {
       def.kpStatus = Object.assign({}, raw.kpStatus);
-    }
-    if (Array.isArray(raw.watchedVideos)) {
-      def.watchedVideos = Array.from(new Set(raw.watchedVideos.filter(Boolean)));
     }
     if (raw.quizRecords && typeof raw.quizRecords === "object") {
       def.quizRecords = Object.assign({}, raw.quizRecords);
@@ -114,7 +122,7 @@
     },
     setLastVisited: function (route, label) {
       if (!route || route === "#/dashboard") return;
-      state.lastVisited = { route: route, label: label || route };
+      state.lastVisited = { route: sanitizeRoute(route), label: label || route };
       save();
     },
     getKpStatus: function (kpId) {
@@ -124,17 +132,6 @@
       if (status === "todo") delete state.kpStatus[kpId];
       else state.kpStatus[kpId] = status;
       save();
-    },
-    isVideoWatched: function (vid) {
-      return state.watchedVideos.indexOf(vid) !== -1;
-    },
-    toggleVideoWatched: function (vid, forceVal) {
-      var idx = state.watchedVideos.indexOf(vid);
-      var next = typeof forceVal === "boolean" ? forceVal : idx === -1;
-      if (next && idx === -1) state.watchedVideos.push(vid);
-      if (!next && idx !== -1) state.watchedVideos.splice(idx, 1);
-      save();
-      return next;
     },
     recordQuizAnswer: function (qid, userAnswer, isCorrect) {
       var prev = state.quizRecords[qid];
@@ -165,7 +162,7 @@
 })();
 
 /**
- * store.js 后半部分 — 模考持久化、JSON 导入导出备份与全站通用 helpers
+ * store.js 第 2 段 — 模考持久化、JSON 导入导出备份与数据索引工具
  */
 (function () {
   var DSP = (window.DSP = window.DSP || {});
@@ -177,7 +174,6 @@
     try {
       window.localStorage.setItem(store.STORAGE_KEY, JSON.stringify(st));
     } catch (e) { /* 内存兜底 */ }
-    // 借由 setPref 同值写入触发订阅刷新
     store.setPref("theme", st.prefs.theme);
   }
 
@@ -216,17 +212,22 @@
     } catch (e) {
       return { ok: false, error: "JSON 文件格式损坏，无法解析。" };
     }
-    if (!parsed || typeof parsed !== "object" || parsed.schemaVersion !== 1) {
-      return { ok: false, error: "备份版本不匹配（缺少 schemaVersion: 1）。" };
+    if (!parsed || typeof parsed !== "object" || (parsed.schemaVersion !== 1 && parsed.schemaVersion !== 2)) {
+      return { ok: false, error: "备份版本不匹配（支持 schemaVersion 1 或 2）。" };
     }
-    if (!parsed.kpStatus || typeof parsed.kpStatus !== "object" || !Array.isArray(parsed.watchedVideos)) {
-      return { ok: false, error: "备份数据结构缺失（需要 kpStatus 与 watchedVideos 字段）。" };
+    if (!parsed.kpStatus || typeof parsed.kpStatus !== "object") {
+      return { ok: false, error: "备份数据结构缺失（需要 kpStatus 字段）。" };
     }
     var st = store.getState();
-    st.prefs = Object.assign({ theme: "light", hideSkippedVideos: false, quizInstantJudge: true }, parsed.prefs || {});
-    st.lastVisited = Object.assign({ route: "#/chapter/Chap-1", label: "Chap-1" }, parsed.lastVisited || {});
+    st.schemaVersion = 2;
+    st.prefs = {
+      theme: parsed.prefs && parsed.prefs.theme === "dark" ? "dark" : "light",
+      quizInstantJudge: !(parsed.prefs && parsed.prefs.quizInstantJudge === false)
+    };
+    var lv = parsed.lastVisited || {};
+    var route = typeof lv.route === "string" && lv.route.indexOf("#/video") !== 0 ? lv.route : "#/chapter/Chap-1";
+    st.lastVisited = { route: route, label: lv.label || "Chap-1 时域离散信号与系统" };
     st.kpStatus = Object.assign({}, parsed.kpStatus);
-    st.watchedVideos = Array.from(new Set(parsed.watchedVideos));
     st.quizRecords = Object.assign({}, parsed.quizRecords || {});
     st.wrongIds = Array.isArray(parsed.wrongIds) ? Array.from(new Set(parsed.wrongIds)) : [];
     st.mockExam = parsed.mockExam && typeof parsed.mockExam === "object"
@@ -253,7 +254,6 @@
   store.resetAll = function () {
     var st = store.getState();
     st.kpStatus = {};
-    st.watchedVideos = [];
     st.quizRecords = {};
     st.wrongIds = [];
     st.mockExam = {
@@ -265,11 +265,6 @@
 
   store.getStats = function () {
     var st = store.getState();
-    var videos = (window.DSP_DATA && window.DSP_DATA.meta && window.DSP_DATA.meta.videoCatalog) || [];
-    var mustVideos = videos.filter(function (v) { return v.priority === "must"; });
-    var watchedSet = {};
-    st.watchedVideos.forEach(function (id) { watchedSet[id] = true; });
-    var mustWatched = mustVideos.filter(function (v) { return watchedSet[v.id]; }).length;
     var masteredKps = 0;
     var reviewingKps = 0;
     Object.keys(st.kpStatus).forEach(function (k) {
@@ -281,17 +276,12 @@
       masteredKps: masteredKps,
       reviewingKps: reviewingKps,
       totalKps: 24,
-      mustWatched: mustWatched,
-      totalMustVideos: mustVideos.length || 19,
-      allWatched: st.watchedVideos.length,
-      totalVideos: videos.length || 28,
       wrongCount: st.wrongIds.length,
       latestExamScore: latestExam ? latestExam.totalScore : null
     };
   };
 
-  // 全站通用数据索引与 HTML 工具
-  var cache = { chapters: null, kpMap: null, kpChapMap: null, videoMap: null };
+  var cache = { chapters: null, kpMap: null, kpChapMap: null };
 
   function buildCache() {
     if (cache.chapters) return;
@@ -307,10 +297,17 @@
         cache.kpChapMap[kp.id] = ch.id;
       });
     });
-    cache.videoMap = {};
-    var vids = (d.meta && d.meta.videoCatalog) || [];
-    vids.forEach(function (v) { cache.videoMap[v.id] = v; });
   }
+
+  DSP._storeCache = { buildCache: buildCache, cache: cache };
+})();
+
+/**
+ * store.js 第 3 段 — 全站通用 helpers 与统一可折叠例题渲染器
+ */
+(function () {
+  var DSP = (window.DSP = window.DSP || {});
+  var sc = DSP._storeCache;
 
   function escapeHtml(str) {
     return String(str == null ? "" : str)
@@ -351,23 +348,110 @@
     return safe;
   }
 
+  function renderOriginBadge(originType, source) {
+    var isGen = originType === "generated";
+    var text = source ? String(source) : (isGen ? "补编 · 仿原题" : "原题");
+    return '<span class="origin-badge ' + (isGen ? "is-generated" : "is-original") + '">' + escapeHtml(text) + "</span>";
+  }
+
+  function renderSingleExample(ex, labelText, groupId) {
+    var preview = String(ex.question || "").replace(/\s+/g, " ").trim();
+    var stepsHtml = (ex.steps || []).map(function (st, i) {
+      return '<li><span class="ex-step-idx">步骤 ' + (i + 1) + "：</span>" + renderRichText(st) + "</li>";
+    }).join("");
+    var svgHtml = ex.diagramSpec && DSP.svg ? '<div class="ex-diagram">' + DSP.svg.renderCard(ex.diagramSpec) + "</div>" : "";
+    return (
+      '<details class="example-item" data-ex-group="' + escapeHtml(groupId) + '">' +
+      '<summary class="example-summary">' +
+      '<span class="example-label">' + escapeHtml(labelText) + "</span>" +
+      renderOriginBadge(ex.originType, ex.source) +
+      '<span class="example-preview">' + renderRichText(preview) + "</span>" +
+      "</summary>" +
+      '<div class="example-body">' +
+      '<div class="example-question"><strong>题目：</strong>' + renderRichText(ex.question || "") + "</div>" +
+      svgHtml +
+      (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "") +
+      (ex.answer ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
+      "</div></details>"
+    );
+  }
+
+  function renderExampleList(examples, moreExamples, groupId) {
+    var mainList = Array.isArray(examples) ? examples : [];
+    var moreList = Array.isArray(moreExamples) ? moreExamples : [];
+    if (!mainList.length && !moreList.length) return "";
+    var gid = String(groupId || "ex");
+    var html = [];
+    html.push(
+      '<div class="example-section" data-ex-section="' + escapeHtml(gid) + '">' +
+      '<div class="example-toolbar">' +
+      '<span class="kp-block-title" style="margin:0">📝 原题例题实战（点击题干展开解析）</span>' +
+      '<button type="button" class="btn btn-sm" data-ex-toggle-all="' + escapeHtml(gid) + '">展开全部例题</button>' +
+      "</div>"
+    );
+    mainList.forEach(function (ex, idx) {
+      html.push(renderSingleExample(ex, "例题 " + (idx + 1), gid));
+    });
+    if (moreList.length) {
+      html.push(
+        '<details class="more-examples-drawer" data-ex-drawer="' + escapeHtml(gid) + '">' +
+        "<summary>📂 展开其余 " + moreList.length + " 道原题</summary>" +
+        '<div class="more-examples-body">' +
+        moreList.map(function (ex, idx) {
+          return renderSingleExample(ex, "原题 " + (idx + 3), gid + "-more");
+        }).join("") +
+        "</div></details>"
+      );
+    }
+    html.push("</div>");
+    return html.join("");
+  }
+
+  function bindExampleEvents(container) {
+    if (!container) return;
+    container.querySelectorAll("details.example-item, details.more-examples-drawer").forEach(function (det) {
+      det.addEventListener("toggle", function () {
+        if (det.open && DSP.math) {
+          DSP.math.resetRenderedFlag(det);
+          DSP.math.renderInlineIn(det);
+        }
+      });
+    });
+    container.querySelectorAll("[data-ex-toggle-all]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var gid = btn.getAttribute("data-ex-toggle-all");
+        var items = container.querySelectorAll('details.example-item[data-ex-group="' + gid + '"]');
+        var anyClosed = false;
+        items.forEach(function (d) { if (!d.open) anyClosed = true; });
+        items.forEach(function (d) {
+          d.open = anyClosed;
+          if (anyClosed && DSP.math) {
+            DSP.math.resetRenderedFlag(d);
+            DSP.math.renderInlineIn(d);
+          }
+        });
+        btn.textContent = anyClosed ? "折叠全部例题" : "展开全部例题";
+      });
+    });
+  }
+
   DSP.helpers = {
     escapeHtml: escapeHtml,
     renderRichText: renderRichText,
-    getAllChapters: function () { buildCache(); return cache.chapters; },
+    renderOriginBadge: renderOriginBadge,
+    renderExampleList: renderExampleList,
+    bindExampleEvents: bindExampleEvents,
+    getAllChapters: function () { sc.buildCache(); return sc.cache.chapters; },
     getChapterById: function (cid) {
-      buildCache();
-      for (var i = 0; i < cache.chapters.length; i++) {
-        if (cache.chapters[i].id === cid) return cache.chapters[i];
+      sc.buildCache();
+      for (var i = 0; i < sc.cache.chapters.length; i++) {
+        if (sc.cache.chapters[i].id === cid) return sc.cache.chapters[i];
       }
-      return cache.chapters[0] || null;
+      return sc.cache.chapters[0] || null;
     },
-    getKpById: function (kpId) { buildCache(); return cache.kpMap[kpId] || null; },
-    getKpChapterId: function (kpId) { buildCache(); return cache.kpChapMap[kpId] || "Chap-1"; },
-    getVideoById: function (vid) { buildCache(); return cache.videoMap[vid] || null; },
-    isBigExamType: function (examType) {
-      return /大题|简答/.test(String(examType || ""));
-    },
+    getKpById: function (kpId) { sc.buildCache(); return sc.cache.kpMap[kpId] || null; },
+    getKpChapterId: function (kpId) { sc.buildCache(); return sc.cache.kpChapMap[kpId] || "Chap-1"; },
+    isBigExamType: function (examType) { return /大题|简答/.test(String(examType || "")); },
     showToast: function (msg) {
       var box = document.getElementById("toast-container");
       if (!box) return;
