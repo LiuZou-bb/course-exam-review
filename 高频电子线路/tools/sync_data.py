@@ -153,11 +153,13 @@ def validate_core_modules(core_map, raw_map):
 
     qc = core_map["quiz_clusters"]
     clusters = qc.get("clusters", [])
-    assert len(clusters) == 12, f"考点簇数量应为 12，实为 {len(clusters)}"
+    assert len(clusters) == qc.get("totalClusters"), f"考点簇数量与 totalClusters 不一致: {len(clusters)} vs {qc.get('totalClusters')}"
     c_ids = []
     for cl in clusters:
         assert cl.get("id") and cl.get("title") and cl.get("redline") and cl.get("memoryHook"), f"考点簇字段不全: {cl.get('id')}"
-        c_ids.extend(cl.get("questionIds", []))
+        qids = cl.get("questionIds", [])
+        assert 1 <= len(qids) <= 8, f"考点簇 {cl.get('id')} 题量应在 1~8 题内，实为 {len(qids)}"
+        c_ids.extend(qids)
     assert len(c_ids) == len(set(c_ids)) == 102, f"考点簇必须零重复零遗漏覆盖 102 题，实为总数 {len(c_ids)} / 去重 {len(set(c_ids))}"
 
 
@@ -223,7 +225,8 @@ def main():
         written.append(write_js(qm, f'window.HF_DATA.quizModules["{qm}"]', quiz_map[qm]))
 
     print("[sync_data] Schema v1.0 与四大口径契约校验全部通过:")
-    print(f"  - 核心数据脚本: {len(CORE_MODULES)} 份 (8章 / 10判断20题 / 4填空组 / 4大题 / 181行余弦表 / 100分模考 / 12考点簇)")
+    cl_cnt = len(core_map["quiz_clusters"]["clusters"])
+    print(f"  - 核心数据脚本: {len(CORE_MODULES)} 份 (8章 / 10判断20题 / 4填空组 / 4大题 / 181行余弦表 / 100分模考 / {cl_cnt}知识组)")
     print(f"  - 测验模块脚本: {len(QUIZ_MODULES)} 份 (总计 {total_q} 题，CH6 占位预留就绪)")
     print(f"  - 测验有效配图: 校验通过 {img_total} 张（本次拷贝 {img_copied} 张，0 缺失）")
     print(f"[sync_data] 已输出 {len(written)} 份数据脚本至 {OUT_DATA_DIR}")

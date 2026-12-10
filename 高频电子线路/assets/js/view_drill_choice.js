@@ -1,6 +1,7 @@
-// 特训页 Tab：选择知识组（12 组知识/套路速查卡 + 题目原地折叠，无乱序、不跳转）
+// 特训页 Tab：选择知识组（18 高内聚记忆组 + 3 独立单点，原地折叠、显示答案速记）
 (function () {
-  let catFilter = "all"; // all | concept | non_concept
+  let catFilter = "all"; // all | concept | practice | solo
+  let showAnswers = false;
   const openClusterIds = new Set();
   const multiDraft = {};
 
@@ -15,7 +16,7 @@
   function renderClusterQuestion(q, idx, st) {
     const { escHtml, fmtRich, renderImagesHtml } = window.HF_APP.utils;
     const prog = st.quizProgress[q.id];
-    const isMultiEditing = q.type === "multi" && (!prog || Object.prototype.hasOwnProperty.call(multiDraft, q.id));
+    const isMultiEditing = !showAnswers && q.type === "multi" && (!prog || Object.prototype.hasOwnProperty.call(multiDraft, q.id));
     const draftSel = multiDraft[q.id] || [];
     const normAns = q.type === "multi" ? normMulti(q.answer) : q.answer;
     const ma = q.memoryAid || null;
@@ -29,23 +30,25 @@
             <span class="badge">${escHtml(q.chapter)}</span>
             <span class="badge badge-cyan">${typeLabel(q.type)}</span>
           </div>
-          ${q.type === "multi" && prog && !isMultiEditing ? `<button type="button" class="btn btn-sm" data-dc-redo="${escHtml(q.id)}">↺ 重做</button>` : ""}
+          ${!showAnswers && q.type === "multi" && prog && !isMultiEditing ? `<button type="button" class="btn btn-sm" data-dc-redo="${escHtml(q.id)}">↺ 重做</button>` : ""}
         </div>
         <div style="font-size:14.5px;font-weight:500;margin-bottom:6px;">${fmtRich(q.stemText)}</div>
         ${renderImagesHtml(q.stemImages, `${q.id} 题干配图`)}
         <div class="opt-list">
           ${(q.options || []).map((o) => {
             let cls = "";
-            if (isMultiEditing) {
+            const isAns = q.type === "multi" ? normAns.includes(o.key) : normAns === o.key;
+            if (showAnswers) {
+              if (isAns) cls = "correct";
+            } else if (isMultiEditing) {
               if (draftSel.includes(o.key)) cls = "selected";
             } else if (prog) {
-              const isAns = q.type === "multi" ? normAns.includes(o.key) : normAns === o.key;
               const isPicked = q.type === "multi" ? String(prog.selected).includes(o.key) : prog.selected === o.key;
               if (isAns) cls = "correct";
               else if (isPicked) cls = "wrong";
             }
             return `
-              <button type="button" class="opt-btn ${cls}" data-dc-qid="${escHtml(q.id)}" data-dc-key="${escHtml(o.key)}" data-dc-type="${q.type}">
+              <button type="button" class="opt-btn ${cls}" ${showAnswers ? 'aria-disabled="true" style="cursor:default;"' : ""} data-dc-qid="${escHtml(q.id)}" data-dc-key="${escHtml(o.key)}" data-dc-type="${q.type}">
                 <span class="opt-key">${escHtml(o.key)}</span>
                 <div style="flex:1;min-width:0;">
                   ${o.text ? `<div>${fmtRich(o.text)}</div>` : ""}
@@ -61,7 +64,16 @@
             ${prog ? `<button type="button" class="btn btn-sm" data-dc-cancel="${escHtml(q.id)}">取消重做</button>` : ""}
           </div>
         ` : ""}
-        ${prog && !isMultiEditing ? `
+        ${showAnswers ? `
+          <div class="memory-aid-card" style="margin-top:8px;">
+            <div style="margin-bottom:6px;font-size:13px;">
+              <strong class="text-ok">👁️ 正确答案：<span class="mono">${escHtml(normAns)}</span></strong>
+            </div>
+            ${ma && ma.memoryHook
+              ? `<div class="memory-hook-line" style="margin-bottom:0;">⚡ 秒记口诀：${fmtRich(ma.memoryHook)}</div>`
+              : `<div class="memory-verified-sub" style="margin-top:0;padding-top:0;border-top:none;"><strong>核实解析：</strong>${fmtRich(verified)}</div>`}
+          </div>
+        ` : prog && !isMultiEditing ? `
           <div class="memory-aid-card" style="margin-top:8px;">
             <div style="margin-bottom:6px;font-size:13px;">
               <strong class="${prog.isCorrect ? "text-ok" : "text-danger"}">${prog.isCorrect ? "✓ 回答正确" : "✕ 回答错误"}</strong>
@@ -81,13 +93,15 @@
     const total = qs.length;
     const passed = qs.filter((q) => st.quizProgress[q.id] && st.quizProgress[q.id].isCorrect).length;
     const cleared = total > 0 && passed === total;
+    const isSolo = cl.groupType === "solo";
     const badgeMap = {
-      concept: { text: "🧠 考概念", bCls: "badge-cyan", cCls: "" },
+      concept: { text: "🧠 概念记忆组", bCls: "badge-cyan", cCls: "" },
       formula: { text: "📐 公式判别", bCls: "badge-formula", cCls: "cl-formula" },
       calc: { text: "🧮 定量速算", bCls: "badge-amber", cCls: "cl-calc" },
       diagram: { text: "🖼️ 识图看波", bCls: "badge-ok", cCls: "cl-diagram" },
+      solo: { text: "🧩 独立单点", bCls: "badge-amber", cCls: "cl-calc" },
     };
-    const bm = badgeMap[cl.subCategory] || badgeMap.concept;
+    const bm = badgeMap[cl.subCategory] || (isSolo ? badgeMap.solo : badgeMap.concept);
 
     return `
       <section id="cluster-card-${escHtml(cl.id)}" class="cluster-card ${bm.cCls} ${cleared ? "cl-cleared" : ""}">
@@ -101,6 +115,7 @@
             ${cleared ? `✓ 已通关 ${passed}/${total}` : `已过 ${passed}/${total}`}
           </span>
         </div>
+        ${isSolo ? `<div class="banner-amber" style="padding:7px 10px;margin-bottom:8px;font-size:13px;"><strong>🧩 独立单点题（不强行凑组，各自单独记 1 句）</strong></div>` : ""}
         <h3 style="font-size:16px;margin-bottom:6px;">${fmtRich(cl.title)}</h3>
         <div class="cluster-redline"><strong>🚩 核心红线：</strong>${fmtRich(cl.redline)}</div>
         ${(cl.keyPoints || []).length ? `
@@ -136,22 +151,33 @@
       catFilter = "all";
     }
 
-    const cntConcept = allClusters.filter((c) => c.category === "concept").length;
-    const cntNonConcept = allClusters.filter((c) => c.category === "non_concept").length;
-    const visibleClusters = allClusters.filter((c) => catFilter === "all" || c.category === catFilter);
+    const getGroupType = (c) => c.groupType || (c.category === "solo" ? "solo" : c.category === "non_concept" ? "practice" : "concept");
+    const cntConcept = allClusters.filter((c) => getGroupType(c) === "concept").length;
+    const cntPractice = allClusters.filter((c) => getGroupType(c) === "practice").length;
+    const soloQTotal = allClusters.filter((c) => getGroupType(c) === "solo").reduce((acc, c) => acc + (c.questionIds || []).length, 0);
+    const visibleClusters = allClusters.filter((c) => catFilter === "all" || getGroupType(c) === catFilter);
 
     bodyEl.innerHTML = `
       <div class="view-mode-bar card" style="padding:10px 14px;margin-bottom:14px;">
         <div class="chip-list">
-          <button type="button" class="btn btn-sm ${catFilter === "all" ? "active" : ""}" data-dccat="all">全部 (${allClusters.length}组)</button>
-          <button type="button" class="btn btn-sm ${catFilter === "concept" ? "active" : ""}" data-dccat="concept">🧠 考概念 (${cntConcept}组)</button>
-          <button type="button" class="btn btn-sm ${catFilter === "non_concept" ? "active" : ""}" data-dccat="non_concept">⚡ 非概念·公式/速算/识图 (${cntNonConcept}组)</button>
+          <button type="button" class="btn btn-sm ${catFilter === "all" ? "active" : ""}" data-dccat="all">全部 (${allClusters.length})</button>
+          <button type="button" class="btn btn-sm ${catFilter === "concept" ? "active" : ""}" data-dccat="concept">🧠 概念记忆组 (${cntConcept})</button>
+          <button type="button" class="btn btn-sm ${catFilter === "practice" ? "active" : ""}" data-dccat="practice">⚡ 公式/识图/速算 (${cntPractice})</button>
+          ${soloQTotal > 0 ? `<button type="button" class="btn btn-sm ${catFilter === "solo" ? "active" : ""}" data-dccat="solo">🧩 独立单点 (${soloQTotal}题)</button>` : ""}
         </div>
         <div class="chip-list">
+          <button type="button" class="btn btn-sm ${showAnswers ? "btn-ok active" : ""}" id="dc-toggle-answers">👁️ 显示答案：${showAnswers ? "开" : "关"}</button>
           <button type="button" class="btn btn-sm" id="dc-expand-all">📂 全部展开</button>
           <button type="button" class="btn btn-sm" id="dc-collapse-all">📁 全部收起</button>
         </div>
       </div>
+
+      ${showAnswers ? `
+        <div class="recite-banner">
+          <span><strong>👁️ 显示答案已开：</strong>展开任意知识组直接绿框标出正确答案与一句秒记口诀，记牢后关掉“显示答案”即可闭眼点选检验！</span>
+          <button type="button" class="btn btn-sm" id="dc-hide-answers-now">🙈 关掉答案去检验</button>
+        </div>
+      ` : ""}
 
       <div id="dc-clusters-wrap">
         ${visibleClusters.map((cl) => {
@@ -166,6 +192,13 @@
     bodyEl.querySelectorAll("[data-dccat]").forEach((b) => {
       b.addEventListener("click", () => { catFilter = b.dataset.dccat; rerender(); });
     });
+    bodyEl.querySelector("#dc-toggle-answers").addEventListener("click", () => {
+      showAnswers = !showAnswers;
+      showToast(showAnswers ? "已开启显示答案（直接绿框标答+秒记口诀）" : "已隐藏答案，可闭眼点选检验", "ok");
+      rerender();
+    });
+    const hideNowBtn = bodyEl.querySelector("#dc-hide-answers-now");
+    if (hideNowBtn) hideNowBtn.addEventListener("click", () => { showAnswers = false; rerender(); });
     bodyEl.querySelector("#dc-expand-all").addEventListener("click", () => {
       visibleClusters.forEach((c) => openClusterIds.add(c.id));
       rerender();
@@ -188,6 +221,7 @@
     bodyEl.querySelectorAll("[data-dc-qid]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         if (e.target.closest("[data-lightbox-img]")) return;
+        if (showAnswers) return;
         const qid = btn.dataset.dcQid;
         const key = btn.dataset.dcKey;
         const type = btn.dataset.dcType;

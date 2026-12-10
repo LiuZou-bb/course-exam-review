@@ -14,7 +14,11 @@
     const st = store.getState();
     const { renderMath } = window.HF_APP.utils;
 
-    const clusterCount = ((window.HF_DATA.quizClusters && window.HF_DATA.quizClusters.clusters) || []).length || 12;
+    const qc = window.HF_DATA.quizClusters || {};
+    const allCls = qc.clusters || [];
+    const regularCount = qc.regularClusters || allCls.filter((c) => c.groupType !== "solo").length || 18;
+    const soloQCount = allCls.filter((c) => c.groupType === "solo").reduce((acc, c) => acc + (c.questionIds || []).length, 0);
+    const choiceTabLabel = soloQCount > 0 ? `📘 选择知识组 (${regularCount}组+${soloQCount}散题)` : `📘 选择知识组 (${regularCount}组)`;
     const judgeDone = Object.keys(st.judgeProgress || {}).length;
     const judgeRight = Object.values(st.judgeProgress || {}).filter((x) => x.isCorrect).length;
 
@@ -22,10 +26,10 @@
       <div class="page-head">
         <div>
           <h1 class="page-title">⚡ 选择 · 判断 · 填空规范特训</h1>
-          <p class="page-subtitle">12 组知识速查卡原地练题 + 10 大判断红线（10 分）+ 4 大填空逐字默写（16 分）</p>
+          <p class="page-subtitle">${regularCount} 组高内聚知识速查卡（+${soloQCount} 独立散题）原地记忆 + 10 大判断红线 + 4 大填空逐字默写</p>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
-          <button type="button" class="btn ${activeTab === "choice" ? "active" : ""}" data-dtab="choice">📘 选择知识组 (${clusterCount}组)</button>
+          <button type="button" class="btn ${activeTab === "choice" ? "active" : ""}" data-dtab="choice">${choiceTabLabel}</button>
           <button type="button" class="btn ${activeTab === "judge" ? "active" : ""}" data-dtab="judge">⚖️ 判断特训 (20题 · ${judgeRight}/${judgeDone})</button>
           <button type="button" class="btn ${activeTab === "fill" ? "active" : ""}" data-dtab="fill">✍️ 填空逐字默写 (F1–F4)</button>
         </div>
