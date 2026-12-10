@@ -27,6 +27,7 @@ CORE_MODULES = [
     ("big_problems", "bigProblems"),
     ("cosine_table", "cosineTable"),
     ("mock_exam", "mockExam"),
+    ("quiz_clusters", "quizClusters"),
 ]
 
 QUIZ_MODULES = [
@@ -150,6 +151,15 @@ def validate_core_modules(core_map, raw_map):
     sec_sum = sum(s["totalPoints"] for s in me["sections"].values())
     assert sec_sum == 100, f"模拟卷四部分总分之和应为 100，实为 {sec_sum}"
 
+    qc = core_map["quiz_clusters"]
+    clusters = qc.get("clusters", [])
+    assert len(clusters) == 12, f"考点簇数量应为 12，实为 {len(clusters)}"
+    c_ids = []
+    for cl in clusters:
+        assert cl.get("id") and cl.get("title") and cl.get("redline") and cl.get("memoryHook"), f"考点簇字段不全: {cl.get('id')}"
+        c_ids.extend(cl.get("questionIds", []))
+    assert len(c_ids) == len(set(c_ids)) == 102, f"考点簇必须零重复零遗漏覆盖 102 题，实为总数 {len(c_ids)} / 去重 {len(set(c_ids))}"
+
 
 def sync_quiz_images(img_records, mock_exam):
     """精选只读拷贝所有测验与模拟卷引用的有效配图，并断言 0 缺失、字节 > 0。"""
@@ -201,6 +211,9 @@ def main():
 
     validate_core_modules(core_map, raw_map)
     total_q, img_records = validate_quiz_modules(quiz_map)
+    all_quiz_ids = {q["id"] for m in quiz_map.values() for q in m.get("questions", [])}
+    cluster_q_ids = {qid for cl in core_map["quiz_clusters"]["clusters"] for qid in cl.get("questionIds", [])}
+    assert cluster_q_ids == all_quiz_ids, f"quiz_clusters 题号集合与测验模块不完全一致: 差集 {cluster_q_ids ^ all_quiz_ids}"
     img_total, img_copied = sync_quiz_images(img_records, core_map["mock_exam"])
 
     written = []
@@ -210,7 +223,7 @@ def main():
         written.append(write_js(qm, f'window.HF_DATA.quizModules["{qm}"]', quiz_map[qm]))
 
     print("[sync_data] Schema v1.0 与四大口径契约校验全部通过:")
-    print(f"  - 核心数据脚本: {len(CORE_MODULES)} 份 (8章 / 10判断方向20题 / 4填空组 / 4大题 / 181行余弦表 / 100分模考)")
+    print(f"  - 核心数据脚本: {len(CORE_MODULES)} 份 (8章 / 10判断20题 / 4填空组 / 4大题 / 181行余弦表 / 100分模考 / 12考点簇)")
     print(f"  - 测验模块脚本: {len(QUIZ_MODULES)} 份 (总计 {total_q} 题，CH6 占位预留就绪)")
     print(f"  - 测验有效配图: 校验通过 {img_total} 张（本次拷贝 {img_copied} 张，0 缺失）")
     print(f"[sync_data] 已输出 {len(written)} 份数据脚本至 {OUT_DATA_DIR}")

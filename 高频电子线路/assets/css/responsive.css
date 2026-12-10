@@ -56,11 +56,12 @@
   .topbar { padding: 0 8px; gap: 6px; }
   .topbar-left, .topbar-right { gap: 6px; }
   .icon-btn { width: 34px; height: 34px; flex-shrink: 0; }
-  .card, .roi-hero, .routine-card, .lab-panel { padding: 13px 12px; max-width: 100%; }
+  .card, .roi-hero, .routine-card, .lab-panel, .cluster-card { padding: 13px 12px; max-width: 100%; }
+  .cluster-fold-body { padding: 10px 8px 2px; }
   .grid-2, .grid-4, .cbrt-grid { grid-template-columns: 1fr; }
   .badge, .chip { white-space: normal; text-align: left; word-break: break-word; max-width: 100%; }
   .btn { white-space: normal; text-align: center; }
-  .formula-box, .kc-block, .banner-danger, .banner-info, .banner-amber, .analysis-box, .memory-aid-card {
+  .formula-box, .kc-block, .banner-danger, .banner-info, .banner-amber, .analysis-box, .memory-aid-card, .cluster-redline {
     max-width: 100%; overflow-x: auto; word-break: break-word;
   }
   .lab-slider-group { min-width: 0; width: 100%; flex-wrap: wrap; }

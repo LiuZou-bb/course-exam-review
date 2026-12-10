@@ -46,6 +46,19 @@
       });
     });
 
+    // 2.5 12 个黄金考点/套路簇（特训页原地折叠背题）
+    ((D.quizClusters && D.quizClusters.clusters) || []).forEach((cl) => {
+      docs.push({
+        cat: "drill",
+        badge: `${cl.id} · ${cl.subLabel || "知识组"}`,
+        title: `${cl.chapterTag || ""} · ${cl.title}`,
+        snippet: `⚡ ${cl.memoryHook || cl.redline}`,
+        haystack: normText(`${cl.id} ${cl.chapterTag} ${cl.subLabel} ${cl.title} ${cl.redline} ${(cl.keyPoints || []).join(" ")} ${cl.memoryHook}`),
+        route: `#/drill?tab=choice&cluster=${encodeURIComponent(cl.id)}`,
+        anchor: `cluster-card-${cl.id}`,
+      });
+    });
+
     // 3. 课后测验（内置 + 通道 B 本地导入）
     store.getAllQuestions().forEach((q) => {
       const optTxt = (q.options || []).map((o) => `${o.key}.${o.text || ""}`).join(" ");

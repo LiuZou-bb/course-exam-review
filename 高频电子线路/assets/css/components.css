@@ -96,6 +96,41 @@ html[data-theme="dark"] .badge-formula { background: rgba(167, 139, 250, 0.18); 
   background: var(--signal-ok-soft); border: 1px solid rgba(5, 150, 105, 0.35); border-left: 4px solid var(--signal-ok);
 }
 
+/* 考点/套路组块记忆卡片与原地折叠题区 */
+.view-mode-bar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  margin-bottom: 12px;
+}
+.cluster-card {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline); border-top: 3.5px solid var(--accent-cyan);
+  border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+  max-width: 100%; overflow-wrap: break-word;
+}
+.cluster-card.cl-formula { border-top-color: #7c3aed; }
+.cluster-card.cl-calc { border-top-color: var(--signal-amber); }
+.cluster-card.cl-diagram { border-top-color: var(--signal-ok); }
+.cluster-card.cl-cleared { border-color: rgba(5, 150, 105, 0.45); }
+.cluster-redline {
+  padding: 8px 11px; border-radius: 8px; margin: 8px 0; font-size: 13.5px;
+  background: var(--signal-danger-soft); border-left: 3px solid var(--signal-danger);
+}
+.cluster-kp-list { margin: 6px 0 8px; padding-left: 1.25rem; font-size: 13.5px; line-height: 1.6; }
+.cluster-kp-list li { margin-bottom: 4px; }
+.cluster-fold {
+  margin-top: 10px; border: 1px solid var(--border-strong); border-radius: 9px;
+  background: var(--bg-subtle); overflow: hidden;
+}
+.cluster-fold > summary {
+  cursor: pointer; list-style: none; padding: 10px 13px; font-weight: 700; font-size: 13.5px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  user-select: none; min-height: 42px;
+}
+.cluster-fold > summary::-webkit-details-marker { display: none; }
+.cluster-fold > summary:hover { background: var(--bg-elevated); }
+.cluster-fold[open] > summary { border-bottom: 1px solid var(--border-hairline); background: var(--bg-elevated); }
+.cluster-fold-body { padding: 12px 12px 2px; background: var(--bg-canvas); }
+.cluster-fold-body .card { margin-bottom: 12px; }
+
 /* 警示横幅与 K1-K4 高危红警卡 */
 .banner-danger {
   background: var(--signal-danger-soft); border: 1px solid rgba(220, 38, 38, 0.35);

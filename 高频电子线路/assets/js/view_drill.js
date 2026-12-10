@@ -6,24 +6,26 @@
   const fillResults = {};
 
   function renderDrill(container, params) {
-    if (params && (params.tab === "judge" || params.tab === "fill")) {
+    if (params && (params.tab === "choice" || params.tab === "judge" || params.tab === "fill")) {
       activeTab = params.tab;
     }
     const djf = window.HF_DATA.drillJudgeFill;
     const store = window.HF_APP.store;
     const st = store.getState();
-    const { escHtml, fmtRich, renderMath } = window.HF_APP.utils;
+    const { renderMath } = window.HF_APP.utils;
 
+    const clusterCount = ((window.HF_DATA.quizClusters && window.HF_DATA.quizClusters.clusters) || []).length || 12;
     const judgeDone = Object.keys(st.judgeProgress || {}).length;
     const judgeRight = Object.values(st.judgeProgress || {}).filter((x) => x.isCorrect).length;
 
     container.innerHTML = `
       <div class="page-head">
         <div>
-          <h1 class="page-title">⚡ 判断与填空规范特训（保底 26 分关键阵地）</h1>
-          <p class="page-subtitle">100% 锁定 10 大判断红线（10 分）与 4 大填空逐字判词方向（16 分），严打高频错别字</p>
+          <h1 class="page-title">⚡ 选择 · 判断 · 填空规范特训</h1>
+          <p class="page-subtitle">12 组知识速查卡原地练题 + 10 大判断红线（10 分）+ 4 大填空逐字默写（16 分）</p>
         </div>
         <div class="tab-bar" style="margin-bottom:0;">
+          <button type="button" class="btn ${activeTab === "choice" ? "active" : ""}" data-dtab="choice">📘 选择知识组 (${clusterCount}组)</button>
           <button type="button" class="btn ${activeTab === "judge" ? "active" : ""}" data-dtab="judge">⚖️ 判断特训 (20题 · ${judgeRight}/${judgeDone})</button>
           <button type="button" class="btn ${activeTab === "fill" ? "active" : ""}" data-dtab="fill">✍️ 填空逐字默写 (F1–F4)</button>
         </div>
@@ -36,10 +38,15 @@
     });
 
     const bodyEl = container.querySelector("#drill-body");
-    if (activeTab === "judge") renderJudgeTab(bodyEl, djf, st, store, container);
-    else renderFillTab(bodyEl, djf, st, store, container);
-
-    renderMath(container);
+    if (activeTab === "choice" && window.HF_APP.drillChoice) {
+      window.HF_APP.drillChoice.render(bodyEl, container, params);
+    } else if (activeTab === "judge") {
+      renderJudgeTab(bodyEl, djf, st, store, container);
+      renderMath(container);
+    } else {
+      renderFillTab(bodyEl, djf, st, store, container);
+      renderMath(container);
+    }
   }
 
   function renderJudgeTab(bodyEl, djf, st, store, root) {
