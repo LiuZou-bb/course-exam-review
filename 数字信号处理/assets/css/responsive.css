@@ -289,3 +289,42 @@
     overflow-x: auto;
   }
 }
+
+
+/* 认题卡与三步流大题区 — 手机端 390×844 零横向溢出适配 */
+@media (max-width: 768px) {
+  .recognize-box,
+  .recognize-box.is-compact,
+  .recognize-prompt,
+  .recognize-triggers,
+  .recognize-chips,
+  .recognize-trigger-chip,
+  .recognize-distinguish,
+  .bp-flow-divider,
+  .bp-embedded-panel {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .recognize-box {
+    padding: 12px 10px;
+  }
+
+  .recognize-prompt,
+  .recognize-distinguish {
+    padding: 8px 10px;
+    overflow-x: auto;
+  }
+
+  .recognize-trigger-chip {
+    border-radius: var(--radius-sm);
+    padding: 4px 8px;
+    font-size: 0.8rem;
+  }
+
+  .bp-embedded-panel {
+    padding: 10px;
+  }
+}

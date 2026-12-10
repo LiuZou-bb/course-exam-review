@@ -33,11 +33,33 @@
     return rt(s);
   }
 
-  function renderTopicBody(topic) {
+  function renderRecognizeBox(rec) {
+    if (!rec) return "";
+    var chips = (rec.triggers || []).map(function (tr) {
+      return '<span class="recognize-trigger-chip">' + rt(tr) + "</span>";
+    }).join("");
+    return (
+      '<section class="recognize-box">' +
+      '<div class="recognize-title">① 考场怎么认出这道题？（3 秒认题卡）</div>' +
+      (rec.typicalPrompt
+        ? '<div class="recognize-prompt"><span class="recognize-label">🎯 典型题干：</span><div class="recognize-text">' + rt(rec.typicalPrompt) + "</div></div>"
+        : "") +
+      (chips
+        ? '<div class="recognize-triggers"><span class="recognize-label">🔎 3 秒认题信号词：</span><div class="recognize-chips">' + chips + "</div></div>"
+        : "") +
+      (rec.distinguish
+        ? '<div class="recognize-distinguish"><span class="recognize-label">⚖️ 易混题型区分：</span><div class="recognize-text">' + rt(rec.distinguish) + "</div></div>"
+        : "") +
+      "</section>"
+    );
+  }
+
+  function renderTopicBody(topic, bp) {
     var kp = DSP.helpers.getKpById(topic.kpId);
     var chapId = DSP.helpers.getKpChapterId(topic.kpId);
     var kpName = kp ? kp.name : topic.kpId;
     var parts = [];
+    var bpData = bp || {};
 
     // 专题抬头
     parts.push(
@@ -52,7 +74,15 @@
       "</div></div></div>"
     );
 
-    // 高危扣分红线置顶红框
+    // ① 考场怎么认出这道题？（认题卡置顶第 1 位）
+    if (topic.recognize) {
+      parts.push(renderRecognizeBox(topic.recognize));
+    }
+
+    // ② 认出来就按这套路做
+    parts.push('<div class="bp-flow-divider">② 认出来就按这套路做</div>');
+
+    // 高危扣分红线
     if (topic.redLines && topic.redLines.length) {
       parts.push(
         '<div class="redline-box">' +
@@ -90,6 +120,14 @@
       parts.push("</div>");
     }
 
+    // 专属工具嵌入：BP-06 紧跟模板放 KP-19 6 组合速背切换器；BP-04 紧跟模板放手算速诀表
+    if (topic.id === "BP-06" && DSP._bpParts && DSP._bpParts.renderIirTrainer) {
+      parts.push('<div class="kp-block">' + DSP._bpParts.renderIirTrainer(bpData.iirDesignMatrix, true) + "</div>");
+    }
+    if (topic.id === "BP-04" && DSP._bpParts && DSP._bpParts.renderHandCalcPanel) {
+      parts.push('<div class="kp-block">' + DSP._bpParts.renderHandCalcPanel(bpData.fftHandCalcTable, true) + "</div>");
+    }
+
     // 阅卷采分点三列表格
     if (topic.rubric && topic.rubric.length) {
       var rows = topic.rubric.map(function (r) {
@@ -106,9 +144,15 @@
       );
     }
 
-    // 原题例题可折叠实战区（2 道主原题 + 折叠其余原题）
-    var exHtml = DSP.helpers.renderExampleList(topic.examples, topic.moreExamples, topic.id);
-    if (exHtml) parts.push('<div class="kp-block">' + exHtml + "</div>");
+    // ③ 本大题全部原题实战（全部平铺，有几道放几道，0 二级抽屉）
+    var exHtml = DSP.helpers.renderExampleList(topic.examples, topic.moreExamples, "bp-" + topic.id, {
+      flatAll: true,
+      title: "📝 本大题全部原题实战"
+    });
+    if (exHtml) {
+      parts.push('<div class="bp-flow-divider">③ 本大题全部原题实战</div>');
+      parts.push('<div class="kp-block">' + exHtml + "</div>");
+    }
 
     parts.push("</article>");
     return parts.join("");
@@ -124,7 +168,7 @@
   var esc = P.esc;
   var rt = P.rt;
 
-  function renderIirTrainer(matrix) {
+  function renderIirTrainer(matrix, embedded) {
     if (!matrix || !Array.isArray(matrix.combinations) || !matrix.combinations.length) return "";
     var methods = matrix.methods || ["双线性变换法", "脉冲响应不变法"];
     var types = matrix.filterTypes || ["高通", "带通", "带阻"];
@@ -156,8 +200,9 @@
       );
     }).join("");
 
+    var boxCls = (embedded ? "bp-embedded-panel" : "card") + (st.iirFlipMode ? " iir-flip-mode" : "");
     return (
-      '<section class="card' + (st.iirFlipMode ? " iir-flip-mode" : "") + '" id="bp-iir-trainer">' +
+      '<section class="' + boxCls + '" id="bp-iir-trainer">' +
       '<div class="section-header" style="margin-bottom:10px">' +
       '<div><h2 class="card-title" style="margin:0">🎯 KP-19 专属：IIR 6 步 6 组合一键切换背诵器（8 分简答题必拿）</h2>' +
       '<p class="page-subtitle">严守课堂 6 步主干（2 种映射方法 × 3 种滤波器类型），第 2、6 步各 2 分必写公式</p></div>' +
@@ -175,7 +220,7 @@
     );
   }
 
-  function renderHandCalcPanel(fftTbl) {
+  function renderHandCalcPanel(fftTbl, embedded) {
     var st = P.state;
     var fftHtml = "";
     if (fftTbl && Array.isArray(fftTbl.headers)) {
@@ -222,7 +267,7 @@
     }).join("");
 
     return (
-      '<section class="card" id="bp-handcalc">' +
+      '<section class="' + (embedded ? "bp-embedded-panel" : "card") + '" id="bp-handcalc">' +
       '<div class="section-header" style="margin-bottom:' + (st.handCalcOpen ? "12px" : "0") + '">' +
       '<div><h2 class="card-title" style="margin:0">🧮 禁计算器考场手算速诀表（DFT/FFT · $W_8^r$ · 三角 · 分贝）</h2>' +
       '<p class="page-subtitle">本次期末禁带计算器，提前熟记常用数值与根式心算技巧</p></div>' +
@@ -270,7 +315,7 @@
   }
 
   function renderView(container) {
-    var bp = (window.DSP_DATA && window.DSP_DATA.big_problems) || {};
+    var bp = DSP.helpers.getBigProblemsData();
     var topics = bp.topics || [];
     if (!topics.length) {
       container.innerHTML = '<div class="card muted">未加载到大题专题数据。</div>';
@@ -289,20 +334,20 @@
       );
     }).join("");
 
-    // BP-06 时把 KP-19 背诵器前置在专题卡片紧后；BP-04 时默认展开手算速诀表
-    var iirHtml = P.renderIirTrainer(bp.iirDesignMatrix);
-    var handCalcHtml = P.renderHandCalcPanel(bp.fftHandCalcTable);
+    // BP-06 / BP-04 的专属面板已嵌入到“② 认出来就按这套路做”内部，避免底部重复渲染
+    var iirHtml = active.id === "BP-06" ? "" : P.renderIirTrainer(bp.iirDesignMatrix, false);
+    var handCalcHtml = active.id === "BP-04" ? "" : P.renderHandCalcPanel(bp.fftHandCalcTable, false);
 
     container.innerHTML =
       '<div class="section-header">' +
       '<div><h1 class="page-title">🧮 7 大题专项（约 64 分）</h1>' +
-      '<p class="page-subtitle">标准作答模板 + 背诵遮罩 + 采分点 + 原题例题折叠实战 + KP-19 6组合背诵器 + 禁计算器速诀表</p></div>' +
+      '<p class="page-subtitle">① 3 秒认题 → ② 红线与标准作答套路 → ③ 全部原题平铺实战 + KP-19 背诵器 + 禁计算器速诀表</p></div>' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
       '<button type="button" class="btn btn-sm" id="btn-jump-iir">🎯 KP-19 背诵器</button>' +
       '<button type="button" class="btn btn-sm" id="btn-jump-handcalc">⚡ 手算速诀表</button>' +
       "</div></div>" +
       '<div class="bp-tabs" role="tablist" aria-label="7大必考专题">' + tabsHtml + "</div>" +
-      P.renderTopicBody(active) +
+      P.renderTopicBody(active, bp) +
       iirHtml +
       handCalcHtml;
 
@@ -399,7 +444,7 @@
   }
 
   function render(container, query) {
-    var bp = (window.DSP_DATA && window.DSP_DATA.big_problems) || {};
+    var bp = DSP.helpers.getBigProblemsData();
     var topics = bp.topics || [];
     resolveTopic(topics, query);
     if (P.state.topicId === "BP-04") P.state.handCalcOpen = true;

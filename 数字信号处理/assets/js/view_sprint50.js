@@ -224,10 +224,10 @@
     );
   }
 
-  function renderKpInlineBody(task, kp) {
-    if (!kp) return '<p class="muted">考点数据加载中…</p>';
+  function renderKpInlineBody(task, kp, bp) {
+    if (!kp && !bp) return '<p class="muted">考点数据加载中…</p>';
     var parts = [];
-    if (kp.howToSolve && kp.howToSolve.length) {
+    if (kp && kp.howToSolve && kp.howToSolve.length) {
       parts.push(
         '<div class="sprint-sub-block">' +
         '<div class="kp-block-title">🪜 考场必套步骤</div>' +
@@ -236,7 +236,7 @@
         "</ol></div>"
       );
     }
-    if (kp.formulas && kp.formulas.length) {
+    if (kp && kp.formulas && kp.formulas.length) {
       parts.push(
         '<div class="sprint-sub-block">' +
         '<div class="kp-block-title">📐 必背核心公式</div>' +
@@ -253,16 +253,43 @@
         "</div></div>"
       );
     }
-    var exHtml = DSP.helpers.renderExampleList((kp.examples || []).slice(0, 2), [], "sprint-" + task.id);
+    var mainEx = bp ? (bp.examples || []) : ((kp && kp.examples) || []);
+    var moreEx = bp ? (bp.moreExamples || []) : [];
+    var exHtml = DSP.helpers.renderExampleList(mainEx, moreEx, "sprint-" + task.id, {
+      flatAll: true,
+      title: "📝 本大题全部真实原题"
+    });
     if (exHtml) parts.push('<div class="sprint-sub-block">' + exHtml + "</div>");
     return parts.join("");
+  }
+
+  function renderSprintRecognize(bp) {
+    var rec = bp && bp.recognize;
+    if (!rec) return "";
+    var chips = (rec.triggers || []).map(function (tr) {
+      return '<span class="recognize-trigger-chip">' + rt(tr) + "</span>";
+    }).join("");
+    return (
+      '<div class="recognize-box is-compact">' +
+      '<div class="recognize-title">🎯 考场题干长什么样</div>' +
+      (rec.typicalPrompt
+        ? '<div class="recognize-prompt"><div class="recognize-text">' + rt(rec.typicalPrompt) + "</div></div>"
+        : "") +
+      (chips
+        ? '<div class="recognize-triggers"><span class="recognize-label">🔎 3 秒认题信号词：</span><div class="recognize-chips">' + chips + "</div></div>"
+        : "") +
+      "</div>"
+    );
   }
 
   function renderKpTaskCard(task, idx) {
     var done = DSP.store.isSprintDone(task.id);
     var kp = DSP.helpers.getKpById(task.kpId);
+    var bp = DSP.helpers.getBigProblemByKpId(task.kpId);
     var chapId = DSP.helpers.getKpChapterId(task.kpId);
-    var exCount = kp && Array.isArray(kp.examples) ? Math.min(2, kp.examples.length) : 2;
+    var totalExCount = bp
+      ? (bp.examples || []).length + (bp.moreExamples || []).length
+      : (kp && Array.isArray(kp.examples) ? kp.examples.length : 0);
     return (
       '<article class="sprint-card' + (done ? " is-done" : "") + '" data-sprint-card="' + esc(task.id) + '">' +
       '<div class="sprint-card-head">' +
@@ -280,15 +307,16 @@
       "<span>" + (done ? "✓ 已吃透 (+" + task.points + "分)" : "我已吃透 (+" + task.points + "分)") + "</span>" +
       "</label>" +
       "</div>" +
-      '<div class="sprint-tip-row"><strong>💡 一句话套路：</strong>' + rt(task.tip) + "</div>" +
+      renderSprintRecognize(bp) +
+      '<div class="sprint-tip-row"><strong>⚡ 核心套路：</strong>' + rt(task.tip) + "</div>" +
       '<div class="sprint-redline-row"><strong>🚨 致命红线：</strong>' + rt(task.redLine) + "</div>" +
       '<div class="sprint-card-actions">' +
       '<a class="btn btn-sm btn-primary" href="#/big-problems?topic=' + esc(task.bpId) + '">' + esc(task.bpBtnText) + "</a>" +
       '<a class="btn btn-sm" href="#/chapter/' + esc(chapId) + "?kp=" + esc(task.kpId) + '">📘 查看完整考点</a>' +
       "</div>" +
       '<details class="sprint-inline-study" data-sprint-inline="' + esc(task.id) + '">' +
-      "<summary>📖 展开必套公式 + " + exCount + " 道原题速练（零跳转原地通关）</summary>" +
-      '<div class="sprint-inline-body">' + renderKpInlineBody(task, kp) + "</div>" +
+      "<summary>📖 展开必套公式 + 全部 " + totalExCount + " 道真实原题</summary>" +
+      '<div class="sprint-inline-body">' + renderKpInlineBody(task, kp, bp) + "</div>" +
       "</details>" +
       "</article>"
     );
@@ -399,9 +427,9 @@
     html.push(renderSkipDrawerHtml());
     container.innerHTML = html.join("");
 
-    // 首屏仅渲染卡片标题/一句话套路/致命红线（不渲染折叠区内的大量公式，零卡顿）
+    // 首屏仅渲染卡片标题/认题卡/核心套路/致命红线（不渲染折叠区内的大量公式，零卡顿）
     if (DSP.math) {
-      container.querySelectorAll(".sprint-card-title, .sprint-tip-row, .sprint-redline-row, .sprint-skip-list").forEach(function (el) {
+      container.querySelectorAll(".sprint-card-title, .recognize-box, .sprint-tip-row, .sprint-redline-row, .sprint-skip-list").forEach(function (el) {
         DSP.math.resetRenderedFlag(el);
         DSP.math.renderInlineIn(el);
       });

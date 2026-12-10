@@ -1094,3 +1094,136 @@
 .sprint-skip-drawer {
   margin-top: 8px;
 }
+
+
+/* ==========================================================================
+   大题“① 先认题 → ② 再接套路 → ③ 刷全部原题”认题卡与阶段分割（亮/暗双主题）
+   ========================================================================== */
+
+.recognize-box {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-info-bg);
+  border: 1.5px solid var(--accent-primary);
+  border-left: 5px solid var(--accent-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.recognize-box.is-compact {
+  margin-top: 10px;
+  padding: 11px 13px;
+  border-width: 1px;
+  border-left-width: 4px;
+  box-shadow: none;
+}
+
+.recognize-title {
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--color-info);
+  margin-bottom: 10px;
+  letter-spacing: 0.01em;
+}
+
+.recognize-box.is-compact .recognize-title {
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.recognize-label {
+  display: inline-block;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  margin-bottom: 4px;
+}
+
+.recognize-prompt {
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.recognize-box.is-compact .recognize-prompt {
+  padding: 7px 10px;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.recognize-text {
+  color: var(--text-primary);
+}
+
+.recognize-triggers {
+  margin-top: 10px;
+}
+
+.recognize-box.is-compact .recognize-triggers {
+  margin-top: 8px;
+}
+
+.recognize-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.recognize-trigger-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-primary);
+  color: var(--accent-primary);
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.45;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.recognize-distinguish {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+  color: var(--text-primary);
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.bp-flow-divider {
+  margin-top: 18px;
+  margin-bottom: 10px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--accent-primary);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.bp-embedded-panel {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-strong);
+}
+
+.example-section-flat .example-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -421,17 +421,37 @@
     );
   }
 
-  function renderExampleList(examples, moreExamples, groupId) {
+  function renderExampleList(examples, moreExamples, groupId, options) {
+    var opts = options && typeof options === "object" ? options : {};
     var mainList = Array.isArray(examples) ? examples : [];
     var moreList = Array.isArray(moreExamples) ? moreExamples : [];
     if (!mainList.length && !moreList.length) return "";
     var gid = String(groupId || "ex");
     var html = [];
+
+    if (opts.flatAll === true) {
+      var allList = mainList.concat(moreList);
+      var titleText = opts.title || "📝 全部原题演练";
+      html.push(
+        '<div class="example-section example-section-flat" data-ex-section="' + escapeHtml(gid) + '">' +
+        '<div class="example-toolbar">' +
+        '<span class="kp-block-title" style="margin:0">' + escapeHtml(titleText) +
+        ' <span class="badge badge-score mono">共 ' + allList.length + ' 道</span></span>' +
+        '<button type="button" class="btn btn-sm" data-ex-toggle-all="' + escapeHtml(gid) + '" data-ex-expand-text="全部展开" data-ex-collapse-text="全部折叠">全部展开</button>' +
+        "</div>"
+      );
+      allList.forEach(function (ex, idx) {
+        html.push(renderSingleExample(ex, "原题 " + (idx + 1), gid));
+      });
+      html.push("</div>");
+      return html.join("");
+    }
+
     html.push(
       '<div class="example-section" data-ex-section="' + escapeHtml(gid) + '">' +
       '<div class="example-toolbar">' +
-      '<span class="kp-block-title" style="margin:0">📝 原题例题实战（点击题干展开解析）</span>' +
-      '<button type="button" class="btn btn-sm" data-ex-toggle-all="' + escapeHtml(gid) + '">展开全部例题</button>' +
+      '<span class="kp-block-title" style="margin:0">' + escapeHtml(opts.title || "📝 原题例题实战（点击题干展开解析）") + "</span>" +
+      '<button type="button" class="btn btn-sm" data-ex-toggle-all="' + escapeHtml(gid) + '" data-ex-expand-text="展开全部例题" data-ex-collapse-text="折叠全部例题">展开全部例题</button>' +
       "</div>"
     );
     mainList.forEach(function (ex, idx) {
@@ -443,7 +463,7 @@
         "<summary>📂 展开其余 " + moreList.length + " 道原题</summary>" +
         '<div class="more-examples-body">' +
         moreList.map(function (ex, idx) {
-          return renderSingleExample(ex, "原题 " + (idx + 3), gid + "-more");
+          return renderSingleExample(ex, "原题 " + (idx + mainList.length + 1), gid + "-more");
         }).join("") +
         "</div></details>"
       );
@@ -452,32 +472,52 @@
     return html.join("");
   }
 
+  function renderDetailsMathOnce(det) {
+    if (!det || !DSP.math || det.getAttribute("data-ex-math-done") === "1") return;
+    DSP.math.resetRenderedFlag(det);
+    DSP.math.renderInlineIn(det);
+    det.setAttribute("data-ex-math-done", "1");
+  }
+
   function bindExampleEvents(container) {
     if (!container) return;
     container.querySelectorAll("details.example-item, details.more-examples-drawer").forEach(function (det) {
+      if (det.getAttribute("data-ex-bound") === "1") return;
+      det.setAttribute("data-ex-bound", "1");
       det.addEventListener("toggle", function () {
-        if (det.open && DSP.math) {
-          DSP.math.resetRenderedFlag(det);
-          DSP.math.renderInlineIn(det);
-        }
+        if (det.open) renderDetailsMathOnce(det);
       });
     });
     container.querySelectorAll("[data-ex-toggle-all]").forEach(function (btn) {
+      if (btn.getAttribute("data-ex-bound") === "1") return;
+      btn.setAttribute("data-ex-bound", "1");
       btn.addEventListener("click", function () {
         var gid = btn.getAttribute("data-ex-toggle-all");
+        var expandText = btn.getAttribute("data-ex-expand-text") || "展开全部例题";
+        var collapseText = btn.getAttribute("data-ex-collapse-text") || "折叠全部例题";
         var items = container.querySelectorAll('details.example-item[data-ex-group="' + gid + '"]');
         var anyClosed = false;
         items.forEach(function (d) { if (!d.open) anyClosed = true; });
         items.forEach(function (d) {
           d.open = anyClosed;
-          if (anyClosed && DSP.math) {
-            DSP.math.resetRenderedFlag(d);
-            DSP.math.renderInlineIn(d);
-          }
+          if (anyClosed) renderDetailsMathOnce(d);
         });
-        btn.textContent = anyClosed ? "折叠全部例题" : "展开全部例题";
+        btn.textContent = anyClosed ? collapseText : expandText;
       });
     });
+  }
+
+  function getBigProblemsData() {
+    var d = window.DSP_DATA || {};
+    return d.big_problems || d.bigProblems || {};
+  }
+
+  function getBigProblemByKpId(kpId) {
+    var topics = getBigProblemsData().topics || [];
+    for (var i = 0; i < topics.length; i++) {
+      if (topics[i].kpId === kpId) return topics[i];
+    }
+    return null;
   }
 
   DSP.helpers = {
@@ -486,6 +526,8 @@
     renderOriginBadge: renderOriginBadge,
     renderExampleList: renderExampleList,
     bindExampleEvents: bindExampleEvents,
+    getBigProblemsData: getBigProblemsData,
+    getBigProblemByKpId: getBigProblemByKpId,
     getAllChapters: function () { sc.buildCache(); return sc.cache.chapters; },
     getChapterById: function (cid) {
       sc.buildCache();
