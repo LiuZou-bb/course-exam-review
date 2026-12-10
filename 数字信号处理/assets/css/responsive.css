@@ -221,3 +221,71 @@
     max-width: none;
   }
 }
+
+/* 必得 50+ 极速通关模式 — 手机端零溢出与触控适配 */
+@media (max-width: 768px) {
+  .sprint-banner {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .sprint-banner-right {
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .sprint-banner-score {
+    align-items: flex-start;
+  }
+
+  .sprint-gauge-card {
+    padding: 14px 12px;
+  }
+
+  .sprint-gauge-aside {
+    width: 100%;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .sprint-score-num {
+    font-size: 1.65rem;
+  }
+
+  .sprint-card {
+    padding: 14px 12px;
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sprint-card-head {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .sprint-check-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  .sprint-inline-study,
+  .sprint-inline-body,
+  .sprint-tip-row,
+  .sprint-redline-row {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .sprint-inline-body {
+    padding: 10px;
+    overflow-x: auto;
+  }
+}

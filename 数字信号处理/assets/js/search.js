@@ -13,6 +13,16 @@
     var d = window.DSP_DATA || {};
     var chapters = DSP.helpers.getAllChapters();
 
+    // 0. 必得 50+ 极速通关模式
+    indexItems.push({
+      group: "极速通关模式",
+      id: "50+",
+      title: "🎯 必得 50+ 极速通关模式（3 阶段 9 任务 · 约 7 小时）",
+      sub: "4 道零门槛大题(36分) + 3 道机械大题(24分) + 89 原题与模考(22分) = 82 分保底口径",
+      route: "#/sprint50",
+      haystack: "必得 50+ 50 极速通关 冲刺 保底 安全线 高roi 7小时 跳过 减负 sprint50"
+    });
+
     // 1. 24 考点
     chapters.forEach(function (ch) {
       (ch.kps || []).forEach(function (kp) {

@@ -587,3 +587,510 @@
     grid-template-columns: repeat(7, 1fr);
   }
 }
+
+/* ==========================================================================
+   必得 50+ 极速通关模式（#/sprint50）— 侧边栏高亮、首页横幅与仪表盘
+   ========================================================================== */
+
+.nav-item-sprint {
+  border: 1px dashed var(--color-warning-border);
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  font-weight: 600;
+}
+
+.nav-item-sprint:hover {
+  background: var(--bg-hover);
+  text-decoration: none;
+}
+
+.nav-item-sprint.active {
+  border-style: solid;
+  border-color: var(--accent-primary);
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.badge-sprint {
+  background: var(--color-warning);
+  color: #FFFFFF;
+}
+
+/* 首页「必得 50+」入口横幅 */
+.sprint-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-warning-border);
+  background: linear-gradient(135deg, var(--color-warning-bg) 0%, var(--bg-surface) 75%);
+  box-shadow: var(--shadow-sm);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.sprint-banner:hover {
+  text-decoration: none;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-warning);
+}
+
+.sprint-banner.is-safe {
+  border-color: var(--color-success-border);
+  background: linear-gradient(135deg, var(--color-success-bg) 0%, var(--bg-surface) 75%);
+}
+
+.sprint-banner-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.sprint-banner-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.sprint-banner-sub {
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.sprint-banner-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.sprint-banner-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.25;
+}
+
+.sprint-banner-score-num {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-warning);
+}
+
+.sprint-banner.is-safe .sprint-banner-score-num {
+  color: var(--color-success);
+}
+
+.sprint-banner-score-tag {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.sprint-banner-cta {
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 顶部保底分实时仪表盘 */
+.sprint-gauge-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 20px 22px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sprint-gauge-card.is-safe {
+  border-color: var(--color-success-border);
+  background: linear-gradient(180deg, var(--color-success-bg) 0%, var(--bg-surface) 58%);
+}
+
+.sprint-gauge-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sprint-gauge-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.sprint-gauge-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+.sprint-score-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sprint-score-label {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.sprint-score-num {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-warning);
+}
+
+.sprint-gauge-card.is-safe .sprint-score-num {
+  color: var(--color-success);
+}
+
+.sprint-score-max {
+  font-size: 0.84rem;
+}
+
+.sprint-status-msg {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-warning);
+}
+
+.sprint-status-msg.is-safe {
+  color: var(--color-success);
+}
+
+.sprint-gauge-aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sprint-time-pill {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+/* 进度条 + 50+ 安全线竖向刻度 */
+.sprint-progress-wrap {
+  margin-top: 26px;
+}
+
+.sprint-progress-track {
+  position: relative;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+}
+
+.sprint-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--color-warning) 100%);
+  transition: width 0.25s ease;
+}
+
+.sprint-progress-fill.is-safe {
+  background: linear-gradient(90deg, var(--accent-primary) 0%, var(--color-success) 100%);
+}
+
+.sprint-safe-line {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2.5px;
+  background: var(--color-danger);
+  border-radius: 2px;
+  transform: translateX(-50%);
+  z-index: 2;
+}
+
+.sprint-safe-tag {
+  position: absolute;
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--color-danger);
+  color: #FFFFFF;
+}
+
+.sprint-progress-scale {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.sprint-scale-safe {
+  position: absolute;
+  transform: translateX(-50%);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+/* 阶段分组 */
+.sprint-stage {
+  margin-bottom: 24px;
+}
+
+.sprint-stage-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sprint-stage-title-wrap {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sprint-stage-badge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.sprint-stage-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.sprint-stage-meta {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.sprint-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 通关任务卡 */
+.sprint-card {
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-default);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.sprint-card.is-done {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg);
+}
+
+.sprint-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sprint-card-title-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.sprint-card-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.sprint-idx {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.sprint-card-title {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sprint-check-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.sprint-check-btn:hover {
+  border-color: var(--accent-primary);
+}
+
+.sprint-check-btn.is-checked {
+  background: var(--color-success);
+  border-color: var(--color-success);
+  color: #FFFFFF;
+}
+
+.sprint-check-input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--color-success);
+  cursor: pointer;
+  margin: 0;
+}
+
+.sprint-tip-row {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.sprint-redline-row {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  border-left: 3px solid var(--color-danger);
+  background: var(--color-danger-bg);
+  color: var(--text-primary);
+  font-size: 0.87rem;
+}
+
+.sprint-live-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.sprint-live-pill {
+  font-size: 0.82rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-default);
+  color: var(--text-secondary);
+}
+
+.sprint-live-pill.is-warn {
+  background: var(--color-danger-bg);
+  border-color: var(--color-danger-border);
+  color: var(--color-danger);
+}
+
+.sprint-live-pill.is-ok {
+  background: var(--color-success-bg);
+  border-color: var(--color-success-border);
+  color: var(--color-success);
+}
+
+.sprint-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* 卡内零跳转内联学习展开区 */
+.sprint-inline-study {
+  margin-top: 12px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+}
+
+.sprint-inline-study > summary {
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  cursor: pointer;
+  list-style: none;
+}
+
+.sprint-inline-study > summary::-webkit-details-marker {
+  display: none;
+}
+
+.sprint-inline-study[open] > summary {
+  border-bottom: 1px solid var(--border-default);
+  background: var(--bg-subtle);
+}
+
+.sprint-inline-body {
+  padding: 14px;
+}
+
+.sprint-sub-block + .sprint-sub-block {
+  margin-top: 14px;
+}
+
+.sprint-steps-list {
+  margin: 6px 0 0;
+  padding-left: 20px;
+  font-size: 0.9rem;
+}
+
+.sprint-steps-list li + li {
+  margin-top: 5px;
+}
+
+.sprint-formula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sprint-skip-drawer {
+  margin-top: 8px;
+}

@@ -27,6 +27,25 @@
       "</div>"
     );
 
+    // 1.5 必得 50+ 极速通关模式入口横幅
+    var sprintInfo = DSP.store.getSprint50Score ? DSP.store.getSprint50Score() : { score: 0, maxScore: 82, doneCount: 0, totalTasks: 9 };
+    var sprintSafe = sprintInfo.score >= 50;
+    html.push(
+      '<a class="sprint-banner' + (sprintSafe ? " is-safe" : "") + '" href="#/sprint50">' +
+      '<div class="sprint-banner-left">' +
+      '<div class="sprint-banner-title">🎯 时间紧？开启「必得 50+ 极速通关模式」</div>' +
+      '<div class="sprint-banner-sub">按 ROI 排序 3 阶段 9 张卡（约 7 小时），吃透 7 大模板 + 89 原题稳保 50+ 冲 70+</div>' +
+      "</div>" +
+      '<div class="sprint-banner-right">' +
+      '<div class="sprint-banner-score">' +
+      '<span class="sprint-banner-score-num mono">' + sprintInfo.score + " 分</span>" +
+      '<span class="sprint-banner-score-tag">' + (sprintSafe ? "✓ 已破 50+ 安全线" : "已锁稳保底分 · 目标 50+") + "</span>" +
+      "</div>" +
+      '<span class="sprint-banner-cta">进入通关模式 →</span>' +
+      "</div>" +
+      "</a>"
+    );
+
     // 2. 顶部 3 张统计卡
     html.push(
       '<div class="stats-grid stats-grid-3">' +

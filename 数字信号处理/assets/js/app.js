@@ -76,7 +76,8 @@
 
   function updateActiveNav(path) {
     var key = "dashboard";
-    if (path.indexOf("/chapter/") === 0) key = "chapter";
+    if (path === "/sprint50") key = "sprint50";
+    else if (path.indexOf("/chapter/") === 0) key = "chapter";
     else if (path === "/big-problems") key = "big-problems";
     else if (path === "/quiz") key = "quiz";
     else if (path === "/exam") key = "exam";
@@ -108,7 +109,10 @@
     setDrawerOpen(false);
     updateActiveNav(path);
 
-    if (path.indexOf("/chapter/") === 0) {
+    if (path === "/sprint50") {
+      DSP.store.setLastVisited("#/sprint50", "必得 50+ 极速通关模式");
+      DSP.views.sprint50.render(container, q);
+    } else if (path.indexOf("/chapter/") === 0) {
       var cid = path.replace("/chapter/", "") || "Chap-1";
       var chap = DSP.helpers.getChapterById(cid);
       var lbl = chap ? chap.title : cid;

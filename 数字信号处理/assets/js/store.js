@@ -21,6 +21,7 @@
         label: "Chap-1 时域离散信号与系统"
       },
       kpStatus: {},
+      sprint50Done: {},
       quizRecords: {},
       wrongIds: [],
       mockExam: {
@@ -60,6 +61,9 @@
     }
     if (raw.kpStatus && typeof raw.kpStatus === "object") {
       def.kpStatus = Object.assign({}, raw.kpStatus);
+    }
+    if (raw.sprint50Done && typeof raw.sprint50Done === "object") {
+      def.sprint50Done = Object.assign({}, raw.sprint50Done);
     }
     if (raw.quizRecords && typeof raw.quizRecords === "object") {
       def.quizRecords = Object.assign({}, raw.quizRecords);
@@ -132,6 +136,43 @@
       if (status === "todo") delete state.kpStatus[kpId];
       else state.kpStatus[kpId] = status;
       save();
+    },
+    isSprintDone: function (taskId) {
+      return !!(state.sprint50Done && state.sprint50Done[taskId]);
+    },
+    toggleSprintTask: function (taskId, kpId) {
+      if (!taskId) return false;
+      if (!state.sprint50Done || typeof state.sprint50Done !== "object") state.sprint50Done = {};
+      var next = !state.sprint50Done[taskId];
+      if (next) {
+        state.sprint50Done[taskId] = true;
+        if (kpId) state.kpStatus[kpId] = "mastered";
+      } else {
+        delete state.sprint50Done[taskId];
+      }
+      save();
+      return next;
+    },
+    resetSprint50: function () {
+      state.sprint50Done = {};
+      save();
+    },
+    getSprint50Score: function () {
+      var pts = {
+        "S1-KP14": 10, "S1-KP19": 8, "S1-KP22": 10, "S1-KP16": 8,
+        "S2-KP02": 10, "S2-KP06": 8, "S2-KP07": 6,
+        "S3-QUIZ": 16, "S3-EXAM": 6
+      };
+      var map = state.sprint50Done || {};
+      var total = 0;
+      var doneCount = 0;
+      Object.keys(pts).forEach(function (k) {
+        if (map[k]) {
+          total += pts[k];
+          doneCount++;
+        }
+      });
+      return { score: total, maxScore: 82, doneCount: doneCount, totalTasks: 9 };
     },
     recordQuizAnswer: function (qid, userAnswer, isCorrect) {
       var prev = state.quizRecords[qid];
@@ -228,6 +269,9 @@
     var route = typeof lv.route === "string" && lv.route.indexOf("#/video") !== 0 ? lv.route : "#/chapter/Chap-1";
     st.lastVisited = { route: route, label: lv.label || "Chap-1 时域离散信号与系统" };
     st.kpStatus = Object.assign({}, parsed.kpStatus);
+    st.sprint50Done = parsed.sprint50Done && typeof parsed.sprint50Done === "object"
+      ? Object.assign({}, parsed.sprint50Done)
+      : {};
     st.quizRecords = Object.assign({}, parsed.quizRecords || {});
     st.wrongIds = Array.isArray(parsed.wrongIds) ? Array.from(new Set(parsed.wrongIds)) : [];
     st.mockExam = parsed.mockExam && typeof parsed.mockExam === "object"
@@ -254,6 +298,7 @@
   store.resetAll = function () {
     var st = store.getState();
     st.kpStatus = {};
+    st.sprint50Done = {};
     st.quizRecords = {};
     st.wrongIds = [];
     st.mockExam = {
