@@ -405,6 +405,20 @@
       return '<li><span class="ex-step-idx">步骤 ' + (i + 1) + "：</span>" + renderRichText(st) + "</li>";
     }).join("");
     var svgHtml = ex.diagramSpec && DSP.svg ? '<div class="ex-diagram">' + DSP.svg.renderCard(ex.diagramSpec) + "</div>" : "";
+    var solHtml = "";
+    if (stepsHtml || ex.answer) {
+      solHtml =
+        '<div class="example-solution-wrap is-masked" data-ex-solution>' +
+        '<div class="ex-sol-bar">' +
+        '<span class="ex-sol-title">解答与答案</span>' +
+        '<button type="button" class="btn btn-sm ex-mask-btn" data-ex-mask-toggle>👁 显示答案与步骤</button>' +
+        "</div>" +
+        '<div class="ex-mask-cover" data-ex-mask-toggle role="button" tabindex="0">🙈 解答步骤与最终答案已遮蔽 — 先试着自己做，点击查看解析</div>' +
+        '<div class="ex-sol-content">' +
+        (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "") +
+        (ex.answer ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
+        "</div></div>";
+    }
     return (
       '<details class="example-item" data-ex-group="' + escapeHtml(groupId) + '">' +
       '<summary class="example-summary">' +
@@ -415,8 +429,7 @@
       '<div class="example-body">' +
       '<div class="example-question"><strong>题目：</strong>' + renderRichText(ex.question || "") + "</div>" +
       svgHtml +
-      (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "") +
-      (ex.answer ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
+      solHtml +
       "</div></details>"
     );
   }
@@ -437,8 +450,10 @@
         '<div class="example-toolbar">' +
         '<span class="kp-block-title" style="margin:0">' + escapeHtml(titleText) +
         ' <span class="badge badge-score mono">共 ' + allList.length + ' 道</span></span>' +
+        '<div class="example-toolbar-actions">' +
         '<button type="button" class="btn btn-sm" data-ex-toggle-all="' + escapeHtml(gid) + '" data-ex-expand-text="全部展开" data-ex-collapse-text="全部折叠">全部展开</button>' +
-        "</div>"
+        '<button type="button" class="btn btn-sm" data-ex-mask-all="' + escapeHtml(gid) + '">👁 全部显示答案</button>' +
+        "</div></div>"
       );
       allList.forEach(function (ex, idx) {
         html.push(renderSingleExample(ex, "原题 " + (idx + 1), gid));
@@ -451,8 +466,10 @@
       '<div class="example-section" data-ex-section="' + escapeHtml(gid) + '">' +
       '<div class="example-toolbar">' +
       '<span class="kp-block-title" style="margin:0">' + escapeHtml(opts.title || "📝 原题例题实战（点击题干展开解析）") + "</span>" +
+      '<div class="example-toolbar-actions">' +
       '<button type="button" class="btn btn-sm" data-ex-toggle-all="' + escapeHtml(gid) + '" data-ex-expand-text="展开全部例题" data-ex-collapse-text="折叠全部例题">展开全部例题</button>' +
-      "</div>"
+      '<button type="button" class="btn btn-sm" data-ex-mask-all="' + escapeHtml(gid) + '">👁 全部显示答案</button>' +
+      "</div></div>"
     );
     mainList.forEach(function (ex, idx) {
       html.push(renderSingleExample(ex, "例题 " + (idx + 1), gid));
@@ -479,6 +496,28 @@
     det.setAttribute("data-ex-math-done", "1");
   }
 
+  function setSolutionMasked(solEl, masked) {
+    if (!solEl) return;
+    solEl.classList.toggle("is-masked", !!masked);
+    var btn = solEl.querySelector(".ex-mask-btn");
+    if (btn) btn.textContent = masked ? "👁 显示答案与步骤" : "🙈 遮蔽答案与步骤";
+    if (!masked && DSP.math && solEl.getAttribute("data-sol-math-done") !== "1") {
+      DSP.math.resetRenderedFlag(solEl);
+      DSP.math.renderInlineIn(solEl);
+      solEl.setAttribute("data-sol-math-done", "1");
+    }
+  }
+
+  function syncSectionMaskAllBtn(sectionEl) {
+    if (!sectionEl) return;
+    var btn = sectionEl.querySelector("[data-ex-mask-all]");
+    if (!btn) return;
+    var sols = sectionEl.querySelectorAll(".example-solution-wrap");
+    var anyMasked = false;
+    sols.forEach(function (s) { if (s.classList.contains("is-masked")) anyMasked = true; });
+    btn.textContent = anyMasked ? "👁 全部显示答案" : "🙈 全部遮蔽答案";
+  }
+
   function bindExampleEvents(container) {
     if (!container) return;
     container.querySelectorAll("details.example-item, details.more-examples-drawer").forEach(function (det) {
@@ -486,6 +525,38 @@
       det.setAttribute("data-ex-bound", "1");
       det.addEventListener("toggle", function () {
         if (det.open) renderDetailsMathOnce(det);
+      });
+    });
+    container.querySelectorAll("[data-ex-mask-toggle]").forEach(function (el) {
+      if (el.getAttribute("data-ex-bound") === "1") return;
+      el.setAttribute("data-ex-bound", "1");
+      var handler = function () {
+        var solEl = el.closest(".example-solution-wrap");
+        if (!solEl) return;
+        setSolutionMasked(solEl, !solEl.classList.contains("is-masked"));
+        syncSectionMaskAllBtn(solEl.closest("[data-ex-section]"));
+      };
+      el.addEventListener("click", handler);
+      if (el.tagName !== "BUTTON") {
+        el.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handler();
+          }
+        });
+      }
+    });
+    container.querySelectorAll("[data-ex-mask-all]").forEach(function (btn) {
+      if (btn.getAttribute("data-ex-bound") === "1") return;
+      btn.setAttribute("data-ex-bound", "1");
+      btn.addEventListener("click", function () {
+        var sec = btn.closest("[data-ex-section]");
+        if (!sec) return;
+        var sols = sec.querySelectorAll(".example-solution-wrap");
+        var anyMasked = false;
+        sols.forEach(function (s) { if (s.classList.contains("is-masked")) anyMasked = true; });
+        sols.forEach(function (s) { setSolutionMasked(s, !anyMasked); });
+        syncSectionMaskAllBtn(sec);
       });
     });
     container.querySelectorAll("[data-ex-toggle-all]").forEach(function (btn) {

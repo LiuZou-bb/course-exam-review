@@ -328,3 +328,44 @@
     padding: 10px;
   }
 }
+
+
+/* 例题遮蔽与公式符号详解 — 390×844 手机端零横向溢出适配 */
+@media (max-width: 768px) {
+  .example-toolbar-actions,
+  .ex-sol-bar,
+  .sprint-iir-head {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .example-solution-wrap,
+  .ex-mask-cover,
+  .ex-sol-content,
+  .formula-use,
+  .formula-symbols,
+  .formula-symbols li,
+  .sym-token,
+  .sprint-iir-note,
+  .sprint-embedded-handcalc,
+  .bp-embedded-panel {
+    min-width: 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .ex-mask-cover {
+    padding: 14px 10px;
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .formula-symbols {
+    padding: 7px 8px;
+  }
+
+  .iir-steps-grid {
+    grid-template-columns: 1fr;
+  }
+}

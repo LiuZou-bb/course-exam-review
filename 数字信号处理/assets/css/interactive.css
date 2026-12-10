@@ -1227,3 +1227,29 @@
   flex-wrap: wrap;
   gap: 8px;
 }
+
+
+/* 50+ 模式内嵌 KP-19 切换器与 KP-14 手算速诀表 */
+.sprint-iir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.sprint-iir-note {
+  margin-bottom: 10px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  background: var(--color-warning-bg);
+  border: 1px solid var(--color-warning-border);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.55;
+}
+
+.sprint-embedded-handcalc {
+  padding: 12px;
+}

@@ -121,7 +121,7 @@ def validate_all(data, raw_map):
                 for e in kp.get("examples", []) + kp.get("moreExamples", []):
                     assert e.get("originType") == "original", f"大题考点 {kp['id']} 禁止包含补编题"
                 ch_big_total += sum(c_pair)
-    assert ch_big_total == 30, f"7 个大题考点在 chapters 中例题总数应为 30，实为 {ch_big_total}"
+    assert ch_big_total == 14 + bp_more_total and ch_big_total >= 33, f"7 个大题考点例题总数异常，实为 {ch_big_total}"
 
     combos = bp["iirDesignMatrix"]["combinations"]
     assert len(combos) == 6, f"IIR 设计矩阵组合应为 6 个，实为 {len(combos)}"
