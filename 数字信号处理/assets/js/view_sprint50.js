@@ -570,6 +570,7 @@
 
     if (task.kpId === "KP-14") parts.push(cfg.renderEmbeddedHandCalc());
     if (task.kpId === "KP-19") parts.push(cfg.renderEmbeddedIirTrainer());
+    if (task.kpId === "KP-16" && DSP.iirDrawWorkshop) parts.push(DSP.iirDrawWorkshop.render());
 
     var mainEx = bp ? (bp.examples || []) : ((kp && kp.examples) || []);
     var moreEx = bp ? (bp.moreExamples || []) : [];
@@ -724,6 +725,9 @@
       DSP.helpers.bindExampleEvents(container);
     }
     cfg.bindEmbeddedIirEvents(container);
+    if (DSP.iirDrawWorkshop && DSP.iirDrawWorkshop.bind) {
+      DSP.iirDrawWorkshop.bind(container);
+    }
 
     // 展开大题学习区时，首次按需渲染区内公式
     container.querySelectorAll("details.sprint-inline-study").forEach(function (det) {

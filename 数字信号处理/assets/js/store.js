@@ -405,18 +405,24 @@
       return '<li><span class="ex-step-idx">步骤 ' + (i + 1) + "：</span>" + renderRichText(st) + "</li>";
     }).join("");
     var svgHtml = ex.diagramSpec && DSP.svg ? '<div class="ex-diagram">' + DSP.svg.renderCard(ex.diagramSpec) + "</div>" : "";
+    var diagTitle = ex.diagramSpec ? String(ex.diagramSpec.title || "") : "";
+    var isQuestionDiagram = /如图所示|读图|已知.*结构图|原题框图/.test(diagTitle) || (/读图|如图所示|画出.*直接型/.test(String(ex.question || "")) && ex.diagramSpec && ex.diagramSpec.type === "signal_flow_fir");
+    var isAnswerDiagram = !!(ex.diagramSpec && !isQuestionDiagram);
+    var qSvgHtml = isAnswerDiagram ? "" : svgHtml;
+    var aSvgHtml = isAnswerDiagram ? svgHtml : "";
     var solHtml = "";
-    if (stepsHtml || ex.answer) {
+    if (stepsHtml || ex.answer || aSvgHtml) {
       solHtml =
         '<div class="example-solution-wrap is-masked" data-ex-solution>' +
         '<div class="ex-sol-bar">' +
         '<span class="ex-sol-title">解答与答案</span>' +
         '<button type="button" class="btn btn-sm ex-mask-btn" data-ex-mask-toggle>👁 显示答案与步骤</button>' +
         "</div>" +
-        '<div class="ex-mask-cover" data-ex-mask-toggle role="button" tabindex="0">🙈 解答步骤与最终答案已遮蔽 — 先试着自己做，点击查看解析</div>' +
+        '<div class="ex-mask-cover" data-ex-mask-toggle role="button" tabindex="0">🙈 解答步骤、最终答案与参考图已遮蔽 — 先试着自己做，点击查看解析</div>' +
         '<div class="ex-sol-content">' +
         (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "") +
         (ex.answer ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
+        aSvgHtml +
         "</div></div>";
     }
     return (
@@ -428,7 +434,7 @@
       "</summary>" +
       '<div class="example-body">' +
       '<div class="example-question"><strong>题目：</strong>' + renderRichText(ex.question || "") + "</div>" +
-      svgHtml +
+      qSvgHtml +
       solHtml +
       "</div></details>"
     );
