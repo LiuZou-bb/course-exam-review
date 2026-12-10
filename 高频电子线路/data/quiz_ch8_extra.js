@@ -47,7 +47,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "教材 P300 & 第8章 PPT Slide 5：变频属于线性频谱搬移电路，核心功能是把已调波的载频变换为固定中频 $f_I$，调制规律（AM/FM/PM 类型与包络/频偏信息）保持不变。",
-      "mappedKP": "CH8-变频核心功能"
+      "mappedKP": "CH8-变频核心功能",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【填空 F3 必考】变频是线性频谱搬移电路：只把已调波的【载频】变换成固定【中频】$f_I$，其调制规律（AM/FM/PM 类型及包络/频偏信息）严格不变。",
+        "memoryHook": "变频只换载频不改调制，变完仍是原波形！"
+      }
     },
     {
       "id": "Q-CH8-02",
@@ -83,7 +90,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "教材 P301 & 第8章 PPT Slide 6-8：变频器由混频器和本地振荡器（本振）组成；混频器由输入回路、非线性器件和带通滤波器组成，输出端必须用带通滤波器（LC 并联选频回路）取出中频 $f_I$。",
-      "mappedKP": "CH8-变频器组成与带通滤波器"
+      "mappedKP": "CH8-变频器组成与带通滤波器",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【填空 F3 必考】变频器 = 混频器 + 本地振荡器；混频器 = 输入回路 + 非线性器件 + 【带通滤波器】（中频属高频段，绝非低通滤波器）。",
+        "memoryHook": "混频配本振，输出必【带通】（防误选低通）！"
+      }
     },
     {
       "id": "Q-CH8-03",
@@ -119,7 +133,14 @@
       "answer": "A",
       "rawAnalysis": "",
       "verifiedAnalysis": "低中频（下变频/差频）$f_I = |f_L - f_s| = |8.8 - 6.3| = 2.5\\text{ MHz}$；高中频（上变频/和频）$f_I = f_L + f_s = 8.8 + 6.3 = 15.1\\text{ MHz}$（亦对应实验四实测超外差链路参数）。",
-      "mappedKP": "CH8-低中频与高中频计算"
+      "mappedKP": "CH8-低中频与高中频计算",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "calc",
+        "subLabel": "定量速算",
+        "relatedKnowledge": "直接加减两步秒算：低中频（差频）$f_I = |f_L - f_s| = |8.8 - 6.3| = 2.5\\text{ MHz}$；高中频（和频）$f_I = f_L + f_s = 8.8 + 6.3 = 15.1\\text{ MHz}$。",
+        "memoryHook": "低中频相减 $|f_L-f_s|$，高中频相加 $f_L+f_s$。"
+      }
     },
     {
       "id": "Q-CH8-04",
@@ -155,7 +176,14 @@
       "answer": "A",
       "rawAnalysis": "",
       "verifiedAnalysis": "高本振 $f_L = f_s + f_I = 640 + 465 = 1105\\text{ kHz}$；镜像频率满足 $f_n - f_L = f_I$，即 $f_n = f_s + 2f_I = 640 + 930 = 1570\\text{ kHz}$（与 $f_s$ 关于 $f_L$ 对称）。",
-      "mappedKP": "CH8-镜像频率干扰计算"
+      "mappedKP": "CH8-镜像频率干扰计算",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "calc",
+        "subLabel": "定量速算",
+        "relatedKnowledge": "高本振速算：$f_L = f_s + f_I = 640 + 465 = 1105\\text{ kHz}$；镜像干扰 $f_n = f_s + 2f_I = 640 + 930 = 1570\\text{ kHz}$。",
+        "memoryHook": "AM 广播高本振加 $465$，镜像直接加 $930\\text{ kHz}$！"
+      }
     },
     {
       "id": "Q-CH8-05",
@@ -191,7 +219,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "高本振下 $f_L = 98.0 + 10.7 = 108.7\\text{ MHz}$，镜像频率 $f_n = f_s + 2f_I = 98.0 + 2\\times 10.7 = 119.4\\text{ MHz}$（验证：$119.4 - 108.7 = 10.7\\text{ MHz} = f_I$）。",
-      "mappedKP": "CH8-FM广播镜像干扰"
+      "mappedKP": "CH8-FM广播镜像干扰",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "calc",
+        "subLabel": "定量速算",
+        "relatedKnowledge": "FM 广播中频 $f_I = 10.7\\text{ MHz}$，高本振下镜像频率 $f_n = f_s + 2f_I = 98.0 + 21.4 = 119.4\\text{ MHz}$（注意勿错选本振 $108.7\\text{ MHz}$）。",
+        "memoryHook": "FM 镜像 = 信号 + $21.4\\text{ MHz}$（别选成本振 $+10.7$）！"
+      }
     },
     {
       "id": "Q-CH8-06",
@@ -227,7 +262,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "此时 $f_L = 931 + 465 = 1396\\text{ kHz}$。三次方项产生组合频率 $2f_s - f_L = 2\\times 931 - 1396 = 466\\text{ kHz}$，落入中频通带内与正常中频 $465\\text{ kHz}$ 差拍产生 $|466 - 465| = 1\\text{ kHz}$ 音频哨声。",
-      "mappedKP": "CH8-组合频率与干扰哨声"
+      "mappedKP": "CH8-组合频率与干扰哨声",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "calc",
+        "subLabel": "定量速算",
+        "relatedKnowledge": "先算 $f_L = 931 + 465 = 1396\\text{ kHz}$，再代入三次项 $2f_s - f_L = 1862 - 1396 = 466\\text{ kHz}$，与 $f_I=465\\text{ kHz}$ 差拍正好出 $1\\text{ kHz}$ 哨声。",
+        "memoryHook": "P323 干扰哨声固定记三次项：$2f_s - f_L$（$p=1,q=2$）。"
+      }
     },
     {
       "id": "Q-CH8-07",
@@ -263,7 +305,14 @@
       "answer": "D",
       "rawAnalysis": "",
       "verifiedAnalysis": "检验各选项：A 为 $|10-12|=2\\text{ MHz}$（$p+q=2$）；B 为 $|2\\times 12 - 10|=14\\text{ MHz}$（$p+q=3$）；C 为 $|2\\times 10 - 12|=8\\text{ MHz}$（$p+q=3$）；D 需 $3f_L - 2f_s = 30 - 24 = 6\\text{ MHz}$，阶数 $p+q=5>3$，不可能由三次方项产生。",
-      "mappedKP": "CH8-一般组合频率分量"
+      "mappedKP": "CH8-一般组合频率分量",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "calc",
+        "subLabel": "定量速算",
+        "relatedKnowledge": "逐项查组合阶数 $p+q$：A 项 $1+1=2$、B 项 $1+2=3$、C 项 $2+1=3$ 均 $\\le 3$；仅 D 项 $3f_L-2f_s=6\\text{ MHz}$ 需 $p+q=5>3$，三次方项绝产不出。",
+        "memoryHook": "看阶数 $p+q$：三次项只出 $p+q\\le 3$，超 3 秒排除！"
+      }
     },
     {
       "id": "Q-CH8-08",
@@ -289,7 +338,14 @@
       "answer": "错",
       "rawAnalysis": "",
       "verifiedAnalysis": "虽然混频器依赖非线性器件（或时变参量器件）产生组合频率，但对有用信号而言其输出包络/相角调制规律严格保持不变，属于**线性频谱搬移**电路。",
-      "mappedKP": "CH8-线性频谱搬移本质"
+      "mappedKP": "CH8-线性频谱搬移本质",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "切勿被“非线性器件”字样迷惑：混频器借非线性产生和差频，但有用信号调制规律不变，属于【线性频谱搬移】电路，故说“非线性频谱搬移且改调制规律”判【错】。",
+        "memoryHook": "器件虽非线性，功能却是【线性频谱搬移】！"
+      }
     },
     {
       "id": "Q-CH8-09",
@@ -315,7 +371,14 @@
       "answer": "对",
       "rawAnalysis": "",
       "verifiedAnalysis": "教材 P324 & 第8章 PPT Slide 57：当干扰信号频率 $f_n = f_I$ 时，对应 $p=0, q=1$（一次方项），可直接进入中频放大器形成中频干扰，常用提高输入回路选择性或加中频串联陷波器来抑制。",
-      "mappedKP": "CH8-中频干扰机理与抑制"
+      "mappedKP": "CH8-中频干扰机理与抑制",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "中频干扰（$p=0, q=1$ 一次方项）是频率恰好等于 $f_I$ 的外部干扰直穿混频器进入中放所致；抑制法为提高输入回路选择性或加中频串联陷波器。",
+        "memoryHook": "中频干扰 = $f_n=f_I$ 一次项直通，加陷波器挡它。"
+      }
     },
     {
       "id": "Q-CH8-10",
@@ -341,7 +404,14 @@
       "answer": "对",
       "rawAnalysis": "",
       "verifiedAnalysis": "镜像频率 $f_n = f_s + 2f_I$ 距有用信号 $f_s$ 间隔 $2f_I$。提高中频 $f_I$ 使镜像频点远离 $f_s$，或提高高放/输入回路选择性，均可大幅衰减镜像干扰信号。",
-      "mappedKP": "CH8-镜像干扰抑制方法"
+      "mappedKP": "CH8-镜像干扰抑制方法",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "镜像频点 $f_n = f_s + 2f_I$ 距信号 $2f_I$：提高中频 $f_I$ 把镜像推更远，提高混频前输入回路选择性把镜像拦在门外，两者均有效抑镜像。",
+        "memoryHook": "抑镜像两绝招：提高中频 $f_I$ + 提高前端选择性。"
+      }
     }
   ]
 };

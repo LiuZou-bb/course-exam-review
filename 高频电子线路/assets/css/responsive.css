@@ -60,7 +60,7 @@
   .grid-2, .grid-4, .cbrt-grid { grid-template-columns: 1fr; }
   .badge, .chip { white-space: normal; text-align: left; word-break: break-word; max-width: 100%; }
   .btn { white-space: normal; text-align: center; }
-  .formula-box, .kc-block, .banner-danger, .banner-info, .banner-amber, .analysis-box {
+  .formula-box, .kc-block, .banner-danger, .banner-info, .banner-amber, .analysis-box, .memory-aid-card {
     max-width: 100%; overflow-x: auto; word-break: break-word;
   }
   .lab-slider-group { min-width: 0; width: 100%; flex-wrap: wrap; }

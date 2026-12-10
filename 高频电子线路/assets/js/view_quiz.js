@@ -4,6 +4,9 @@
     mod: "all",
     type: "all",
     mode: "all",
+    cat: "all",       // all | concept | non_concept
+    subCat: "all",    // all | formula | calc | diagram
+    reciteMode: false,
     focusQid: "",
     shuffleQuestions: false,
     shuffleOptions: false,
@@ -72,6 +75,48 @@
     return t === "judge" ? "判断" : t === "multi" ? "多选" : "单选";
   }
 
+  function getMemoryMeta(q) {
+    const ma = q && q.memoryAid;
+    if (!ma || !ma.subCategory) return null;
+    const map = {
+      concept: { badge: "🧠 考概念", badgeCls: "badge-cyan", cardCls: "", kpTitle: "🧠 相关知识点：" },
+      formula: { badge: "📐 公式判别", badgeCls: "badge-formula", cardCls: "aid-formula", kpTitle: "📐 公式与排错要点：" },
+      calc: { badge: "🧮 定量速算", badgeCls: "badge-amber", cardCls: "aid-calc", kpTitle: "🧮 免计算器速算步骤：" },
+      diagram: { badge: "🖼️ 识图看波", badgeCls: "badge-ok", cardCls: "aid-diagram", kpTitle: "🖼️ 看图抓眼特征：" },
+    };
+    return map[ma.subCategory] || map.concept;
+  }
+
+  function renderMemoryAidHtml(q, headerLineHtml) {
+    const { fmtRich } = window.HF_APP.utils;
+    const ma = q && q.memoryAid;
+    const meta = getMemoryMeta(q);
+    const verified = q.verifiedAnalysis || q.rawAnalysis || "";
+    const rawDiff = q.rawAnalysis && q.rawAnalysis !== q.verifiedAnalysis
+      ? `<details class="fold-box" style="margin-top:6px;"><summary>查看原始测验解析对照</summary><div style="margin-top:6px;">${fmtRich(q.rawAnalysis)}</div></details>`
+      : "";
+
+    if (!ma || (!ma.memoryHook && !ma.relatedKnowledge)) {
+      return `
+        <div class="analysis-box">
+          ${headerLineHtml}
+          <div><strong>【核实解析】</strong>${fmtRich(verified || "无解析")}</div>
+          ${rawDiff}
+        </div>
+      `;
+    }
+
+    return `
+      <div class="memory-aid-card ${meta ? meta.cardCls : ""}">
+        ${headerLineHtml}
+        ${ma.memoryHook ? `<div class="memory-hook-line">⚡ 秒记口诀：${fmtRich(ma.memoryHook)}</div>` : ""}
+        ${ma.relatedKnowledge ? `<div class="memory-kp-line"><strong>${meta ? meta.kpTitle : "🧠 相关知识点："}</strong>${fmtRich(ma.relatedKnowledge)}</div>` : ""}
+        ${verified ? `<div class="memory-verified-sub"><strong>核实解析：</strong>${fmtRich(verified)}</div>` : ""}
+        ${rawDiff}
+      </div>
+    `;
+  }
+
   function renderQuiz(container, params) {
     const store = window.HF_APP.store;
     const { escHtml, fmtRich, renderMath } = window.HF_APP.utils;
@@ -82,6 +127,8 @@
       filterState.mod = "all";
       filterState.type = "all";
       filterState.mode = "all";
+      filterState.cat = "all";
+      filterState.subCat = "all";
     }
 
     const mods = store.getAllQuizModules();
@@ -98,12 +145,27 @@
     const selectedModObj = filterState.mod !== "all" ? mods[filterState.mod] : null;
     const isCh6Placeholder = selectedModObj && selectedModObj.status === "pending_release" && (!selectedModObj.questions || selectedModObj.questions.length === 0);
 
-    let list = allQs.filter((q) => {
+    const baseList = allQs.filter((q) => {
       if (filterState.mod !== "all" && q._moduleId !== filterState.mod) return false;
       if (filterState.type !== "all" && q.type !== filterState.type) return false;
       if (filterState.mode === "unanswered" && st.quizProgress[q.id]) return false;
       if (filterState.mode === "wrong" && !st.wrongIds.includes(q.id)) return false;
       if (filterState.mode === "fav" && !st.favoriteIds.includes(q.id)) return false;
+      return true;
+    });
+
+    const cntConcept = baseList.filter((q) => q.memoryAid && q.memoryAid.category === "concept").length;
+    const cntNonConcept = baseList.filter((q) => q.memoryAid && q.memoryAid.category === "non_concept").length;
+    const cntFormula = baseList.filter((q) => q.memoryAid && q.memoryAid.subCategory === "formula").length;
+    const cntCalc = baseList.filter((q) => q.memoryAid && q.memoryAid.subCategory === "calc").length;
+    const cntDiagram = baseList.filter((q) => q.memoryAid && q.memoryAid.subCategory === "diagram").length;
+
+    let list = baseList.filter((q) => {
+      if (filterState.cat === "all") return true;
+      const ma = q.memoryAid;
+      if (!ma) return false;
+      if (ma.category !== filterState.cat) return false;
+      if (filterState.cat === "non_concept" && filterState.subCat !== "all" && ma.subCategory !== filterState.subCat) return false;
       return true;
     });
 
@@ -149,14 +211,35 @@
             `<button type="button" class="btn btn-sm ${filterState.mode === k ? "active" : ""}" data-qmode="${k}">${l}</button>`
           ).join("")}
         </div>
+        <div class="toolbar" style="margin-bottom:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
+          <strong style="font-size:13px;">考法分流：</strong>
+          <button type="button" class="btn btn-sm ${filterState.cat === "all" ? "active" : ""}" data-qcat="all">全部 (${baseList.length})</button>
+          <button type="button" class="btn btn-sm ${filterState.cat === "concept" ? "active" : ""}" data-qcat="concept">🧠 考概念 (${cntConcept})</button>
+          <button type="button" class="btn btn-sm ${filterState.cat === "non_concept" ? "active" : ""}" data-qcat="non_concept">⚡ 非概念 (${cntNonConcept})</button>
+          ${filterState.cat === "non_concept" ? `
+            <span class="muted" style="font-size:12px;">｜细分：</span>
+            <button type="button" class="btn btn-sm ${filterState.subCat === "all" ? "active" : ""}" data-qsub="all">全部非概念 (${cntNonConcept})</button>
+            <button type="button" class="btn btn-sm ${filterState.subCat === "formula" ? "active" : ""}" data-qsub="formula">📐 公式判别 (${cntFormula})</button>
+            <button type="button" class="btn btn-sm ${filterState.subCat === "calc" ? "active" : ""}" data-qsub="calc">🧮 定量速算 (${cntCalc})</button>
+            <button type="button" class="btn btn-sm ${filterState.subCat === "diagram" ? "active" : ""}" data-qsub="diagram">🖼️ 识图看波 (${cntDiagram})</button>
+          ` : ""}
+        </div>
         <div class="toolbar" style="margin-bottom:0;padding-top:8px;border-top:1px dashed var(--border-hairline);">
-          <strong style="font-size:13px;">防背位置：</strong>
+          <strong style="font-size:13px;">记忆与乱序：</strong>
+          <button type="button" class="btn btn-sm ${filterState.reciteMode ? "btn-ok active" : ""}" id="btn-toggle-recite">📖 背题记忆模式：${filterState.reciteMode ? "开" : "关"}</button>
           <button type="button" class="btn btn-sm ${filterState.shuffleQuestions ? "active" : ""}" id="btn-toggle-shuf-q">🔀 题目乱序：${filterState.shuffleQuestions ? "开" : "关"}</button>
           <button type="button" class="btn btn-sm ${filterState.shuffleOptions ? "active" : ""}" id="btn-toggle-shuf-opt">🎲 选项乱序：${filterState.shuffleOptions ? "开" : "关"}</button>
           <button type="button" class="btn btn-sm" id="btn-reshuffle" title="对题目与选项生成全新随机顺序">🔄 重新洗牌</button>
-          ${filterState.shuffleOptions ? `<span class="badge badge-cyan">判断固定对/错 · 单/多选自动映射原答案</span>` : ""}
+          ${filterState.shuffleOptions ? `<span class="badge badge-cyan">单/多选自动映射原答案</span>` : ""}
         </div>
       </div>
+
+      ${filterState.reciteMode ? `
+        <div class="recite-banner">
+          <span><strong>📖 背题记忆模式已开：</strong>直接高亮正确答案并常显秒记口诀与知识点，推荐先按【考概念 / 非概念】速过一遍，再关掉背题开【双乱序】闭眼自测！</span>
+          <button type="button" class="btn btn-sm btn-primary" id="btn-switch-blind-test">🔀 关背题 + 开双乱序自测</button>
+        </div>
+      ` : ""}
 
       ${isCh6Placeholder ? `
         <div class="card banner-amber" style="padding:16px;">
@@ -203,11 +286,13 @@
     const prog = st.quizProgress[q.id];
     const isFav = st.favoriteIds.includes(q.id);
     const isWrong = st.wrongIds.includes(q.id);
-    const isMultiEditing = q.type === "multi" && (!prog || Object.prototype.hasOwnProperty.call(multiDraft, q.id));
+    const isRecite = Boolean(filterState.reciteMode);
+    const isMultiEditing = !isRecite && q.type === "multi" && (!prog || Object.prototype.hasOwnProperty.call(multiDraft, q.id));
     const draftSel = multiDraft[q.id] || [];
     const normAnsOrig = q.type === "multi" ? normMultiKey(q.answer) : q.answer;
     const dispOpts = getDisplayOptions(q);
     const isShufOptActive = filterState.shuffleOptions && q.type !== "judge";
+    const memMeta = getMemoryMeta(q);
 
     const origToDisp = new Map(dispOpts.map((o) => [o.origKey, o.displayKey]));
     const mapStrToDisp = (origStr) => {
@@ -221,18 +306,36 @@
     const dispDraft = draftSel.map((k) => origToDisp.get(k) || k).sort().join("");
     const dispPicked = prog ? mapStrToDisp(prog.selected) : "";
 
+    let footerAidHtml = "";
+    if (isRecite) {
+      const reciteHead = `<div style="margin-bottom:6px;font-size:13px;">
+        <strong class="text-ok">📖 正确答案：<span class="mono">${escHtml(dispAns)}</span></strong>
+        ${isShufOptActive ? `<span class="muted">（当前选项乱序，原题选项 <strong class="mono">${escHtml(normAnsOrig)}</strong>）</span>` : ""}
+      </div>`;
+      footerAidHtml = renderMemoryAidHtml(q, reciteHead);
+    } else if (prog && !isMultiEditing) {
+      const gradeHead = `<div style="margin-bottom:6px;font-size:13px;">
+        <strong class="${prog.isCorrect ? "text-ok" : "text-danger"}">${prog.isCorrect ? "✓ 回答正确" : "✕ 回答错误"}</strong>
+        ${isShufOptActive
+          ? ` · 你的选择：<strong class="mono">${escHtml(dispPicked)}</strong>（原 ${escHtml(prog.selected)}） · 当前乱序正确答案：<strong class="mono text-ok">${escHtml(dispAns)}</strong>（原题选项 <strong class="mono">${escHtml(normAnsOrig)}</strong>）`
+          : ` · 你的选择：<strong class="mono">${escHtml(prog.selected)}</strong> · 标准答案：<strong class="mono text-ok">${escHtml(normAnsOrig)}</strong>`}
+      </div>`;
+      footerAidHtml = renderMemoryAidHtml(q, gradeHead);
+    }
+
     return `
       <article id="quiz-card-${escHtml(q.id)}" class="card">
         <div class="card-head">
           <div class="chip-list">
             <span class="badge badge-rf mono">#${idx + 1} · ${escHtml(q.id)}</span>
             <span class="badge">${escHtml(q.chapter)}</span>
-            <span class="badge badge-cyan">${typeLabel(q.type)}</span>
+            <span class="badge">${typeLabel(q.type)}</span>
+            ${memMeta ? `<span class="badge ${memMeta.badgeCls}">${escHtml(memMeta.badge)}</span>` : ""}
             ${q.mappedKP ? `<span class="badge">${escHtml(q.mappedKP)}</span>` : ""}
             ${q._source === "imported" ? `<span class="badge badge-ok">本地导入</span>` : ""}
           </div>
           <div class="chip-list">
-            ${q.type === "multi" && prog && !isMultiEditing ? `<button type="button" class="btn btn-sm" data-redo-multi="${escHtml(q.id)}">↺ 重做</button>` : ""}
+            ${!isRecite && q.type === "multi" && prog && !isMultiEditing ? `<button type="button" class="btn btn-sm" data-redo-multi="${escHtml(q.id)}">↺ 重做</button>` : ""}
             ${isWrong ? `<button type="button" class="btn btn-sm btn-ok" data-rm-wrong="${escHtml(q.id)}">移出错题</button>` : ""}
             <button type="button" class="btn btn-sm ${isFav ? "active" : ""}" data-fav-q="${escHtml(q.id)}">${isFav ? "★ 已藏" : "☆ 收藏"}</button>
           </div>
@@ -242,16 +345,18 @@
         <div class="opt-list">
           ${dispOpts.map((o) => {
             let cls = "";
-            if (isMultiEditing) {
+            const isAns = q.type === "multi" ? normAnsOrig.includes(o.origKey) : normAnsOrig === o.origKey;
+            if (isRecite) {
+              if (isAns) cls = "correct";
+            } else if (isMultiEditing) {
               if (draftSel.includes(o.origKey)) cls = "selected";
             } else if (prog) {
-              const isAns = q.type === "multi" ? normAnsOrig.includes(o.origKey) : normAnsOrig === o.origKey;
               const isPicked = q.type === "multi" ? String(prog.selected).includes(o.origKey) : prog.selected === o.origKey;
               if (isAns) cls = "correct";
               else if (isPicked) cls = "wrong";
             }
             return `
-              <button type="button" class="opt-btn ${cls}" data-ans-qid="${escHtml(q.id)}" data-ans-origkey="${escHtml(o.origKey)}" data-ans-type="${q.type}">
+              <button type="button" class="opt-btn ${cls}" ${isRecite ? 'aria-disabled="true" style="cursor:default;"' : ""} data-ans-qid="${escHtml(q.id)}" data-ans-origkey="${escHtml(o.origKey)}" data-ans-type="${q.type}">
                 <span class="opt-key">${escHtml(o.displayKey)}</span>
                 <div style="flex:1;min-width:0;">
                   ${o.text ? `<div>${fmtRich(o.text)}</div>` : ""}
@@ -267,18 +372,7 @@
             ${prog ? `<button type="button" class="btn btn-sm" data-cancel-multi="${escHtml(q.id)}">取消重做</button>` : ""}
           </div>
         ` : ""}
-        ${prog && !isMultiEditing ? `
-          <div class="analysis-box">
-            <div style="margin-bottom:4px;">
-              <strong class="${prog.isCorrect ? "text-ok" : "text-danger"}">${prog.isCorrect ? "✓ 回答正确" : "✕ 回答错误"}</strong>
-              ${isShufOptActive
-                ? ` · 你的选择：<strong class="mono">${escHtml(dispPicked)}</strong>（原 ${escHtml(prog.selected)}） · 当前乱序正确答案：<strong class="mono text-ok">${escHtml(dispAns)}</strong>（原题选项 <strong class="mono">${escHtml(normAnsOrig)}</strong>）`
-                : ` · 你的选择：<strong class="mono">${escHtml(prog.selected)}</strong> · 标准答案：<strong class="mono text-ok">${escHtml(normAnsOrig)}</strong>`}
-            </div>
-            <div><strong>【核实解析】</strong>${fmtRich(q.verifiedAnalysis || q.rawAnalysis || "无解析")}</div>
-            ${q.rawAnalysis && q.rawAnalysis !== q.verifiedAnalysis ? `<details class="fold-box"><summary>查看原始测验解析对照</summary><div style="margin-top:6px;">${fmtRich(q.rawAnalysis)}</div></details>` : ""}
-          </div>
-        ` : ""}
+        ${footerAidHtml}
       </article>
     `;
   }
@@ -290,7 +384,34 @@
     container.querySelectorAll("[data-qmod]").forEach((b) => b.addEventListener("click", () => { filterState.mod = b.dataset.qmod; renderQuiz(container); }));
     container.querySelectorAll("[data-qtype]").forEach((b) => b.addEventListener("click", () => { filterState.type = b.dataset.qtype; renderQuiz(container); }));
     container.querySelectorAll("[data-qmode]").forEach((b) => b.addEventListener("click", () => { filterState.mode = b.dataset.qmode; renderQuiz(container); }));
+    container.querySelectorAll("[data-qcat]").forEach((b) => b.addEventListener("click", () => {
+      filterState.cat = b.dataset.qcat;
+      if (filterState.cat !== "non_concept") filterState.subCat = "all";
+      renderQuiz(container);
+    }));
+    container.querySelectorAll("[data-qsub]").forEach((b) => b.addEventListener("click", () => {
+      filterState.subCat = b.dataset.qsub;
+      renderQuiz(container);
+    }));
     container.querySelectorAll("[data-jump-q]").forEach((b) => b.addEventListener("click", () => pulseAnchor(b.dataset.jumpQ)));
+
+    container.querySelector("#btn-toggle-recite").addEventListener("click", () => {
+      filterState.reciteMode = !filterState.reciteMode;
+      showToast(filterState.reciteMode ? "已开启背题记忆模式（直接高亮答案与秒记口诀）" : "已切回刷题自测模式（隐藏答案）", "ok");
+      renderQuiz(container);
+    });
+    const blindBtn = container.querySelector("#btn-switch-blind-test");
+    if (blindBtn) {
+      blindBtn.addEventListener("click", () => {
+        filterState.reciteMode = false;
+        filterState.shuffleQuestions = true;
+        filterState.shuffleOptions = true;
+        reshuffleQuestions(allQs);
+        reshuffleAllOptions(allQs);
+        showToast("已关闭背题并开启双乱序洗牌，开始闭眼自测！", "ok");
+        renderQuiz(container);
+      });
+    }
 
     container.querySelector("#btn-toggle-shuf-q").addEventListener("click", () => {
       filterState.shuffleQuestions = !filterState.shuffleQuestions;
@@ -316,11 +437,15 @@
     });
 
     const resetBtn = container.querySelector("#btn-reset-qfilter");
-    if (resetBtn) resetBtn.addEventListener("click", () => { filterState.mod = "all"; filterState.type = "all"; filterState.mode = "all"; renderQuiz(container); });
+    if (resetBtn) resetBtn.addEventListener("click", () => {
+      filterState.mod = "all"; filterState.type = "all"; filterState.mode = "all"; filterState.cat = "all"; filterState.subCat = "all";
+      renderQuiz(container);
+    });
 
     container.querySelectorAll("[data-ans-qid]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         if (e.target.closest("[data-lightbox-img]")) return;
+        if (filterState.reciteMode) return;
         const qid = btn.dataset.ansQid;
         const origKey = btn.dataset.ansOrigkey;
         const type = btn.dataset.ansType;

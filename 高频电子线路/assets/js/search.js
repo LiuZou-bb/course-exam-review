@@ -49,12 +49,13 @@
     // 3. 课后测验（内置 + 通道 B 本地导入）
     store.getAllQuestions().forEach((q) => {
       const optTxt = (q.options || []).map((o) => `${o.key}.${o.text || ""}`).join(" ");
+      const maTxt = q.memoryAid ? `${q.memoryAid.subLabel || ""} ${q.memoryAid.memoryHook || ""} ${q.memoryAid.relatedKnowledge || ""}` : "";
       docs.push({
         cat: "quiz",
         badge: q.id,
         title: `${q.chapter} · ${q.mappedKP || q.id}`,
-        snippet: q.stemText || "(图题)",
-        haystack: normText(`${q.id} ${q.chapterCode} ${q.chapter} ${q.mappedKP} ${q.stemText} ${optTxt} ${q.verifiedAnalysis}`),
+        snippet: (q.memoryAid && q.memoryAid.memoryHook) ? `⚡ ${q.memoryAid.memoryHook}` : (q.stemText || "(图题)"),
+        haystack: normText(`${q.id} ${q.chapterCode} ${q.chapter} ${q.mappedKP} ${q.stemText} ${optTxt} ${q.verifiedAnalysis} ${maTxt}`),
         route: `#/quiz?q=${encodeURIComponent(q.id)}`,
         anchor: `quiz-card-${q.id}`,
       });

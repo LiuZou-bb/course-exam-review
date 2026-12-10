@@ -69,6 +69,32 @@
 .badge-amber { background: var(--signal-amber-soft); color: var(--signal-amber); }
 .badge-danger { background: var(--signal-danger-soft); color: var(--signal-danger); }
 .badge-ok { background: var(--signal-ok-soft); color: var(--signal-ok); }
+.badge-formula { background: rgba(124, 58, 237, 0.12); color: #7c3aed; }
+html[data-theme="dark"] .badge-formula { background: rgba(167, 139, 250, 0.18); color: #c4b5fd; }
+
+/* 刷题高密度助记卡与背题记忆模式引导条 */
+.memory-aid-card {
+  margin-top: 10px; padding: 11px 13px; border-radius: 9px;
+  background: var(--bg-elevated); border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--accent-cyan); font-size: 13.5px; max-width: 100%; overflow-wrap: break-word;
+}
+.memory-aid-card.aid-formula { border-left-color: #7c3aed; }
+.memory-aid-card.aid-calc { border-left-color: var(--signal-amber); }
+.memory-aid-card.aid-diagram { border-left-color: var(--signal-ok); }
+.memory-hook-line {
+  padding: 6px 10px; border-radius: 7px; margin-bottom: 8px;
+  background: var(--accent-cyan-soft); color: var(--text-primary); font-weight: 700; font-size: 14px;
+}
+.memory-kp-line { margin-bottom: 6px; line-height: 1.6; }
+.memory-verified-sub {
+  margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--border-hairline);
+  font-size: 12.5px; color: var(--text-secondary); line-height: 1.55;
+}
+.recite-banner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 13px; border-radius: 9px; margin-bottom: 12px; font-size: 13px;
+  background: var(--signal-ok-soft); border: 1px solid rgba(5, 150, 105, 0.35); border-left: 4px solid var(--signal-ok);
+}
 
 /* 警示横幅与 K1-K4 高危红警卡 */
 .banner-danger {

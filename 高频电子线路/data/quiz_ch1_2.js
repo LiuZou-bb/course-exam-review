@@ -47,7 +47,14 @@
       "answer": "A",
       "rawAnalysis": "",
       "verifiedAnalysis": "输入变换器用于将非电信号转换为电信号；当输入本身为电信号时可省略输入变换器。",
-      "mappedKP": "CH1-通信系统组成"
+      "mappedKP": "CH1-通信系统组成",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "通信系统五模块：输入变换器（非电→电）→发送设备→信道→接收设备→输出变换器（电→非电）。输入已是电信号时无需再转电，直接省略输入变换器。",
+        "memoryHook": "非电变电才要输入变换器，本身是电就省掉它。"
+      }
     },
     {
       "id": "Q-CH12-02",
@@ -83,7 +90,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "调制是将低频基带信号装载到高频载波上，位于通信系统的发送设备中。",
-      "mappedKP": "CH1-通信系统组成"
+      "mappedKP": "CH1-通信系统组成",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "发送设备负责把低频基带信号调制到高频载波上并功放辐射；接收设备负责选频、变频与解调还原基带。",
+        "memoryHook": "发端干调制，收端干解调，位置绝不串门。"
+      }
     },
     {
       "id": "Q-CH12-03",
@@ -119,7 +133,14 @@
       "answer": "D",
       "rawAnalysis": "",
       "verifiedAnalysis": "【高频判断/选择必考】有效发射电磁波要求天线尺寸与辐射信号的波长 λ 相比拟（如 λ/4、λ/2），而非频率或振幅。",
-      "mappedKP": "CH1-天线尺寸与波长"
+      "mappedKP": "CH1-天线尺寸与波长",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【判断 J1 必考】电磁波有效辐射要求天线尺寸与波长 $\\lambda$ 相比拟（如 $\\lambda/4$、$\\lambda/2$），而非与频率或振幅相比拟；由 $\\lambda=c/f$ 知频率越高所需天线越短。",
+        "memoryHook": "天线只认波长 $\\lambda$，看到频率/振幅直接排除！"
+      }
     },
     {
       "id": "Q-CH12-04",
@@ -155,7 +176,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "低频信号波长极长，无法直接有效辐射，必须经调制装载到高频载波上才能经天线有效发射。",
-      "mappedKP": "CH1-调制必要性"
+      "mappedKP": "CH1-调制必要性",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "音频等低频信号波长可达几十至数百千米，天线根本造不出，必须经调制装载到高频载波上才能有效辐射，且能实现多路复用。",
+        "memoryHook": "低频波长太长飞不出去，必须搭高频载波顺风车。"
+      }
     },
     {
       "id": "Q-CH12-05",
@@ -191,7 +219,14 @@
       "answer": "C",
       "rawAnalysis": "",
       "verifiedAnalysis": "调制器位于发送设备中，解调器位于接收设备中；高频功放与本振可依系统结构分布于发送/接收端，故仅 C 正确。",
-      "mappedKP": "CH1-收发系统功能模块"
+      "mappedKP": "CH1-收发系统功能模块",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "调制器专属发送系统，解调器专属接收系统；高频振荡器在发端作载波源、在收端作本振，两侧都可能出现，故只有“调制器只在发端”严格成立。",
+        "memoryHook": "调制死绑发端、解调死绑收端，振荡器两边都能用。"
+      }
     },
     {
       "id": "Q-CH12-06",
@@ -227,7 +262,14 @@
       "answer": "D",
       "rawAnalysis": "",
       "verifiedAnalysis": "【高频判断必考】LC 串联回路谐振（f=f_0）时容抗与感抗抵消，总阻抗最小（纯阻 r），电流最大。",
-      "mappedKP": "CH2-串联谐振特性"
+      "mappedKP": "CH2-串联谐振特性",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【判断 J2 必考】LC 串联谐振（$f=f_0$）时 $\\omega_0 L = 1/(\\omega_0 C)$ 电抗抵消，总阻抗最小且呈纯阻 $r$，回路电流达最大。",
+        "memoryHook": "串联谐振：阻最小、流最大、呈纯阻。"
+      }
     },
     {
       "id": "Q-CH12-07",
@@ -263,7 +305,14 @@
       "answer": "A",
       "rawAnalysis": "",
       "verifiedAnalysis": "LC 串联回路当 f < f_0 时 1/(ωC) > ωL，回路呈容性；当 f > f_0 时呈感性。",
-      "mappedKP": "CH2-串联失谐电抗性质"
+      "mappedKP": "CH2-串联失谐电抗性质",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【判断 J2 必考】LC 串联回路 $X = \\omega L - 1/(\\omega C)$：$f<f_0$ 时容抗占优呈容性，$f>f_0$ 时感抗占优呈感性（与并联回路完全相反）。",
+        "memoryHook": "串联“低容高感”，$f<f_0$ 秒选容性！"
+      }
     },
     {
       "id": "Q-CH12-08",
@@ -335,7 +384,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "对照 LC 串联谐振基本公式 f_0=1/(2π√(LC))、Q_0=ω_0L/r=1/(ω_0Cr) 与通用谐振曲线，B 项表达式不正确。",
-      "mappedKP": "CH2-串联谐振公式"
+      "mappedKP": "CH2-串联谐振公式",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "formula",
+        "subLabel": "公式判别",
+        "relatedKnowledge": "核对 LC 串联四条基准式：$f_0=\\frac{1}{2\\pi\\sqrt{LC}}$、$Q_0=\\frac{\\omega_0 L}{r}=\\frac{1}{\\omega_0 C r}$、$B_{0.7}=\\frac{f_0}{Q_0}$、$I_0=U_s/r$。对照图示四项即可一眼挑出分子分母或系数写反的错式 B。",
+        "memoryHook": "先背 $f_0$ 与 $Q_0=\\omega_0 L/r$，公式写反一眼排错 B。"
+      }
     },
     {
       "id": "Q-CH12-09",
@@ -371,7 +427,14 @@
       "answer": "A",
       "rawAnalysis": "",
       "verifiedAnalysis": "【高频判断必考】LC 并联回路谐振时阻抗最大（纯阻 R_0/R_p），恒流源激励下端电压最大、总电流最小。",
-      "mappedKP": "CH2-并联谐振特性"
+      "mappedKP": "CH2-并联谐振特性",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【判断 J2 必考】LC 并联谐振（$f=f_0$）时电纳抵消，总阻抗最大且呈纯阻 $R_0$，恒流源激励下端电压最大、干路电流最小。",
+        "memoryHook": "并联谐振：阻最大、压最大、干流最小。"
+      }
     },
     {
       "id": "Q-CH12-10",
@@ -407,7 +470,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "LC 并联回路在 f=f_0 时阻抗最大，串联在信号通路中会阻止频率为 f_0 的信号通过（陷波/阻带作用）。",
-      "mappedKP": "CH2-并联谐振选频作用"
+      "mappedKP": "CH2-并联谐振选频作用",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "LC 并联回路在 $f=f_0$ 时阻抗极大，串联在主通路中相当于对 $f_0$ 信号“设路障”（陷波/阻带），阻止 $f_0$ 通过而放行其他频率。",
+        "memoryHook": "并联回路串进通路 = 频率路障，专拦 $f_0$！"
+      }
     },
     {
       "id": "Q-CH12-11",
@@ -488,7 +558,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "结合图示串并联复合电抗网络电抗特性曲线，按图中串并联支路拓扑关系可得 ω_1 与 ω_2 满足 B 项关系。",
-      "mappedKP": "CH2-串并联谐振频率关系"
+      "mappedKP": "CH2-串并联谐振频率关系",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "diagram",
+        "subLabel": "识图看波",
+        "relatedKnowledge": "看图抓串联支路与并联支路的电抗零极点顺序：复合串并联网络的串联谐振点 $\\omega_1$（阻抗为零）与并联谐振点 $\\omega_2$（导纳为零）交替出现，由支路电容/电感接法可直接比出两者大小（本题对应 B）。",
+        "memoryHook": "识图先分清串支路还是并支路，串并谐振点交替排大小。"
+      }
     },
     {
       "id": "Q-CH12-12",
@@ -524,7 +601,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "【高频判断必考】LC 并联回路当 f > f_0 时容性电纳大于感性电纳，回路呈容性；f < f_0 时呈感性。",
-      "mappedKP": "CH2-并联失谐电抗性质"
+      "mappedKP": "CH2-并联失谐电抗性质",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【判断 J2 必考】LC 并联回路电纳 $B = \\omega C - 1/(\\omega L)$：$f>f_0$ 时电容电流占优呈容性，$f<f_0$ 时电感电流占优呈感性。",
+        "memoryHook": "并联“低感高容”，$f>f_0$ 秒选容性！"
+      }
     },
     {
       "id": "Q-CH12-13",
@@ -560,7 +644,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "接入信号源内阻和负载电阻后，回路总损耗增大，有载品质因数 Q_L 减小，通频带 B_0.7=f_0/Q_L 变宽，选择性下降。",
-      "mappedKP": "CH2-有载品质因数Q_L"
+      "mappedKP": "CH2-有载品质因数Q_L",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【大题 1 + 判断必考】并入信号源内阻和负载电阻后，总谐振电阻 $R_p = R_0\\parallel R_s\\parallel R_L < R_0$，有载 $Q_L = R_p/(\\omega_0 L)$ 减小，通频带 $B_{0.7}=f_0/Q_L$ 变宽，选择性下降。",
+        "memoryHook": "外接电阻拉低 $Q_L$、加宽带宽、变差选择性。"
+      }
     },
     {
       "id": "Q-CH12-14",
@@ -596,7 +687,14 @@
       "answer": "B",
       "rawAnalysis": "",
       "verifiedAnalysis": "电磁波传播速度 c、频率 f 与波长 λ 满足 c = λ·f，故 λ = c / f。",
-      "mappedKP": "CH1-电磁波波长频率关系"
+      "mappedKP": "CH1-电磁波波长频率关系",
+      "memoryAid": {
+        "category": "non_concept",
+        "subCategory": "formula",
+        "subLabel": "公式判别",
+        "relatedKnowledge": "电磁波传播速度恒为光速 $c = \\lambda f \\approx 3\\times 10^8\\text{ m/s}$，变形直接得 $\\lambda = c/f$（波长与频率成反比）。",
+        "memoryHook": "光速 $c=\\lambda f$，求波长就是 $c$ 除以 $f$。"
+      }
     },
     {
       "id": "Q-CH12-15",
@@ -622,7 +720,14 @@
       "answer": "对",
       "rawAnalysis": "",
       "verifiedAnalysis": "低频/中长波绕射能力强，适合沿地球表面（地波）传播；高频短波适于天波传播，超短波适于空间波视距传播。",
-      "mappedKP": "CH1-电磁波传播方式"
+      "mappedKP": "CH1-电磁波传播方式",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "无线电波传播分工：低频/中长波波长长、绕射强，适合沿地表（地波）传播；短波靠电离层反射（天波）；超短波/微波走直线视距（空间波）。",
+        "memoryHook": "低频贴地走地波，短波上天，超短波走直线。"
+      }
     },
     {
       "id": "Q-CH12-16",
@@ -648,7 +753,14 @@
       "answer": "对",
       "rawAnalysis": "",
       "verifiedAnalysis": "调制两大核心目的：一是便于天线有效辐射，二是将不同信号搬移到不同载频实现频分多路复用。",
-      "mappedKP": "CH1-调制目的"
+      "mappedKP": "CH1-调制目的",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "调制的双核心目的：① 搬到高频以缩短天线尺寸实现有效辐射；② 不同电台分配不同载频实现频分多路复用，互不干扰。",
+        "memoryHook": "调制两件事：缩天线 + 分频道多路复用。"
+      }
     },
     {
       "id": "Q-CH12-17",
@@ -674,7 +786,14 @@
       "answer": "对",
       "rawAnalysis": "",
       "verifiedAnalysis": "超外差接收机通过变频电路将不同载频的接收信号统一变换为固定的中频 f_I，提高选择性与灵敏度。",
-      "mappedKP": "CH1/CH8-超外差接收机"
+      "mappedKP": "CH1/CH8-超外差接收机",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "超外差接收机通过混频器把任意电台载频统一变换为固定中频 $f_I$（如 AM $465\\text{ kHz}$、FM $10.7\\text{ MHz}$），使后续中放易于获得高增益与高选择性。",
+        "memoryHook": "超外差灵魂：万台归一，全变固定中频 $f_I$。"
+      }
     },
     {
       "id": "Q-CH12-18",
@@ -700,7 +819,14 @@
       "answer": "错",
       "rawAnalysis": "",
       "verifiedAnalysis": "发送设备末级是高频功率放大器，接收设备输出级通常为低频音频功放；按本题标准答案判错（原题强调高频/类型差异）。",
-      "mappedKP": "CH1-收发系统末级"
+      "mappedKP": "CH1-收发系统末级",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "发端末级是高频功率放大器（驱动天线辐射），而收端输出级面向音频/负载，并非一般都采用高频功放；严格按题库原口径判【错】。",
+        "memoryHook": "题库特判题：发端末级高频功放，收端不同，判【错】！"
+      }
     },
     {
       "id": "Q-CH12-19",
@@ -726,7 +852,14 @@
       "answer": "对",
       "rawAnalysis": "",
       "verifiedAnalysis": "【高频判断必考】LC 串联回路谐振时阻抗最小、电流最大，失谐越严重阻抗越大、电流越小。",
-      "mappedKP": "CH2-串联谐振电流曲线"
+      "mappedKP": "CH2-串联谐振电流曲线",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "【判断 J2 必考】LC 串联回路谐振时阻抗最小、电流达峰值；偏离 $f_0$ 越远（失谐越严重），电抗越大、总阻抗越大，电流越小。",
+        "memoryHook": "串联谐振电流尖峰在 $f_0$，越失谐电流越小。"
+      }
     },
     {
       "id": "Q-CH12-20",
@@ -752,7 +885,14 @@
       "answer": "错",
       "rawAnalysis": "",
       "verifiedAnalysis": "接入信号源和负载后有载 Q_L 减小，通频带变宽，选择性是下降而不是提高，故判错。",
-      "mappedKP": "CH2-有载Q_L与选择性"
+      "mappedKP": "CH2-有载Q_L与选择性",
+      "memoryAid": {
+        "category": "concept",
+        "subCategory": "concept",
+        "subLabel": "考概念",
+        "relatedKnowledge": "接入信号源与负载后 $Q_L$ 减小，导致幅频曲线变“胖”、通频带变宽，选择性是【下降】而非提高，故原题说“选择性提高”必判【错】。",
+        "memoryHook": "$Q_L$ 降 → 带宽胖 → 选择性差，说“提高”秒判错！"
+      }
     }
   ]
 };
