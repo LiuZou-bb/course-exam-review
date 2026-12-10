@@ -38,147 +38,6 @@
     },
     {
       "id": "Q-003",
-      "kpId": "KP-01",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷2 一.3",
-      "stem": "一个 LTI 系统，输入为 $x(n)$ 时输出为 $y(n)$；则输入为 $2x(n-3)$ 时，系统输出为______。",
-      "answer": "2y(n-3)",
-      "acceptVariants": [
-        "2y(n-3)",
-        "2*y(n-3)",
-        "2 y(n-3)"
-      ],
-      "analysis": "同时利用 LTI 系统的齐次性（乘 2 输出乘 2）与时不变性（输入右移 3 位，输出同步右移 3 位），得 $2y(n-3)$。"
-    },
-    {
-      "id": "Q-004",
-      "kpId": "KP-02",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷2 一.1",
-      "stem": "若两有限长序列的长度分别为 3 和 7，则它们线性卷积结果的长度为______。",
-      "answer": "9",
-      "acceptVariants": [
-        "9",
-        "9点"
-      ],
-      "analysis": "有限长序列线性卷积长度为 $L=N+M-1=3+7-1=9$。"
-    },
-    {
-      "id": "Q-005",
-      "kpId": "KP-02",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap3-3 T2",
-      "stem": "已知序列 $x(n)$、$h(n)$ 的长度分别为 15、20，其循环卷积的长度 $N$ 至少应为（ ）。",
-      "options": [
-        "A. 15",
-        "B. 20",
-        "C. 35",
-        "D. 34"
-      ],
-      "answer": "B",
-      "analysis": "【超级易错题】题干仅问两序列做循环卷积的最小合法点数，未要求等于线性卷积，故须满足 $N\\ge\\max(15,20)=20$（要求等于线性卷积时才是 34）。"
-    },
-    {
-      "id": "Q-006",
-      "kpId": "KP-02",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.5",
-      "stem": "已知序列 $x(n)$ 为 20 点，系统单位脉冲响应 $h(n)$ 为 15 点，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于（ ）。",
-      "options": [
-        "A. 20 点",
-        "B. 34 点",
-        "C. 35 点",
-        "D. 36 点"
-      ],
-      "answer": "B",
-      "analysis": "用循环卷积实现线性卷积而不发生时域混叠的条件为 $L\\ge N+M-1=20+15-1=34$ 点。"
-    },
-    {
-      "id": "Q-007",
-      "kpId": "KP-02",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷3 一.8",
-      "stem": "已知序列 $x(n)=\\{\\underline{3},2,1,-4\\}$（下划线标 $n=0$），其 4 点循环翻转 $x((-n))_4 R_4(n)$ 为（ ）。",
-      "options": [
-        "A. $\\{\\underline{-3},-2,-1,4\\}$",
-        "B. $\\{\\underline{3},-4,1,2\\}$",
-        "C. $\\{\\underline{-4},1,2,3\\}$",
-        "D. 以上答案都不对"
-      ],
-      "answer": "B",
-      "analysis": "循环翻转口诀：$n=0$ 点不动保持 $x(0)=3$，其余 $n=1,2,3$ 倒序排列为 $x(3),x(2),x(1)$ 即 $-4,1,2$，得 $\\{\\underline{3},-4,1,2\\}$。"
-    },
-    {
-      "id": "Q-008",
-      "kpId": "KP-02",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap3-3 T3",
-      "stem": "两个序列长度分别为 $N$ 和 $M$，它们的线性卷积和循环卷积（长度 $L$）相等的条件是（ ）。",
-      "options": [
-        "A. $L\\ge N$",
-        "B. $L\\ge M$",
-        "C. $L\\ge\\max(N,M)$",
-        "D. $L\\ge M+N-1$"
-      ],
-      "answer": "D",
-      "analysis": "无时域混叠实现线性卷积需满足 $L\\ge N+M-1$；仅做合法循环卷积只需 $L\\ge\\max(N,M)$。"
-    },
-    {
-      "id": "Q-009",
-      "kpId": "KP-02",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap3-3 T4",
-      "stem": "已知序列 $x(n)$ 长度为 10，系统单位脉冲响应 $h(n)$ 长度为 12，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于（ ）。",
-      "options": [
-        "A. 20",
-        "B. 21",
-        "C. 22",
-        "D. 23"
-      ],
-      "answer": "B",
-      "analysis": "代入无混叠公式 $L\\ge N+M-1=10+12-1=21$。"
-    },
-    {
-      "id": "Q-010",
-      "kpId": "KP-02",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.5",
-      "stem": "已知序列 $x(n)$ 为 12 点，系统单位脉冲响应 $h(n)$ 为 8 点，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于（ ）。",
-      "options": [
-        "A. 8 点",
-        "B. 12 点",
-        "C. 19 点",
-        "D. 20 点"
-      ],
-      "answer": "C",
-      "analysis": "代入 $L\\ge 12+8-1=19$ 点。"
-    },
-    {
-      "id": "Q-011",
-      "kpId": "KP-02",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷3 二.2",
-      "stem": "两序列 $x(n)$ 和 $h(n)$ 长度分别为 5 和 9，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于______。",
-      "answer": "13",
-      "acceptVariants": [
-        "13",
-        "13点",
-        "L>=13",
-        "L≥13"
-      ],
-      "analysis": "无混叠最小长度 $L=5+9-1=13$。"
-    },
-    {
-      "id": "Q-012",
       "kpId": "KP-03",
       "type": "blank",
       "originType": "original",
@@ -192,7 +51,7 @@
       "analysis": "零状态置 $y_{zs}(-1)=y_{zs}(-2)=0$：$n=0$ 时 $y_{zs}(0)=0-0+1=1$；$n=1$ 时 $y_{zs}(1)=0.7(1)-0.1(0)+1=1.7$。"
     },
     {
-      "id": "Q-013",
+      "id": "Q-004",
       "kpId": "KP-03",
       "type": "blank",
       "originType": "original",
@@ -207,7 +66,7 @@
       "analysis": "令 $x(n)=\\delta(n)$ 且 $h(-1)=0$：$h(0)=1$，$h(1)=0.8\\times 1=0.8$，$h(2)=0.8\\times 0.8=0.64$。"
     },
     {
-      "id": "Q-014",
+      "id": "Q-005",
       "kpId": "KP-04",
       "type": "judge",
       "originType": "original",
@@ -221,33 +80,7 @@
       "analysis": "离散正/余弦序列为周期序列的充要条件是 $\\frac{\\omega}{2\\pi}=\\frac{k}{N}$ 为有理数，对任意未限定的 $\\omega$ 不一定周期。"
     },
     {
-      "id": "Q-015",
-      "kpId": "KP-04",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷1 二.1",
-      "stem": "序列 $x(n)=A\\sin\\left(\\frac{13\\pi}{4}n\\right)$ 的最小正周期 $N=$______。",
-      "answer": "8",
-      "acceptVariants": [
-        "8"
-      ],
-      "analysis": "$\\frac{\\omega_0}{2\\pi}=\\frac{13\\pi/4}{2\\pi}=\\frac{13}{8}$ 已为最简分数（$\\gcd(13,8)=1$），故最小正周期 $N=8$。"
-    },
-    {
-      "id": "Q-016",
-      "kpId": "KP-04",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · chap1-1 T5",
-      "stem": "序列 $x(n)=A\\sin\\left(\\frac{2}{5}\\pi n-\\frac{\\pi}{8}\\right)$ 的最小正周期 $N=$______。",
-      "answer": "5",
-      "acceptVariants": [
-        "5"
-      ],
-      "analysis": "初相 $-\\frac{\\pi}{8}$ 不影响周期性，$\\frac{\\omega_0}{2\\pi}=\\frac{2\\pi/5}{2\\pi}=\\frac{1}{5}$，故最小正周期 $N=5$。"
-    },
-    {
-      "id": "Q-017",
+      "id": "Q-006",
       "kpId": "KP-04",
       "type": "judge",
       "originType": "original",
@@ -261,71 +94,53 @@
       "analysis": "角频率 $\\omega_0=\\frac{1}{8}$ 不含 $\\pi$，$\\frac{2\\pi}{\\omega_0}=16\\pi$ 为无理数，不存在正整数周期，故为非周期序列。"
     },
     {
-      "id": "Q-018",
+      "kpId": "KP-04",
+      "type": "judge",
+      "originType": "original",
+      "source": "原题 · 样卷1 二.1",
+      "stem": "离散正弦序列 $x(n)=A\\sin\\left(\\frac{13\\pi}{4}n\\right)$ 是周期序列，且其最小正周期为 $N=8$。",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "正确",
+      "analysis": "$\\omega_0=\\frac{13\\pi}{4}$，则 $\\frac{2\\pi}{\\omega_0}=\\frac{8}{13}$ 为有理数，故为周期序列；取最小正整数 $k=13$ 得最小正周期 $N=k\\cdot\\frac{8}{13}=8$，说法正确。",
+      "id": "Q-007"
+    },
+    {
+      "kpId": "KP-04",
+      "type": "judge",
+      "originType": "original",
+      "source": "原题 · chap1-1 T5",
+      "stem": "离散正弦序列 $x(n)=A\\sin\\left(\\frac{2}{5}\\pi n-\\frac{\\pi}{8}\\right)$ 是周期序列，且其最小正周期为 $N=5$。",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "正确",
+      "analysis": "初相位 $-\\frac{\\pi}{8}$ 不影响周期性；$\\omega_0=\\frac{2\\pi}{5}$，故 $N=\\frac{2\\pi}{2\\pi/5}=5$ 为正整数，是最小正周期为 5 的周期序列。",
+      "id": "Q-008"
+    },
+    {
       "kpId": "KP-05",
-      "type": "single",
+      "type": "blank",
       "originType": "original",
       "source": "原题 · 样卷3 一.1",
-      "stem": "卷积 $0.5^n u(n)*\\delta(n-2)$ 的结果是（ ）。",
-      "options": [
-        "A. $0.5^{n-2}u(n)$",
-        "B. $0.5^{n-2}u(n-2)$",
-        "C. $0.5^{n+2}u(n)$",
-        "D. $0.5^{n+2}u(n+2)$"
+      "stem": "利用单位脉冲序列的卷积移位性质，计算 $y(n)=0.5^n u(n)*\\delta(n-2)=$______。",
+      "answer": "$0.5^{n-2}u(n-2)$",
+      "acceptVariants": [
+        "0.5^(n-2)u(n-2)",
+        "0.5^{n-2}u(n-2)",
+        "(0.5)^(n-2)u(n-2)",
+        "0.5^(n-2)*u(n-2)",
+        "(1/2)^(n-2)u(n-2)",
+        "$0.5^{n-2}u(n-2)$"
       ],
-      "answer": "B",
-      "analysis": "利用 $\\delta(n-n_0)$ 的卷积移位性质 $x(n)*\\delta(n-2)=x(n-2)$，注意 $u(n)$ 必须同步移位为 $u(n-2)$。"
+      "analysis": "由卷积移位性质 $x(n)*\\delta(n-n_0)=x(n-n_0)$，必须将表达式中**所有的 $n$**（包含指数 $0.5^n$ 与阶跃 $u(n)$）同步替换为 $n-2$，得 $0.5^{n-2}u(n-2)$。",
+      "id": "Q-009"
     },
     {
-      "id": "Q-019",
-      "kpId": "KP-05",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.8",
-      "stem": "设一个 LTI 系统由单位抽样响应分别为 $h_1(n)$、$h_2(n)$ 的两个子系统级联而成，则系统输出 $y(n)$ 为（ ）。",
-      "options": [
-        "A. $x(n)*h_1(n)*h_2(n)$",
-        "B. $x(n)*h_1(n)+x(n)*h_2(n)$",
-        "C. $x(n)\\cdot h_1(n)\\cdot h_2(n)$",
-        "D. $x(n)*h_1(n)\\cdot h_2(n)$"
-      ],
-      "answer": "A",
-      "analysis": "级联 LTI 系统的等效单位抽样响应为 $h(n)=h_1(n)*h_2(n)$，故 $y(n)=x(n)*h_1(n)*h_2(n)$。"
-    },
-    {
-      "id": "Q-020",
-      "kpId": "KP-05",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.8",
-      "stem": "设一个 LTI 系统由单位抽样响应分别为 $h_1(n)$、$h_2(n)$ 的两个子系统并联而成，则系统输出 $y(n)$ 为（ ）。",
-      "options": [
-        "A. $x(n)*h_1(n)*h_2(n)$",
-        "B. $x(n)*h_1(n)+x(n)*h_2(n)$",
-        "C. $x(n)\\cdot h_1(n)\\cdot h_2(n)$",
-        "D. $x(n)*h_1(n)\\cdot h_2(n)$"
-      ],
-      "answer": "B",
-      "analysis": "并联 LTI 系统等效单位抽样响应为 $h(n)=h_1(n)+h_2(n)$，由卷积分配律得 $y(n)=x(n)*h_1(n)+x(n)*h_2(n)$。"
-    },
-    {
-      "id": "Q-021",
-      "kpId": "KP-05",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap1-1 T2",
-      "stem": "矩形序列 $R_N(n)$ 可以用单位阶跃序列表示为（ ）。",
-      "options": [
-        "A. $u(n)-u(n+N)$",
-        "B. $u(n)-u(n-N)$",
-        "C. $u(n+N)-u(n)$",
-        "D. $u(n-N)-u(n)$"
-      ],
-      "answer": "B",
-      "analysis": "$R_N(n)$ 在 $0\\le n\\le N-1$ 处为 1，其余为 0，即 $u(n)-u(n-N)$。"
-    },
-    {
-      "id": "Q-022",
+      "id": "Q-010",
       "kpId": "KP-05",
       "type": "blank",
       "originType": "original",
@@ -341,176 +156,7 @@
       "analysis": "LTI 系统零状态响应等于输入与单位脉冲响应的线性卷积 $y(n)=x(n)*h(n)$。"
     },
     {
-      "id": "Q-023",
-      "kpId": "KP-05",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap1-1 T1",
-      "stem": "下列关于单位阶跃序列 $u(n)$ 与单位脉冲序列 $\\delta(n)$ 的关系正确的是（ ）。",
-      "options": [
-        "A. $u(n)=\\sum_{k=0}^{n}\\delta(n-k)$",
-        "B. $u(n)=\\sum_{k=0}^{\\infty}\\delta(n-k)$",
-        "C. $u(n)=\\sum_{k=-\\infty}^{n}\\delta(n-k)$",
-        "D. $u(n)=\\sum_{k=-\\infty}^{\\infty}\\delta(n-k)$"
-      ],
-      "answer": "B",
-      "analysis": "令 $m=n-k$，当 $n\\ge 0$ 时需取到 $k=n\\ge 0$ 才得 1，故对 $k$ 求和范围为 $k=0\\to\\infty$。"
-    },
-    {
-      "id": "Q-024",
-      "kpId": "KP-05",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap1-1 T4",
-      "stem": "复指数序列 $x(n)=e^{j\\omega n}$，可以用欧拉公式表示为（ ）。",
-      "options": [
-        "A. $\\cos(\\omega n)+j\\sin(\\omega n)$",
-        "B. $\\cos(\\omega n)-j\\sin(\\omega n)$",
-        "C. $\\sin(\\omega n)+j\\cos(\\omega n)$",
-        "D. $\\sin(\\omega n)-j\\cos(\\omega n)$"
-      ],
-      "answer": "A",
-      "analysis": "直接套用欧拉公式 $e^{j\\theta}=\\cos\\theta+j\\sin\\theta$。"
-    },
-    {
-      "id": "Q-025",
-      "kpId": "KP-05",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷1 二.3",
-      "stem": "系统的单位脉冲响应 $h(n)$ 是指系统输入单位脉冲序列 $\\delta(n)$ 时产生的______响应。",
-      "answer": "零状态",
-      "acceptVariants": [
-        "零状态",
-        "零状态响应"
-      ],
-      "analysis": "定义：初始状态为零（零状态）且输入为 $\\delta(n)$ 时的输出即 $h(n)$。"
-    },
-    {
-      "id": "Q-026",
-      "kpId": "KP-06",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.3",
-      "stem": "关于非周期序列的 DTFT 变换 $X(e^{j\\omega})$，下列说法不正确的一项是（ ）。",
-      "options": [
-        "A. 连续函数",
-        "B. 周期函数",
-        "C. 复变函数",
-        "D. 离散函数"
-      ],
-      "answer": "D",
-      "analysis": "DTFT 是角频率 $\\omega$ 的连续、以 $2\\pi$ 为周期的复函数，不是离散函数。"
-    },
-    {
-      "id": "Q-027",
-      "kpId": "KP-06",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.4",
-      "stem": "设有限长序列 $x(n)$ 仅在 $N_1\\le n\\le N_2$ 内非零，当 $N_1>0,\\ N_2>0$ 时，其 Z 变换的收敛域为（ ）。",
-      "options": [
-        "A. $0<|z|<\\infty$",
-        "B. $|z|>0$",
-        "C. $|z|<\\infty$",
-        "D. $|z|\\le\\infty$"
-      ],
-      "answer": "B",
-      "analysis": "此时 $X(z)=\\sum_{n=N_1}^{N_2}x(n)z^{-n}$ 仅含 $z$ 的负幂次，在 $z=0$ 处发散，在 $z=\\infty$ 处收敛为 0，故 ROC 为 $|z|>0$（即 $0<|z|\\le\\infty$）。"
-    },
-    {
-      "id": "Q-028",
-      "kpId": "KP-06",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.2",
-      "stem": "对于长度为 $N$ 的序列 $x(n)$ 的傅里叶变换 $X(e^{j\\omega})$，说法正确的一项是（ ）。",
-      "options": [
-        "A. 周期为 $N$",
-        "B. 周期为 $2\\pi$",
-        "C. 隐含 $2\\pi$ 周期性",
-        "D. 隐含 $N$ 周期性"
-      ],
-      "answer": "B",
-      "analysis": "DTFT 是关于 $\\omega$ 真正以 $2\\pi$ 为周期的连续函数；DFT 才是隐含周期 $N$。"
-    },
-    {
-      "id": "Q-029",
-      "kpId": "KP-06",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.3",
-      "stem": "实序列的傅里叶变换（DTFT）必是（ ）。",
-      "options": [
-        "A. 共轭对称函数",
-        "B. 共轭反对称函数",
-        "C. 奇函数",
-        "D. 偶函数"
-      ],
-      "answer": "A",
-      "analysis": "实序列满足 $X(e^{-j\\omega})=X^*(e^{j\\omega})$，即共轭对称（幅频偶对称、相频奇对称）。"
-    },
-    {
-      "id": "Q-030",
-      "kpId": "KP-06",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap3-1 T2",
-      "stem": "已知 $x(n)$ 为 16 点序列，其 DFT 应为（ ）。",
-      "options": [
-        "A. $X(k)=\\frac{1}{16}\\sum_{n=0}^{15}x(n)W_{16}^{nk},\\ 0\\le k\\le 15$",
-        "B. $X(k)=\\sum_{n=0}^{16}x(n)W_{16}^{nk},\\ 0\\le k\\le 15$",
-        "C. $X(k)=\\sum_{n=0}^{15}x(n)W_{16}^{nk},\\ 0\\le k\\le 15$",
-        "D. $X(k)=\\sum_{n=0}^{15}x(n)W_{15}^{nk},\\ 0\\le k\\le 15$"
-      ],
-      "answer": "C",
-      "analysis": "正 DFT 无 $\\frac{1}{N}$，求和上限为 $N-1=15$，旋转因子底数为 $N=16$。"
-    },
-    {
-      "id": "Q-031",
-      "kpId": "KP-06",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷3 二.1",
-      "stem": "如果用 DTFT 对非周期序列进行频谱分析，其一个周期的频率分析范围是______。",
-      "answer": "$[-\\pi,\\pi]$ 或 $[0,2\\pi)$",
-      "acceptVariants": [
-        "[-π,π]",
-        "[0,2π)",
-        "[0,2π]",
-        "[-pi,pi]",
-        "[0,2pi)",
-        "[0,2pi]",
-        "2π"
-      ],
-      "analysis": "DTFT 以 $2\\pi$ 为周期，主值分析区间取 $[-\\pi,\\pi]$ 或 $[0,2\\pi)$。"
-    },
-    {
-      "id": "Q-032",
-      "kpId": "KP-06",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · chap2-5 T6",
-      "stem": "序列 $x(n)$ 可能不存在傅里叶变换，但一定存在 Z 变换。",
-      "answer": "F",
-      "analysis": "错误。如 $x(n)=2^{|n|}$ 或 $n!u(n)$ 的收敛域为空集，根本不存在 Z 变换。"
-    },
-    {
-      "id": "Q-033",
-      "kpId": "KP-07",
-      "type": "judge",
-      "originType": "generated",
-      "source": "补编 · 仿原题",
-      "stem": "用 Z 变换法求因果 LTI 系统的零状态响应时，可直接令所有初始状态 $y(-1)=y(-2)=\\dots=0$，利用 $y(n-k)\\leftrightarrow z^{-k}Y_{zs}(z)$ 变换差分方程。",
-      "options": [
-        "正确",
-        "错误"
-      ],
-      "answer": "正确",
-      "analysis": "零状态响应定义即为初始储能全为零，此时单边 Z 变换右移附加项全为 0，直接应用 $y(n-k)\\leftrightarrow z^{-k}Y_{zs}(z)$ 即可（本考纲只考零状态响应）。"
-    },
-    {
-      "id": "Q-034",
+      "id": "Q-011",
       "kpId": "KP-08",
       "type": "single",
       "originType": "original",
@@ -526,7 +172,7 @@
       "analysis": "时域离散、周期为 $N$ 的序列对应频域同样离散且以 $N$ 为周期的离散傅里叶级数（DFS）。"
     },
     {
-      "id": "Q-035",
+      "id": "Q-012",
       "kpId": "KP-08",
       "type": "single",
       "originType": "original",
@@ -542,32 +188,40 @@
       "analysis": "有限长序列 $x(n)=\\tilde{x}(n)R_N(n)$ 与 $X(k)=\\tilde{X}(k)R_N(k)$ 互为 $N$ 点 DFT 变换对，即 DFT 是 DFS 的主值周期截取。"
     },
     {
-      "id": "Q-036",
-      "kpId": "KP-08",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · 样卷3 三.2",
-      "stem": "如果在变换域引入冲激函数，则周期序列也可以通过 DTFT 变换分析频谱。",
-      "answer": "T",
-      "analysis": "正确。周期序列的广义 DTFT 表现为加权周期冲激串 $\\frac{2\\pi}{N}\\sum\\tilde{X}(k)\\delta(\\omega-\\frac{2\\pi}{N}k)$。"
-    },
-    {
-      "id": "Q-037",
       "kpId": "KP-09",
       "type": "blank",
       "originType": "original",
       "source": "原题 · 考点(6) 黑板板书1",
-      "stem": "已知因果 LTI 系统差分方程为 $y(n)=0.8y(n-1)+0.2y(n-2)+x(n)+2x(n-1)$，写出其系统函数 $H(z)=$______。",
-      "answer": "(1+2z^{-1})/(1-0.8z^{-1}-0.2z^{-2})",
+      "stem": "已知因果 LTI 系统差分方程为 $y(n)=0.8y(n-1)+0.2y(n-2)+x(n)-2x(n-1)$，直接写出其系统函数 $H(z)=$______。",
+      "answer": "$\\frac{1-2z^{-1}}{1-0.8z^{-1}-0.2z^{-2}}$",
       "acceptVariants": [
-        "(1+2z^{-1})/(1-0.8z^{-1}-0.2z^{-2})",
-        "\\frac{1+2z^{-1}}{1-0.8z^{-1}-0.2z^{-2}}",
-        "(1+2z^-1)/(1-0.8z^-1-0.2z^-2)"
+        "(1-2z^-1)/(1-0.8z^-1-0.2z^-2)",
+        "(1-2z^{-1})/(1-0.8z^{-1}-0.2z^{-2})",
+        "\\frac{1-2z^{-1}}{1-0.8z^{-1}-0.2z^{-2}}",
+        "(1 - 2z^-1)/(1 - 0.8z^-1 - 0.2z^-2)"
       ],
-      "analysis": "【最高频变号坑】先把右侧输出项移至左侧变号：$y(n)-0.8y(n-1)-0.2y(n-2)=x(n)+2x(n-1)$，取 Z 变换得 $H(z)=\\frac{1+2z^{-1}}{1-0.8z^{-1}-0.2z^{-2}}$。"
+      "analysis": "先把全部 $y$ 项移至等号左侧得 $y(n)-0.8y(n-1)-0.2y(n-2)=x(n)-2x(n-1)$，再读系数得 $H(z)=\\frac{1-2z^{-1}}{1-0.8z^{-1}-0.2z^{-2}}$；切忌照抄右侧正号把分母误写为加号。",
+      "id": "Q-013"
     },
     {
-      "id": "Q-038",
+      "kpId": "KP-09",
+      "type": "blank",
+      "originType": "original",
+      "source": "原题 · week6-3 题23(1)",
+      "stem": "设因果 LTI 系统由差分方程 $y(n)=y(n-1)+y(n-2)+x(n-1)$ 描述，直接写出其系统函数 $H(z)=$______。",
+      "answer": "$\\frac{z^{-1}}{1-z^{-1}-z^{-2}}$",
+      "acceptVariants": [
+        "z^-1/(1-z^-1-z^-2)",
+        "(z^-1)/(1-z^-1-z^-2)",
+        "z^{-1}/(1-z^{-1}-z^{-2})",
+        "\\frac{z^{-1}}{1-z^{-1}-z^{-2}}",
+        "z/(z^2-z-1)"
+      ],
+      "analysis": "移项得 $y(n)-y(n-1)-y(n-2)=x(n-1)$，右侧仅有 $x(n-1)$ 对应分子 $z^{-1}$，左侧对应分母 $1-z^{-1}-z^{-2}$，故 $H(z)=\\frac{z^{-1}}{1-z^{-1}-z^{-2}}$。",
+      "id": "Q-014"
+    },
+    {
+      "id": "Q-015",
       "kpId": "KP-09",
       "type": "blank",
       "originType": "original",
@@ -582,22 +236,7 @@
       "analysis": "移项得 $y(n)-0.8y(n-1)=x(n)+0.8x(n-1)$，取 Z 变换得 $H(z)=\\frac{1+0.8z^{-1}}{1-0.8z^{-1}}$。"
     },
     {
-      "id": "Q-039",
-      "kpId": "KP-09",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷2 六(1)",
-      "stem": "已知因果系统差分方程 $y(n)=0.6y(n-1)+x(n)+0.6x(n-1)$，则系统函数 $H(z)=$______。",
-      "answer": "$\\frac{1+0.6z^{-1}}{1-0.6z^{-1}}$",
-      "acceptVariants": [
-        "(1+0.6z^-1)/(1-0.6z^-1)",
-        "(1+0.6z^{-1})/(1-0.6z^{-1})",
-        "(z+0.6)/(z-0.6)"
-      ],
-      "analysis": "将 $+0.6y(n-1)$ 移到左边变号为 $-0.6y(n-1)$，得 $H(z)=\\frac{1+0.6z^{-1}}{1-0.6z^{-1}}$。"
-    },
-    {
-      "id": "Q-040",
+      "id": "Q-016",
       "kpId": "KP-10",
       "type": "blank",
       "originType": "original",
@@ -612,7 +251,24 @@
       "analysis": "系统收敛域 $|z|>0.8$ 包含单位圆 $|z|=1$，直接令 $z=e^{j\\omega}$（即 $z^{-1}\\to e^{-j\\omega}$）得 $H(e^{j\\omega})=\\frac{1+0.8e^{-j\\omega}}{1-0.8e^{-j\\omega}}$。"
     },
     {
-      "id": "Q-041",
+      "kpId": "KP-10",
+      "type": "blank",
+      "originType": "original",
+      "source": "原题 · 考点(7) 黑板板书2",
+      "stem": "已知因果稳定系统的系统函数 $H(z)=\\frac{1-2z^{-1}}{1-0.8z^{-1}-0.2z^{-2}}$，写出其频率特性 $H(e^{j\\omega})=$______。",
+      "answer": "$\\frac{1-2e^{-j\\omega}}{1-0.8e^{-j\\omega}-0.2e^{-j2\\omega}}$",
+      "acceptVariants": [
+        "(1-2e^-jw)/(1-0.8e^-jw-0.2e^-j2w)",
+        "(1-2e^{-jw})/(1-0.8e^{-jw}-0.2e^{-j2w})",
+        "(1-2e^{-j\\omega})/(1-0.8e^{-j\\omega}-0.2e^{-j2\\omega})",
+        "\\frac{1-2e^{-j\\omega}}{1-0.8e^{-j\\omega}-0.2e^{-j2\\omega}}",
+        "(1-2e^-jw)/(1-0.8e^-jw-0.2e^-2jw)"
+      ],
+      "analysis": "因系统因果稳定、收敛域包含单位圆，直接将 $z$ 替换为 $e^{j\\omega}$（即 $z^{-k}\\to e^{-jk\\omega}$），得 $H(e^{j\\omega})=\\frac{1-2e^{-j\\omega}}{1-0.8e^{-j\\omega}-0.2e^{-j2\\omega}}$。",
+      "id": "Q-017"
+    },
+    {
+      "id": "Q-018",
       "kpId": "KP-10",
       "type": "blank",
       "originType": "original",
@@ -627,87 +283,7 @@
       "analysis": "收敛域 $|z|>0.9$ 包含单位圆，直接令 $z^{-1}\\to e^{-j\\omega}$ 即可。"
     },
     {
-      "id": "Q-042",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap2-5 T1",
-      "stem": "线性时不变离散系统稳定的充分必要条件是其系统函数 $H(z)$ 的收敛域包括（ ）。",
-      "options": [
-        "A. 原点",
-        "B. 实轴",
-        "C. 虚轴",
-        "D. 单位圆"
-      ],
-      "answer": "D",
-      "analysis": "BIBO 稳定等价于 $\\sum|h(n)|<\\infty$，即 $H(z)$ 的收敛域必须包含单位圆 $|z|=1$。"
-    },
-    {
-      "id": "Q-043",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap2-5 T2",
-      "stem": "线性时不变离散系统因果性的充分必要条件是其系统函数 $H(z)$ 的收敛域为（ ）。",
-      "options": [
-        "A. 圆外",
-        "B. 圆内",
-        "C. 环状域",
-        "D. 以上都有可能"
-      ],
-      "answer": "A",
-      "analysis": "因果系统单位脉冲响应 $h(n)=0\\ (n<0)$，为右边序列，故 ROC 为包含 $\\infty$ 点的最外极点圆外域 $R_{\\max}<|z|\\le\\infty$。"
-    },
-    {
-      "id": "Q-044",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap2-5 T3",
-      "stem": "如果一个离散系统 $H(z)$ 是因果稳定的，则其零点和极点必须满足（ ）。",
-      "options": [
-        "A. 所有的极点必须在单位圆内",
-        "B. 所有的零点和极点必须在单位圆内",
-        "C. 所有的零点必须在单位圆内",
-        "D. 所有的零点在单位圆外，所有的极点必须在单位圆内"
-      ],
-      "answer": "A",
-      "analysis": "因果（圆外域）且稳定（含单位圆）充要条件是全部极点严格位于单位圆内（$|p_i|<1$），零点位置不影响因果稳定性。"
-    },
-    {
-      "id": "Q-045",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap2-5 T4",
-      "stem": "已知系统 $H(z)=\\frac{1}{(1-2z)(1-2z^{-1})},\\ 2<|z|\\le\\infty$，则该系统是（ ）。",
-      "options": [
-        "A. 因果稳定",
-        "B. 因果不稳定",
-        "C. 非因果稳定",
-        "D. 非因果不稳定"
-      ],
-      "answer": "B",
-      "analysis": "ROC 为最外极点圆外域且含 $\\infty$ 故因果；但不包含单位圆 $|z|=1$ 故不稳定。"
-    },
-    {
-      "id": "Q-046",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap2-5 T5",
-      "stem": "已知系统 $H(z)=\\frac{1}{(1-2z^{-1})(1-2z)},\\ 1/2<|z|<2$，则该系统是（ ）。",
-      "options": [
-        "A. 因果稳定",
-        "B. 因果不稳定",
-        "C. 非因果稳定",
-        "D. 非因果不稳定"
-      ],
-      "answer": "C",
-      "analysis": "ROC 为环状域（对应双边序列）故非因果；但环状域包含单位圆 $|z|=1$ 故系统稳定。"
-    },
-    {
-      "id": "Q-047",
+      "id": "Q-019",
       "kpId": "KP-11",
       "type": "judge",
       "originType": "original",
@@ -721,127 +297,63 @@
       "analysis": "$n<0$ 时 $h(n)=0$ 故因果，但 $\\sum_{n=3}^{\\infty}|2^n|=\\infty$ 不绝对可和（极点 $z=2$ 在单位圆外），故不稳定。"
     },
     {
-      "id": "Q-048",
       "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.1",
-      "stem": "设系统的单位抽样响应为 $h(n)$，则系统因果的充要条件为（ ）。",
-      "options": [
-        "A. 当 $n>0$ 时，$h(n)=0$",
-        "B. 当 $n>0$ 时，$h(n)\\neq 0$",
-        "C. 当 $n<0$ 时，$h(n)=0$",
-        "D. 当 $n<0$ 时，$h(n)\\neq 0$"
-      ],
-      "answer": "C",
-      "analysis": "LTI 系统因果等价于响应不超前于激励，即 $h(n)=0\\ (n<0)$。"
-    },
-    {
-      "id": "Q-049",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.1",
-      "stem": "设系统的单位抽样响应为 $h(n)$，则系统稳定的充要条件为（ ）。",
-      "options": [
-        "A. $\\sum_{n=-\\infty}^{\\infty}|h(n)|<\\infty$",
-        "B. $\\sum_{n=-\\infty}^{\\infty}|h(n)|=\\infty$",
-        "C. $\\sum_{n=-\\infty}^{\\infty}h(n)<\\infty$",
-        "D. $\\sum_{n=-\\infty}^{\\infty}h(n)=\\infty$"
-      ],
-      "answer": "A",
-      "analysis": "BIBO 稳定充要条件是 $h(n)$ 绝对可和（务必带绝对值符号）。"
-    },
-    {
-      "id": "Q-050",
-      "kpId": "KP-11",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.4 & 样卷3 一.5",
-      "stem": "已知序列 Z 变换的收敛域为 $|z|>2$，则该序列是（ ）。",
-      "options": [
-        "A. 有限长序列",
-        "B. 双边序列",
-        "C. 左边序列",
-        "D. 右边序列"
-      ],
-      "answer": "D",
-      "analysis": "圆外域 $|z|>R_x$ 对应右边序列；圆内域对应左边序列；环状域对应双边序列。"
-    },
-    {
-      "id": "Q-051",
-      "kpId": "KP-12",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.7 / chap3-1 T1",
-      "stem": "下面描述中最适合离散傅里叶变换（DFT）的是（ ）。",
-      "options": [
-        "A. 时域为离散序列，频域也为离散序列",
-        "B. 时域为离散有限长序列，频域也为离散有限长序列",
-        "C. 时域为离散无限长序列，频域为连续周期信号",
-        "D. 时域为离散周期序列，频域也为离散周期序列"
-      ],
-      "answer": "B",
-      "analysis": "DFT 时域和频域均为离散有限长序列（C 为 DTFT，D 为 DFS）。"
-    },
-    {
-      "id": "Q-052",
-      "kpId": "KP-12",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap3-1 T3 / 样卷2 二.6",
-      "stem": "有限长序列 $x(n)$ 的 $N$ 点离散傅里叶变换为 $X(k)$，下面说法正确的一项是（ ）。",
-      "options": [
-        "A. 周期为 $N$",
-        "B. 周期为 $2\\pi$",
-        "C. 隐含周期性 $N$",
-        "D. 隐含周期性 $2\\pi$"
-      ],
-      "answer": "C",
-      "analysis": "$N$ 点 DFT 是长度为 $N$ 的有限长序列，仅具有隐含周期 $N$，不可说“周期是 $N$”。"
-    },
-    {
-      "id": "Q-053",
-      "kpId": "KP-12",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.9 / chap3-1 T5",
-      "stem": "序列的 Z 变换和 DFT 的关系是（ ）。",
-      "options": [
-        "A. 序列的 N 点 DFT 是 $x(n)$ 在单位圆上的 Z 变换",
-        "B. 序列的 N 点 DFT 是 $x(n)$ 的 Z 变换在单位圆上 N 点采样",
-        "C. 序列的 N 点 DFT 是 $x(n)$ 的 Z 变换在单位圆上 N 点的等间隔采样",
-        "D. 以上都不对"
-      ],
-      "answer": "C",
-      "analysis": "$X(k)=X(z)\\big|_{z=e^{j\\frac{2\\pi}{N}k}}\\ (0\\le k\\le N-1)$，即单位圆上的 $N$ 点等间隔采样。"
-    },
-    {
-      "id": "Q-054",
-      "kpId": "KP-12",
       "type": "judge",
       "originType": "original",
-      "source": "原题 · chap3-1 T6",
-      "stem": "序列 $x(n)$ 的 DFT 变换 $X(k)$ 是序列的傅里叶变换 $X(e^{j\\omega})$ 的等间隔采样。",
+      "source": "原题 · chap2-5 T4",
+      "stem": "已知离散系统 $H(z)=\\frac{1}{(1-2z)(1-2z^{-1})}$，收敛域为 $2<|z|\\le\\infty$，则该系统是因果稳定的系统。",
       "options": [
         "正确",
         "错误"
       ],
       "answer": "错误",
-      "analysis": "【经典文字陷阱】缺少“在 $[0,2\\pi)$ 一个周期内做 $N$ 点等间隔采样”的限定；全频轴等间隔采样得到的是无限长周期序列 DFS $\\tilde{X}(k)$ 而非有限长 DFT。"
+      "analysis": "收敛域 $2<|z|\\le\\infty$ 为包含 $\\infty$ 的圆外域，故系统是**因果**的；但该收敛域不包含单位圆 $|z|=1$，故系统**不稳定**（因果不稳定）。",
+      "id": "Q-020"
     },
     {
-      "id": "Q-055",
-      "kpId": "KP-12",
+      "kpId": "KP-11",
       "type": "judge",
       "originType": "original",
-      "source": "原题 · chap3-1 T7",
-      "stem": "序列的 DFT 变换是一种线性变换。",
-      "answer": "T",
-      "analysis": "正确。DFT 满足线性叠加性：$\\text{DFT}[ax_1(n)+bx_2(n)]=aX_1(k)+bX_2(k)$。"
+      "source": "原题 · chap2-5 T5",
+      "stem": "已知离散系统 $H(z)=\\frac{1}{(1-2z^{-1})(1-2z)}$，收敛域为 $\\frac{1}{2}<|z|<2$，则该系统是非因果但稳定的系统。",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "正确",
+      "analysis": "收敛域为环状域 $\\frac{1}{2}<|z|<2$，不含 $\\infty$ 点故**非因果**；但该环状域包含单位圆 $|z|=1$，故系统**稳定**。",
+      "id": "Q-021"
     },
     {
-      "id": "Q-056",
+      "kpId": "KP-11",
+      "type": "judge",
+      "originType": "original",
+      "source": "原题 · chap2-5 T3",
+      "stem": "如果一个离散系统 $H(z)$ 是因果稳定的，则其所有的零点和极点都必须位于单位圆内。",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "错误",
+      "analysis": "因果稳定系统的充要条件是**所有极点**严格位于单位圆内（$|p_i|<1$）；零点可以位于单位圆内、圆上或圆外，不影响因果稳定性。",
+      "id": "Q-022"
+    },
+    {
+      "kpId": "KP-11",
+      "type": "judge",
+      "originType": "original",
+      "source": "原题 · chap2-5 T1 / 样卷1 一.2",
+      "stem": "线性时不变离散系统稳定的充分必要条件是其系统函数 $H(z)$ 的收敛域包含单位圆 $|z|=1$。",
+      "options": [
+        "正确",
+        "错误"
+      ],
+      "answer": "正确",
+      "analysis": "BIBO 稳定等价于 $\\sum_{n=-\\infty}^{\\infty}|h(n)|<\\infty$，在 Z 域上的充要条件正是 $H(z)$ 的收敛域包含单位圆 $|z|=1$（对应 DTFT 存在）。",
+      "id": "Q-023"
+    },
+    {
+      "id": "Q-024",
       "kpId": "KP-12",
       "type": "single",
       "originType": "original",
@@ -857,23 +369,55 @@
       "analysis": "$N$ 点 DFT 是长度为 $N$ 的有限长序列，只具有隐含周期性 $N$，并非真正的周期序列。"
     },
     {
-      "id": "Q-057",
-      "kpId": "KP-13",
+      "id": "Q-025",
+      "kpId": "KP-12",
       "type": "single",
       "originType": "original",
-      "source": "原题 · chap3-3 T1",
-      "stem": "若序列的长度为 20，要能够由频域抽样信号 $X(k)$ 恢复原序列而不发生时域混叠，则频域抽样点数 $N$ 需满足（ ）。",
+      "source": "原题 · 样卷1 一.7 / chap3-1 T1",
+      "stem": "下面描述中最适合离散傅里叶变换（DFT）的是（ ）。",
       "options": [
-        "A. $N\\ge 20$",
-        "B. $N\\le 20$",
-        "C. $N\\le 40$",
-        "D. $N\\ge 40$"
+        "A. 时域为离散序列，频域也为离散序列",
+        "B. 时域为离散有限长序列，频域也为离散有限长序列",
+        "C. 时域为离散无限长序列，频域为连续周期信号",
+        "D. 时域为离散周期序列，频域也为离散周期序列"
       ],
-      "answer": "A",
-      "analysis": "频域抽样定理：防时域混叠要求频域抽样点数 $N\\ge M=20$。"
+      "answer": "B",
+      "analysis": "DFT 时域和频域均为离散有限长序列（C 为 DTFT，D 为 DFS）。"
     },
     {
-      "id": "Q-058",
+      "id": "Q-026",
+      "kpId": "KP-12",
+      "type": "single",
+      "originType": "original",
+      "source": "原题 · chap3-1 T3 / 样卷2 二.6",
+      "stem": "有限长序列 $x(n)$ 的 $N$ 点离散傅里叶变换为 $X(k)$，下面说法正确的一项是（ ）。",
+      "options": [
+        "A. 周期为 $N$",
+        "B. 周期为 $2\\pi$",
+        "C. 隐含周期性 $N$",
+        "D. 隐含周期性 $2\\pi$"
+      ],
+      "answer": "C",
+      "analysis": "$N$ 点 DFT 是长度为 $N$ 的有限长序列，仅具有隐含周期 $N$，不可说“周期是 $N$”。"
+    },
+    {
+      "id": "Q-027",
+      "kpId": "KP-12",
+      "type": "single",
+      "originType": "original",
+      "source": "原题 · 样卷1 一.9 / chap3-1 T5",
+      "stem": "序列的 Z 变换和 DFT 的关系是（ ）。",
+      "options": [
+        "A. 序列的 N 点 DFT 是 $x(n)$ 在单位圆上的 Z 变换",
+        "B. 序列的 N 点 DFT 是 $x(n)$ 的 Z 变换在单位圆上 N 点采样",
+        "C. 序列的 N 点 DFT 是 $x(n)$ 的 Z 变换在单位圆上 N 点的等间隔采样",
+        "D. 以上都不对"
+      ],
+      "answer": "C",
+      "analysis": "$X(k)=X(z)\\big|_{z=e^{j\\frac{2\\pi}{N}k}}\\ (0\\le k\\le N-1)$，即单位圆上的 $N$ 点等间隔采样。"
+    },
+    {
+      "id": "Q-028",
       "kpId": "KP-13",
       "type": "single",
       "originType": "original",
@@ -889,194 +433,39 @@
       "analysis": "频率分辨率 $\\Delta F=\\frac{f_s}{N}=\\frac{1}{T_p}$ 表示可分辨的最小相邻频率间隔，数值越小精度越高，故 D 错误。"
     },
     {
-      "id": "Q-059",
+      "id": "Q-029",
       "kpId": "KP-13",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷2 一.2",
-      "stem": "要使最高频率为 $f_m$ 的带限实信号抽样后不发生频谱混叠并能无失真还原，采样频率 $f_s$ 需满足奈奎斯特条件：______。",
-      "answer": "f_s>=2f_m",
-      "acceptVariants": [
-        "f_s>=2f_m",
-        "fs>=2fm",
-        "f_s >= 2f_m",
-        "fs >= 2fm",
-        "f_s \\ge 2f_m",
-        "f_s>2f_m"
-      ],
-      "analysis": "奈奎斯特采样定理：采样频率 $f_s$ 必须不小于信号最高频率的 2 倍，即 $f_s\\ge 2f_m$。"
-    },
-    {
-      "id": "Q-060",
-      "kpId": "KP-14",
       "type": "single",
       "originType": "original",
-      "source": "原题 · chap4-1 T1",
-      "stem": "在 DIT-FFT 算法的分解过程中，当 $N=2^M$ 时，其运算流图有（ ）级蝶形，每一级由（ ）个蝶形运算构成。",
+      "source": "原题 · chap3-3 T1",
+      "stem": "若序列的长度为 20，要能够由频域抽样信号 $X(k)$ 恢复原序列而不发生时域混叠，则频域抽样点数 $N$ 需满足（ ）。",
       "options": [
-        "A. $N,\\ M$",
-        "B. $M,\\ N$",
-        "C. $N/2,\\ M$",
-        "D. $M,\\ N/2$"
-      ],
-      "answer": "D",
-      "analysis": "基-2 FFT 共有 $M=\\log_2 N$ 级蝶形，每级包含 $N/2$ 个蝶形单元，合计 $\\frac{N}{2}\\log_2 N$ 个蝶形。"
-    },
-    {
-      "id": "Q-061",
-      "kpId": "KP-14",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap4-1 T6",
-      "stem": "完成一个基-2 FFT 基本蝶形运算，需要（ ）次复数乘法和（ ）次复数加法。",
-      "options": [
-        "A. 1, 2",
-        "B. 1, 1",
-        "C. 2, 2",
-        "D. 2, 1"
+        "A. $N\\ge 20$",
+        "B. $N\\le 20$",
+        "C. $N\\le 40$",
+        "D. $N\\ge 40$"
       ],
       "answer": "A",
-      "analysis": "单个基-2 蝶形需 1 次复乘（乘 $W_N^r$）与 2 次复加（一加一减），故总复乘 $\\frac{N}{2}\\log_2 N$、总复加 $N\\log_2 N$。"
+      "analysis": "频域抽样定理：防时域混叠要求频域抽样点数 $N\\ge M=20$。"
     },
     {
-      "id": "Q-062",
-      "kpId": "KP-14",
+      "kpId": "KP-13",
       "type": "single",
       "originType": "original",
-      "source": "原题 · chap4-1 T7",
-      "stem": "利用基-2 FFT 算法计算 $N=16$ 点 DFT 时，需要的复数乘法次数为（ ）。",
+      "source": "原题 · week8-1（DTMF 双音拨号）",
+      "stem": "在电话双音拨号（DTMF）频谱分析中，低频带为 697, 770, 852, 942 Hz，高频带为 1029, 1336, 1477, 1633 Hz。若用 DFT 分辨全部单音频且不发生频谱混叠，则最低抽样频率 $f_{s,\\min}$ 与最大允许频率分辨率 $\\Delta F_{\\max}$ 分别为（ ）。",
       "options": [
-        "A. 256",
-        "B. 240",
-        "C. 64",
-        "D. 32"
-      ],
-      "answer": "D",
-      "analysis": "$N=16=2^4$，基-2 FFT 复数乘法次数为 $\\frac{N}{2}\\log_2 N=8\\times 4=32$（复加为 64；直接 DFT 复乘 256、复加 240）。"
-    },
-    {
-      "id": "Q-063",
-      "kpId": "KP-14",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷1 二.5",
-      "stem": "在 $N=128$ 的时间抽取基-2 FFT 运算流图中，从 $x(n)$ 到 $X(k)$ 共需______级蝶形运算。",
-      "answer": "7",
-      "acceptVariants": [
-        "7",
-        "7级"
-      ],
-      "analysis": "$128=2^7$，故蝶形运算级数 $M=\\log_2 128=7$。"
-    },
-    {
-      "id": "Q-064",
-      "kpId": "KP-14",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap4-1 T2",
-      "stem": "直接进行 $N$ 点 DFT 运算时，其中复数加法有（ ）次。",
-      "options": [
-        "A. $N(N-1)$",
-        "B. $N^2$",
-        "C. $N\\log_2 N$",
-        "D. $(N/2)\\log_2 N$"
-      ],
-      "answer": "A",
-      "analysis": "直接 DFT 复数乘法 $N^2$ 次、复数加法 $N(N-1)$ 次。"
-    },
-    {
-      "id": "Q-065",
-      "kpId": "KP-14",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap4-1 T3",
-      "stem": "直接进行 $N$ 点 DFT 运算时，其中复数乘法有（ ）次。",
-      "options": [
-        "A. $N(N-1)$",
-        "B. $N^2$",
-        "C. $N\\log_2 N$",
-        "D. $(N/2)\\log_2 N$"
+        "A. $f_{s,\\min}=1633\\text{ Hz}$，$\\Delta F_{\\max}=73\\text{ Hz}$",
+        "B. $f_{s,\\min}=3266\\text{ Hz}$，$\\Delta F_{\\max}=73\\text{ Hz}$",
+        "C. $f_{s,\\min}=3266\\text{ Hz}$，$\\Delta F_{\\max}=82\\text{ Hz}$",
+        "D. $f_{s,\\min}=2058\\text{ Hz}$，$\\Delta F_{\\max}=90\\text{ Hz}$"
       ],
       "answer": "B",
-      "analysis": "每个 $X(k)$ 需 $N$ 次复乘，共 $N$ 个点，总计 $N^2$ 次复数乘法。"
+      "analysis": "最高频率 $f_{\\max}=1633\\text{ Hz}$，由奈奎斯特采样定理得 $f_{s,\\min}=2f_{\\max}=3266\\text{ Hz}$；相邻单音频最小间隔为 $770-697=73\\text{ Hz}$，故最大允许频率分辨率 $\\Delta F_{\\max}=73\\text{ Hz}$（最短记录时间 $T_{p,\\min}=1/73\\approx 13.70\\text{ ms}$）。",
+      "id": "Q-030"
     },
     {
-      "id": "Q-066",
-      "kpId": "KP-14",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap4-1 T4",
-      "stem": "时域抽取基-2 FFT 算法计算 $N$ 点 DFT 所需的复数乘法次数是（ ）。",
-      "options": [
-        "A. $N(N-1)$",
-        "B. $N^2$",
-        "C. $(N/2)\\log_2 N$",
-        "D. $N\\log_2 N$"
-      ],
-      "answer": "C",
-      "analysis": "共 $\\log_2 N$ 级，每级 $N/2$ 个蝶形，每个蝶形 1 次复乘，共 $(N/2)\\log_2 N$ 次。"
-    },
-    {
-      "id": "Q-067",
-      "kpId": "KP-14",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap4-1 T5",
-      "stem": "在 $N=32$ 的时间抽取法 FFT 运算流图中，从 $x(n)$ 到 $X(k)$ 需（ ）级蝶形运算。",
-      "options": [
-        "A. 4",
-        "B. 5",
-        "C. 16",
-        "D. 32"
-      ],
-      "answer": "B",
-      "analysis": "级数 $M=\\log_2 32=5$。"
-    },
-    {
-      "id": "Q-068",
-      "kpId": "KP-14",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · chap4-1 T8",
-      "stem": "利用基-2 FFT 算法计算 16 点 DFT 时，需要的复数加法次数为（ ）。",
-      "options": [
-        "A. 32",
-        "B. 64",
-        "C. 240",
-        "D. 256"
-      ],
-      "answer": "B",
-      "analysis": "代入 $N\\log_2 N=16\\times 4=64$（复乘 32 次，复加恒为复乘的 2 倍）。"
-    },
-    {
-      "id": "Q-069",
-      "kpId": "KP-14",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷2 一.5",
-      "stem": "用基-2 FFT 算法求解 128 点 DFT 所需的复数乘法次数是______，复数加法次数是______（用逗号分隔）。",
-      "answer": "448, 896",
-      "acceptVariants": [
-        "448,896",
-        "448, 896",
-        "448，896",
-        "448；896",
-        "448 896"
-      ],
-      "analysis": "$N=128=2^7$，复乘 $(128/2)\\times 7=448$，复加 $128\\times 7=896$。"
-    },
-    {
-      "id": "Q-070",
-      "kpId": "KP-14",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · 样卷3 三.4",
-      "stem": "基-2 DIT-FFT 算法采用原位计算的结构。",
-      "answer": "T",
-      "analysis": "正确。每个蝶形的 2 个输出可直接存回原 2 个输入单元，即原位（同址）计算。"
-    },
-    {
-      "id": "Q-071",
+      "id": "Q-031",
       "kpId": "KP-15",
       "type": "single",
       "originType": "original",
@@ -1092,7 +481,7 @@
       "analysis": "【高频易错】FFT 利用的是旋转因子 $W_N^{nk}$ 的周期性、对称性、可约性及分治缩短长度；一般待测输入信号 $x(n)$ 本身不具对称性。"
     },
     {
-      "id": "Q-072",
+      "id": "Q-032",
       "kpId": "KP-15",
       "type": "single",
       "originType": "generated",
@@ -1108,39 +497,7 @@
       "analysis": "跳过平凡旋转因子 $1, -j$ 的乘法、采用高基/分裂基或利用实序列共轭对称（1 次复 FFT 算 2 路实序列）均可进一步降量。"
     },
     {
-      "id": "Q-073",
-      "kpId": "KP-16",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷1 一.10",
-      "stem": "下面不属于基本信号流图条件的是（ ）。",
-      "options": [
-        "A. 流图中所有支路都是基本的（常数或 $z^{-1}$）",
-        "B. 流图环路中必须存在延迟支路",
-        "C. 流图中必须有加法器",
-        "D. 节点和支路的数目是有限的"
-      ],
-      "answer": "C",
-      "analysis": "基本信号流图三条件为有限节点支路、基本支路（常数或 $z^{-1}$）、无延迟环路不可存在，并不强制要求必须有加法器。"
-    },
-    {
-      "id": "Q-074",
-      "kpId": "KP-16",
-      "type": "single",
-      "originType": "original",
-      "source": "原题 · 样卷2 二.10",
-      "stem": "下面不属于数字滤波器信号流图基本运算单元的是（ ）。",
-      "options": [
-        "A. 乘法器",
-        "B. 加法器",
-        "C. 除法器",
-        "D. 单位延时器"
-      ],
-      "answer": "C",
-      "analysis": "数字滤波器网络结构仅由三种基本单元构成：加法器、常数乘法器与单位延时器 $z^{-1}$，不含除法器。"
-    },
-    {
-      "id": "Q-075",
+      "id": "Q-033",
       "kpId": "KP-17",
       "type": "blank",
       "originType": "original",
@@ -1168,7 +525,7 @@
       "analysis": "自左向右按经过 $z^{-1}$ 个数 $0,1,2,3$ 读出向下支路增益得 $h(n)=\\{\\underline{3},\\ 6,\\ -2,\\ -5\\}$（对应 $H(z)=3+6z^{-1}-2z^{-2}-5z^{-3}$），注意负号切勿看漏。"
     },
     {
-      "id": "Q-076",
+      "id": "Q-034",
       "kpId": "KP-17",
       "type": "blank",
       "originType": "original",
@@ -1196,7 +553,7 @@
       "analysis": "依次读取 4 条支路增益得 $h(n)=\\{\\underline{3},\\ -1.5,\\ 4,\\ 1\\}$（无标数字支路默认为 1，切勿误读为 0）。"
     },
     {
-      "id": "Q-077",
+      "id": "Q-035",
       "kpId": "KP-17",
       "type": "blank",
       "originType": "original",
@@ -1214,17 +571,17 @@
           ]
         }
       },
-      "answer": "$\\{\\underline{1}, 0.5, -2, -0.8\\}$",
+      "answer": "{1, 0.5, -2, -0.8}",
       "acceptVariants": [
-        "{1,0.5,-2,-0.8}",
         "{1, 0.5, -2, -0.8}",
-        "1,0.5,-2,-0.8",
-        "{1,0.5,-2,-0.8}"
+        "{1,0.5,-2,-0.8}",
+        "\\{\\underline{1}, 0.5, -2, -0.8\\}",
+        "1,0.5,-2,-0.8"
       ],
       "analysis": "沿延时链依次读出抽头增益 `1, 0.5, -2, -0.8`（留意后两项负号），花括号标清 $n=0$ 下划线。"
     },
     {
-      "id": "Q-078",
+      "id": "Q-036",
       "kpId": "KP-18",
       "type": "single",
       "originType": "original",
@@ -1240,7 +597,7 @@
       "analysis": "并联型基于有理分式部分分式展开，属 IIR 专有结构；FIR 基本结构包括直接型、级联型、线性相位型和频率采样型。"
     },
     {
-      "id": "Q-079",
+      "id": "Q-037",
       "kpId": "KP-18",
       "type": "single",
       "originType": "generated",
@@ -1256,23 +613,7 @@
       "analysis": "FIR 无反馈恒稳定、不含并联型；线性相位型折叠对称抽头可省约一半乘法器。"
     },
     {
-      "id": "Q-080",
-      "kpId": "KP-19",
-      "type": "single",
-      "originType": "generated",
-      "source": "补编 · 仿原题",
-      "stem": "按本课程课堂标准 6 步法利用双线性变换法设计数字带通滤波器时，第 2 步与第 6 步必须写出的核心公式分别是（ ）。",
-      "options": [
-        "A. $\\Omega=\\frac{\\omega}{T}$ 与 $s=\\frac{2}{T}\\frac{1-z^{-1}}{1+z^{-1}}$",
-        "B. $\\Omega=\\frac{2}{T}\\tan(\\frac{\\omega}{2})$ 与 $H(z)=H_a(s)\\big|_{s=\\frac{2}{T}\\frac{1-z^{-1}}{1+z^{-1}}}$",
-        "C. $\\Omega=\\frac{2}{T}\\tan(\\frac{\\omega}{2})$ 与 $H(z)=\\sum\\frac{A_k}{1-e^{s_k T}z^{-1}}$",
-        "D. $p=\\frac{s^2+\\Omega_0^2}{Bs}$ 与 $z=e^{sT}$"
-      ],
-      "answer": "B",
-      "analysis": "KP-19 课堂 6 步（8 分）中第 2 步与第 6 步各 2 分，双线性变换法必写频率预畸变 $\\Omega=\\frac{2}{T}\\tan(\\frac{\\omega}{2})$ 与双线性代换式 $s=\\frac{2}{T}\\frac{1-z^{-1}}{1+z^{-1}}$。"
-    },
-    {
-      "id": "Q-081",
+      "id": "Q-038",
       "kpId": "KP-20",
       "type": "single",
       "originType": "original",
@@ -1288,21 +629,23 @@
       "analysis": "脉冲响应不变法 $z=e^{sT}$ 为多值映射，模拟高频会周期延拓混叠进基带，故存在频谱混叠且不宜设计高通、带阻滤波器。"
     },
     {
-      "id": "Q-082",
       "kpId": "KP-20",
-      "type": "judge",
+      "type": "single",
       "originType": "generated",
       "source": "补编 · 仿原题",
-      "stem": "【本课程权威口径】采用脉冲响应不变法将 $H_a(s)=\\sum_{k=1}^{N}\\frac{A_k}{s-s_k}$ 映射为数字滤波器 $H(z)$ 时，公式前端不乘采样周期 $T$，直接写为 $H(z)=\\sum_{k=1}^{N}\\frac{A_k}{1-e^{s_k T}z^{-1}}$。",
+      "stem": "关于脉冲响应不变法设计 IIR 数字滤波器的特点，下列说法错误的是（ ）。",
       "options": [
-        "正确",
-        "错误"
+        "A. 从 $s$ 平面到 $z$ 平面是多值映射（$z=e^{sT}$），容易产生频谱混叠",
+        "B. 模拟频率与数字频率呈线性关系 $\\omega=\\Omega T$，无非线性频率畸变",
+        "C. 可以用来直接设计任意类型的数字高通和数字带阻滤波器",
+        "D. 按本课程公式，单极点映射为 $\\frac{A_k}{s-s_k}\\to\\frac{A_k}{1-e^{s_k T}z^{-1}}$（前端不乘 $T$）"
       ],
-      "answer": "正确",
-      "analysis": "严格遵循本课程老师锁定口径：脉冲响应不变法公式前端不乘 T，且写到部分分式求和即止。"
+      "answer": "C",
+      "analysis": "脉冲响应不变法因 $z=e^{sT}$ 的多值映射会产生频谱混叠，**只适合设计低通和带通滤波器**，不适合高频增益不为零的高通和带阻滤波器；且本课程权威口径明确前端不乘 $T$。",
+      "id": "Q-039"
     },
     {
-      "id": "Q-083",
+      "id": "Q-040",
       "kpId": "KP-21",
       "type": "single",
       "originType": "original",
@@ -1318,7 +661,7 @@
       "analysis": "双线性变换 $s=\\frac{2}{T}\\frac{1-z^{-1}}{1+z^{-1}}$ 将 $s$ 左半平面单值一一映射到 $z$ 平面单位圆内，彻底消除混叠。"
     },
     {
-      "id": "Q-084",
+      "id": "Q-041",
       "kpId": "KP-21",
       "type": "single",
       "originType": "generated",
@@ -1334,37 +677,7 @@
       "analysis": "双线性变换存在非线性频率畸变 $\\omega=2\\arctan(\\Omega T/2)$，设计前必须进行预畸变校正；$\\omega=\\Omega T$ 是脉冲响应不变法的特点。"
     },
     {
-      "id": "Q-085",
-      "kpId": "KP-22",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷1 二.7 / 样卷2 一.6",
-      "stem": "线性相位 FIR 数字滤波器的时域对称约束条件是______（本课程第一类偶对称取正号）。",
-      "answer": "h(n)=±h(N-1-n)",
-      "acceptVariants": [
-        "h(n)=±h(N-1-n)",
-        "h(n)=h(N-1-n)",
-        "h(n)=+-h(N-1-n)",
-        "h(n)=\\pm h(N-1-n)"
-      ],
-      "analysis": "广义线性相位 FIR 时域约束条件为 $h(n)=\\pm h(N-1-n)\\ (0\\le n\\le N-1)$；本课程期末大题仅考偶对称 $h(n)=h(N-1-n)$（第一类线性相位）。"
-    },
-    {
-      "id": "Q-086",
-      "kpId": "KP-22",
-      "type": "judge",
-      "originType": "generated",
-      "source": "补编 · 仿原题",
-      "stem": "【本课程权威口径】若长度为 $N=6$（偶数）的 FIR 滤波器满足偶对称 $h(n)=h(5-n)$，则按本课程分类它属于【第一类】线性相位，且大题只答前 3 问、禁答第 4 问。",
-      "options": [
-        "正确",
-        "错误"
-      ],
-      "answer": "正确",
-      "analysis": "严守本课程权威口径：偶对称 $h(n)=h(N-1-n)$ 无论 $N$ 奇偶一律称为第一类线性相位；本次期末明确不考第 4 问，严禁多答。"
-    },
-    {
-      "id": "Q-087",
+      "id": "Q-042",
       "kpId": "KP-23",
       "type": "single",
       "originType": "original",
@@ -1380,7 +693,7 @@
       "analysis": "增大窗长 $N$ 使窗谱主瓣变窄从而使过渡带变窄；但最大通阻带波纹（吉布斯效应）由窗型旁瓣决定，基本不变。"
     },
     {
-      "id": "Q-088",
+      "id": "Q-043",
       "kpId": "KP-23",
       "type": "single",
       "originType": "original",
@@ -1396,7 +709,7 @@
       "analysis": "时域加窗对应频域卷积，窗函数频谱旁瓣与理想跳变边沿卷积产生过冲与波纹即吉布斯效应。"
     },
     {
-      "id": "Q-089",
+      "id": "Q-044",
       "kpId": "KP-23",
       "type": "single",
       "originType": "original",
@@ -1412,34 +725,7 @@
       "analysis": "窗函数法通过 $h(n)=h_d(n)w(n)$ 在时域截断；矩形窗旁瓣最高、阻带衰减最小（约 21 dB）。"
     },
     {
-      "id": "Q-090",
-      "kpId": "KP-23",
-      "type": "blank",
-      "originType": "original",
-      "source": "原题 · 样卷1 二.6",
-      "stem": "FIR 滤波器的设计方法有______、______和切比雪夫逼近法（用逗号分隔）。",
-      "answer": "窗函数法, 频率采样法",
-      "acceptVariants": [
-        "窗函数法,频率采样法",
-        "窗函数法, 频率采样法",
-        "窗函数法，频率采样法",
-        "窗函数法,频域抽样法",
-        "窗函数法，频域抽样法"
-      ],
-      "analysis": "三大经典 FIR 设计法：窗函数法（时域）、频率采样法（频域）和等波纹切比雪夫逼近法。"
-    },
-    {
-      "id": "Q-091",
-      "kpId": "KP-23",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · 样卷3 三.5",
-      "stem": "窗函数法设计 FIR 数字滤波器是一种频域设计方法。",
-      "answer": "F",
-      "analysis": "错误。窗函数法在时域截断 $h_d(n)$，是时域设计法；频率采样法才是频域设计法。"
-    },
-    {
-      "id": "Q-092",
+      "id": "Q-045",
       "kpId": "KP-24",
       "type": "single",
       "originType": "original",
@@ -1455,17 +741,7 @@
       "analysis": "IIR 可借模拟原型解析闭式查表设计，对计算工具要求低；FIR 复杂优化设计（如等波纹切比雪夫逼近）才更依赖计算工具，故 C 错误。"
     },
     {
-      "id": "Q-093",
-      "kpId": "KP-24",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · chap7-2 T4",
-      "stem": "在相同的幅频特性指标下，FIR 滤波器的阶数远远低于 IIR 滤波器。",
-      "answer": "F",
-      "analysis": "错误。FIR 只有零点无反馈极点，相同指标下阶数远高于 IIR 滤波器。"
-    },
-    {
-      "id": "Q-094",
+      "id": "Q-046",
       "kpId": "KP-24",
       "type": "single",
       "originType": "original",
@@ -1479,26 +755,6 @@
       ],
       "answer": "C",
       "analysis": "相同幅频指标下，IIR 因存在极点，所需阶数远低于 FIR 滤波器。"
-    },
-    {
-      "id": "Q-095",
-      "kpId": "KP-24",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · 样卷3 三.1",
-      "stem": "滤波器的过渡带越宽，滤波特性越好。",
-      "answer": "F",
-      "analysis": "错误。过渡带越窄，通阻带切换越陡峭，选频特性越好。"
-    },
-    {
-      "id": "Q-096",
-      "kpId": "KP-24",
-      "type": "judge",
-      "originType": "original",
-      "source": "原题 · 样卷3 三.6",
-      "stem": "在相同的设计指标下，巴特沃斯滤波器的过渡带宽度小于切比雪夫滤波器。",
-      "answer": "F",
-      "analysis": "错误。同阶下巴特沃斯幅频最平坦但过渡带最宽，切比雪夫过渡带更窄。"
     }
   ],
   "mockExam": {

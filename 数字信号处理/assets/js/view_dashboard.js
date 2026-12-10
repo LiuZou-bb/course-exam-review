@@ -34,7 +34,7 @@
       '<a class="sprint-banner' + (sprintSafe ? " is-safe" : "") + '" href="#/sprint50">' +
       '<div class="sprint-banner-left">' +
       '<div class="sprint-banner-title">🎯 时间紧？开启「必得 50+ 极速通关模式」</div>' +
-      '<div class="sprint-banner-sub">按 ROI 排序 3 阶段 9 张卡（约 7 小时），吃透 7 大模板 + 89 原题稳保 50+ 冲 70+</div>' +
+      '<div class="sprint-banner-sub">按 ROI 排序 3 阶段 9 张卡（约 7 小时），吃透 7 大题模板 + 17 考纲小题稳保 50+ 冲 70+</div>' +
       "</div>" +
       '<div class="sprint-banner-right">' +
       '<div class="sprint-banner-score">' +

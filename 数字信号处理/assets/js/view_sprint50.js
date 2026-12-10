@@ -120,10 +120,10 @@
         {
           id: "S3-QUIZ",
           kind: "quiz",
-          title: "刷完 89 道原题客观题并清空错题本",
+          title: "刷完 17 个考纲小题考点的精选原题并清空错题本",
           points: 16,
           timeHint: "60 分钟",
-          tip: "选择/填空/判断高度复用原题与高频概念，刷完 89 道原题并把错题本清零，客观题至少稳捡 16+ 分。"
+          tip: "严格按老师标注的 10 选择 / 5 填空 / 2 判断题型提纯，刷完本轮小题并清零错题本，客观题至少稳捡 16+ 分。"
         },
         {
           id: "S3-EXAM",
@@ -175,7 +175,8 @@
       }
     });
     return {
-      origTotal: origTotal || 89,
+      origTotal: origTotal || qb.length,
+      total: qb.length,
       origCorrect: origCorrect,
       wrongCount: (st.wrongIds || []).length
     };
@@ -349,7 +350,7 @@
         '<span class="sprint-live-pill' + (qProg.wrongCount > 0 ? " is-warn" : " is-ok") + '">错题本剩余：<strong>' + qProg.wrongCount + " 题</strong></span>" +
         "</div>";
       actionHtml =
-        '<a class="btn btn-sm btn-primary" href="#/quiz">✏️ 一键去刷 89 道原题 →</a>' +
+        '<a class="btn btn-sm btn-primary" href="#/quiz">✏️ 一键去刷 ' + qProg.total + ' 道考纲小题 →</a>' +
         (qProg.wrongCount > 0 ? '<a class="btn btn-sm" href="#/quiz?filter=wrong">🔥 去清错题本 (' + qProg.wrongCount + ")</a>" : "");
     } else {
       var examText = stats.latestExamScore != null ? stats.latestExamScore + " 分" : "尚未交卷";

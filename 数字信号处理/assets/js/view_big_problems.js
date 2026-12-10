@@ -70,7 +70,6 @@
       '<div class="kp-badges">' +
       '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(topic.kpId) + '">📌 考点解法 ' + esc(topic.kpId + " " + kpName) + "</a>" +
       '<span class="badge badge-score">' + rt(topic.scoreHint || "") + "</span>" +
-      '<a class="chip-link" href="#/quiz?kp=' + esc(topic.kpId) + '">✏️ 刷对应原题</a>' +
       "</div></div></div>"
     );
 

@@ -112,20 +112,7 @@
               "answer": "线性、时变系统（不是线性时不变系统）。"
             }
           ],
-          "moreExamples": [
-            {
-              "id": "KP-01-M1",
-              "originType": "original",
-              "source": "原题 · 样卷2 一.3",
-              "question": "一个 LTI 系统，输入为 $x(n)$ 时，输出为 $y(n)$；则输入为 $2x(n)$ 时，输出为______；输入为 $x(n-3)$ 时，输出为______。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：由 LTI 系统的线性齐次性，输入乘以常数 $2$，输出同步乘以 $2$，得 $2y(n)$。",
-                "第 2 步：由 LTI 系统的时不变性，输入右移 $3$ 位，输出同步右移 $3$ 位，得 $y(n-3)$。"
-              ],
-              "answer": "$2y(n)$；$y(n-3)$。"
-            }
-          ]
+          "moreExamples": []
         },
         {
           "id": "KP-02",
@@ -251,15 +238,15 @@
             {
               "id": "KP-02-EX1",
               "originType": "original",
-              "source": "原题 · week7-2 / 考点(2)",
-              "question": "已知序列 $x_1(n)=R_4(n-2)$，$x_2(n)=\\{\\underline{2},3,4,5,6\\}$（下划线为 $n=0$），求线性卷积 $y_l(n)$ 与 $L=8$ 点循环卷积 $y_c(n)$，并画出波形。",
+              "source": "原题 · 考点(2) & week7-2",
+              "question": "已知 $x_1(n)=R_4(n-2)$，$x_2(n)=\\{\\underline{2},3,4,5,6\\}$，求线性卷积 $y_l(n)=x_1(n)*x_2(n)$ 及 $L=8$ 点循环卷积 $y_c(n)=x_1(n)\\circledast_8 x_2(n)$ 的波形。",
               "diagramSpec": {
                 "type": "stem_plot",
-                "title": "y_l(n) 与 8 点循环卷积 y_c(n) 波形",
+                "title": "母题波形对照：y_l(n) 线性卷积 vs y_c(n) 8 点循环卷积",
                 "params": {
                   "series": [
                     {
-                      "name": "线性卷积 y_l(n)",
+                      "name": "y_l(n) 线性卷积",
                       "points": [
                         [
                           0,
@@ -304,7 +291,7 @@
                       ]
                     },
                     {
-                      "name": "8点循环卷积 y_c(n)",
+                      "name": "y_c(n) 8点循环卷积",
                       "points": [
                         [
                           0,
@@ -344,25 +331,25 @@
                 }
               },
               "steps": [
-                "第 1 步（写出显式序列）：$x_1(n)$ 在 $n=2,3,4,5$ 为 $1$（即 $\\{\\underline{0},0,1,1,1,1\\}$）；$x_2(n)=\\{\\underline{2},3,4,5,6\\}$（$n=0\\sim 4$）。",
-                "第 2 步（求线性卷积 $y_l(n)$）：非零区 $[2+0,\\ 5+4]=[2,9]$，4 点矩形相当于对 $x_2$ 滑窗求和，得 $y_l(2)=2,\\ y_l(3)=5,\\ y_l(4)=9,\\ y_l(5)=14,\\ y_l(6)=18,\\ y_l(7)=15,\\ y_l(8)=11,\\ y_l(9)=6$，且 $y_l(0)=y_l(1)=0$。",
-                "第 3 步（求 8 点循环卷积 $y_c(n)$）：主值区间 $0\\le n\\le 7$，把超界项 $y_l(8)=11$ 折回加到 $n=0$、$y_l(9)=6$ 折回加到 $n=1$，得 $y_c(0)=11,\\ y_c(1)=6$，其余 $n=2\\sim 7$ 不变。",
-                "第 4 步（画图）：分别绘制 $y_l(n)$（$n=0\\sim 9$）与 $y_c(n)$（$n=0\\sim 7$）火柴杆波形图并标注各点纵值。"
+                "展开序列：$x_1(n)=\\{\\underline{0},0,1,1,1,1\\}\\ (n\\in[2,5])$，$x_2(n)=\\{\\underline{2},3,4,5,6\\}\\ (n\\in[0,4])$。",
+                "表格法求线性卷积（非零区间 $[2,9]$）：逐点累加得 $y_l(n)=\\{\\underline{0},0,2,5,9,14,18,15,11,6\\}\\ (n=0\\sim 9)$。",
+                "8 点循环卷积：补零至 8 点，矩阵法（第 1 行 $x_1((-n))_8=[0,0,0,1,1,1,1,0]$ 循环右移乘 $\\mathbf{x}_2$）或混叠法（$y_l(8)=11\\to n=0$，$y_l(9)=6\\to n=1$），得 $y_c(n)=\\{\\underline{11},6,2,5,9,14,18,15\\}$。",
+                "分别绘制 $y_l(n)$ 与 $y_c(n)$ 离散波形图，标齐横轴 $n$ 与各点纵值。"
               ],
-              "answer": "$y_l(n)=\\{\\underline{0},0,2,5,9,14,18,15,11,6\\}$；$y_c(n)=\\{\\underline{11},6,2,5,9,14,18,15\\}$（考场必画波形图）。"
+              "answer": "$y_l(n)=\\{\\underline{0},0,2,5,9,14,18,15,11,6\\}\\ (n=0\\sim 9)$；$y_c(n)=\\{\\underline{11},6,2,5,9,14,18,15\\}\\ (n=0\\sim 7)$（必附两幅波形图）。"
             },
             {
               "id": "KP-02-EX2",
               "originType": "original",
               "source": "原题 · week2-2",
-              "question": "已知序列 $x(n)=\\{-1,\\underline{3},0,2\\}$，$h(n)=\\{\\underline{5},3,1\\}$（下划线标示 $n=0$），画出两序列波形，并用图解法求线性卷积波形 $y(n)$。",
+              "question": "已知序列 $x(n)=\\{-1,\\underline{3},0,2\\}$，$h(n)=\\{\\underline{5},3,1\\}$，画出两个序列的波形，并用图解法求线性卷积的波形 $y(n)$。",
               "diagramSpec": {
                 "type": "stem_plot",
-                "title": "week2-2 线性卷积 y(n) 波形 (n=-1~4)",
+                "title": "week2-2 线性卷积波形 y(n)（n = -1 ~ 4）",
                 "params": {
                   "series": [
                     {
-                      "name": "线性卷积 y(n)",
+                      "name": "y(n) = x(n)*h(n)",
                       "points": [
                         [
                           -1,
@@ -394,12 +381,11 @@
                 }
               },
               "steps": [
-                "第 1 步（确定范围）：$x(n)$ 非零区 $[-1,2]$，$h(n)$ 非零区 $[0,2]$，卷积非零区为 $[-1+0,\\ 2+2]=[-1,4]$，总长 $4+3-1=6$。",
-                "第 2 步（反折移位逐点乘加）：$y(-1)=(-1)\\times 5=-5$；$y(0)=(-1)\\times 3+3\\times 5=12$；$y(1)=(-1)\\times 1+3\\times 3+0\\times 5=8$。",
-                "第 3 步（续算余点）：$y(2)=3\\times 1+0\\times 3+2\\times 5=13$；$y(3)=0\\times 1+2\\times 3=6$；$y(4)=2\\times 1=2$。",
-                "第 4 步（画图）：在 $n=-1,0,1,2,3,4$ 处画出火柴杆波形并标清幅值。"
+                "定位非零区间：$x(n)$ 在 $n\\in[-1,2]$，$h(n)$ 在 $n\\in[0,2]$，故 $y(n)$ 非零区间为 $[-1+0, 2+2]=[-1,4]$（长 $4+3-1=6$）。",
+                "逐点相乘累加：$y(-1)=(-1)\\cdot 5=-5$；$y(0)=(-1)\\cdot 3+3\\cdot 5=12$；$y(1)=(-1)\\cdot 1+3\\cdot 3+0\\cdot 5=8$；$y(2)=3\\cdot 1+0\\cdot 3+2\\cdot 5=13$；$y(3)=0\\cdot 1+2\\cdot 3=6$；$y(4)=2\\cdot 1=2$。",
+                "画出 $x(n)$、$h(n)$ 与 $y(n)$ 火柴杆图，标出负索引 $n=-1$ 处值 $-5$ 与原点 $n=0$ 处值 $12$。"
               ],
-              "answer": "$y(n)=\\{-5,\\underline{12},8,13,6,2\\}\\ (n=-1\\sim 4)$（考场必画波形图）。"
+              "answer": "$y(n)=\\{-5,\\underline{12},8,13,6,2\\}\\ (n=-1,0,1,2,3,4)$（须附波形图）。"
             }
           ],
           "moreExamples": [
@@ -410,11 +396,11 @@
               "question": "求序列 $R_4(n)$ 和 $R_5(n)$ 的卷积波形 $y(n)$。",
               "diagramSpec": {
                 "type": "stem_plot",
-                "title": "R_4(n) * R_5(n) 梯形卷积波形",
+                "title": "样卷3 五：R_4(n)*R_5(n) 梯形卷积波形",
                 "params": {
                   "series": [
                     {
-                      "name": "y(n)=R_4(n)*R_5(n)",
+                      "name": "y(n) = R_4(n)*R_5(n)",
                       "points": [
                         [
                           0,
@@ -454,103 +440,11 @@
                 }
               },
               "steps": [
-                "第 1 步：$R_4(n)$ 在 $n=0\\sim 3$ 为 $1$，$R_5(n)$ 在 $n=0\\sim 4$ 为 $1$，卷积非零区间 $[0, 7]$，长度 $4+5-1=8$。",
-                "第 2 步：逐点滑窗计算重叠点数，得梯形对称序列 $y(n)=\\{\\underline{1},2,3,4,4,3,2,1\\}$（$n=0\\sim 7$）。",
-                "第 3 步：在 $n=0\\sim 7$ 处画出火柴杆波形图并标注各点纵值。"
+                "确定区间：$R_4(n)$ 非零 $n\\in[0,3]$，$R_5(n)$ 非零 $n\\in[0,4]$，卷积长度 $L=4+5-1=8$（$n\\in[0,7]$）。",
+                "两矩形序列卷积呈对称梯形：$y(0)=1, y(1)=2, y(2)=3, y(3)=4, y(4)=4, y(5)=3, y(6)=2, y(7)=1$。",
+                "在 $n=0\\sim 7$ 绘制火柴杆波形图并标注每点纵值。"
               ],
-              "answer": "$y(n)=\\{\\underline{1},2,3,4,4,3,2,1\\}\\ (0\\le n\\le 7)$。"
-            },
-            {
-              "id": "KP-02-M2",
-              "originType": "original",
-              "source": "原题 · chap3-3 T2",
-              "question": "[单选题] 已知序列 $x(n)$、$h(n)$ 长度分别为 15、20，其循环卷积的长度 $N$ 至少应为（ ）。A. 15　B. 20　C. 35　D. 34",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：仔细审题——题干未要求“实现线性卷积”，仅问做循环卷积的最小合法点数。",
-                "第 2 步：点数至少装下较长序列，即 $N\\ge\\max(15,20)=20$。"
-              ],
-              "answer": "B（20）。"
-            },
-            {
-              "id": "KP-02-M3",
-              "originType": "original",
-              "source": "原题 · chap3-3 T3",
-              "question": "[单选题] 两个序列长度分别为 $N$ 和 $M$，它们的线性卷积和循环卷积（长度 $L$）相等的条件是（ ）。A. $L\\ge N$　B. $L\\ge M$　C. $L\\ge\\max(N,M)$　D. $L\\ge M+N-1$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：线性卷积有效长度为 $N+M-1$。",
-                "第 2 步：不发生周期混叠需满足循环卷积长度 $L\\ge M+N-1$。"
-              ],
-              "answer": "D。"
-            },
-            {
-              "id": "KP-02-M4",
-              "originType": "original",
-              "source": "原题 · chap3-3 T4",
-              "question": "[单选题] 已知序列 $x(n)$ 长度为 10，系统单位脉冲响应 $h(n)$ 长度为 12，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于（ ）。A. 20　B. 21　C. 22　D. 23",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：套用无混叠条件 $L\\ge N+M-1$。",
-                "第 2 步：代入 $10+12-1=21$。"
-              ],
-              "answer": "B（21）。"
-            },
-            {
-              "id": "KP-02-M5",
-              "originType": "original",
-              "source": "原题 · 样卷1 一.5",
-              "question": "[单选题] 已知序列 $x(n)$ 为 20 点，系统单位脉冲响应 $h(n)$ 为 15 点，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度应等于（ ）。A. 20 点　B. 34 点　C. 35 点　D. 36 点",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：求无混叠最小长度 $L=N+M-1=20+15-1=34$ 点。"
-              ],
-              "answer": "B（34 点）。"
-            },
-            {
-              "id": "KP-02-M6",
-              "originType": "original",
-              "source": "原题 · 样卷2 一.1",
-              "question": "[填空题] 若序列的长度分别为 3 和 7，则其卷积波形的长度为______。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：套用线性卷积长度公式 $L=3+7-1=9$。"
-              ],
-              "answer": "9。"
-            },
-            {
-              "id": "KP-02-M7",
-              "originType": "original",
-              "source": "原题 · 样卷2 二.5",
-              "question": "[单选题] 已知序列 $x(n)$ 为 12 点，系统单位脉冲响应 $h(n)$ 为 8 点，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于（ ）。A. 8 点　B. 12 点　C. 19 点　D. 20 点",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：代入无混叠公式 $L\\ge 12+8-1=19$ 点。"
-              ],
-              "answer": "C（19 点）。"
-            },
-            {
-              "id": "KP-02-M8",
-              "originType": "original",
-              "source": "原题 · 样卷3 一.8",
-              "question": "[单选题] 已知序列 $x(n)=\\{\\underline{3},2,1,-4\\}$，其循环翻转 $x((-n))_4 R_4(n)$ 为（ ）。A. $\\{\\underline{-3},-2,-1,4\\}$　B. $\\{\\underline{3},-4,1,2\\}$　C. $\\{\\underline{-4},1,2,3\\}$　D. 以上答案都不对",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：循环翻转口诀——$n=0$ 不动，其余 $n=1\\sim N-1$ 整体倒序。",
-                "第 2 步：$x(0)=3$ 不动，后三项 $2,1,-4$ 倒序为 $-4,1,2$，得 $\\{\\underline{3},-4,1,2\\}$。"
-              ],
-              "answer": "B。"
-            },
-            {
-              "id": "KP-02-M9",
-              "originType": "original",
-              "source": "原题 · 样卷3 二.2",
-              "question": "[填空题] 两序列 $x(n)$ 和 $h(n)$ 长度分别为 5 和 9，若要用循环卷积实现线性卷积 $x(n)*h(n)$，则循环卷积的长度至少应等于______。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：套用公式 $L\\ge 5+9-1=13$。"
-              ],
-              "answer": "13。"
+              "answer": "$y(n)=\\{\\underline{1},2,3,4,4,3,2,1\\}\\ (n=0\\sim 7)$（须附波形图）。"
             }
           ]
         },
@@ -645,6 +539,20 @@
             {
               "id": "KP-04-EX2",
               "originType": "original",
+              "source": "原题 · chap1-1 T6",
+              "question": "[填空题] 序列 $x(n)=e^{j(\\frac{1}{8}n-\\pi)}$ 是否周期序列。",
+              "diagramSpec": null,
+              "steps": [
+                "第 1 步：读出 $\\omega_0=\\frac{1}{8}$（不含 $\\pi$）。",
+                "第 2 步：$\\frac{2\\pi}{\\omega_0}=16\\pi$ 为无理数，故不是周期序列。"
+              ],
+              "answer": "否（非周期序列）。"
+            }
+          ],
+          "moreExamples": [
+            {
+              "id": "KP-04-M1",
+              "originType": "original",
               "source": "原题 · 样卷1 二.1",
               "question": "[填空题] 求序列 $x(n)=A\\sin\\left(\\frac{13\\pi}{4}n\\right)$ 的周期______。",
               "diagramSpec": null,
@@ -653,11 +561,9 @@
                 "第 2 步：$\\frac{8}{13}$ 为最简有理分数，取 $k=13$ 得最小正周期 $N=8$。"
               ],
               "answer": "8。"
-            }
-          ],
-          "moreExamples": [
+            },
             {
-              "id": "KP-04-M1",
+              "id": "KP-04-M2",
               "originType": "original",
               "source": "原题 · chap1-1 T5",
               "question": "[填空题] 求序列 $x(n)=A\\sin\\left(\\frac{2}{5}\\pi n-\\frac{\\pi}{8}\\right)$ 的周期。",
@@ -667,18 +573,6 @@
                 "第 2 步：$\\frac{2\\pi}{\\omega_0}=\\frac{2\\pi}{2\\pi/5}=5$，故最小正周期 $N=5$。"
               ],
               "answer": "5。"
-            },
-            {
-              "id": "KP-04-M2",
-              "originType": "original",
-              "source": "原题 · chap1-1 T6",
-              "question": "[填空题] 序列 $x(n)=e^{j(\\frac{1}{8}n-\\pi)}$ 是否周期序列。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：读出 $\\omega_0=\\frac{1}{8}$（不含 $\\pi$）。",
-                "第 2 步：$\\frac{2\\pi}{\\omega_0}=16\\pi$ 为无理数，故不是周期序列。"
-              ],
-              "answer": "否（非周期序列）。"
             }
           ]
         },
@@ -715,42 +609,16 @@
               "id": "KP-05-EX1",
               "originType": "original",
               "source": "原题 · 样卷3 一.1",
-              "question": "[单选题] 卷积 $0.5^n u(n) * \\delta(n-2)$ 的结果是（ ）。A. $0.5^{n-2}u(n)$　B. $0.5^{n-2}u(n-2)$　C. $0.5^{n+2}u(n)$　D. $0.5^{n+2}u(n+2)$",
+              "question": "[填空题] 利用卷积移位性质计算：$y(n)=0.5^n u(n) * \\delta(n-2)=$______。",
               "diagramSpec": null,
               "steps": [
                 "第 1 步：套用移位性质 $x(n)*\\delta(n-2)=x(n-2)$，其中 $x(n)=0.5^n u(n)$。",
                 "第 2 步：把指数 $n$ 和 $u(n)$ 中的 $n$ 同步替换为 $n-2$，得 $0.5^{n-2}u(n-2)$。"
               ],
-              "answer": "B（$0.5^{n-2}u(n-2)$）。"
+              "answer": "$0.5^{n-2}u(n-2)$。"
             },
             {
               "id": "KP-05-EX2",
-              "originType": "original",
-              "source": "原题 · 样卷1 一.8",
-              "question": "[单选题] 设一个 LTI 系统是由两个子系统级联形成的，两个子系统的单位抽样响应分别为 $h_1(n)$、$h_2(n)$，则系统的输出可以表示为（ ）。A. $y(n)=x(n)*h_1(n)*h_2(n)$　B. $y(n)=x(n)*h_1(n)+x(n)*h_2(n)$　C. $y(n)=x(n)\\cdot h_1(n)\\cdot h_2(n)$　D. $y(n)=x(n)*h_1(n)\\cdot h_2(n)$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：级联系统的总单位脉冲响应等于各子系统卷积：$h(n)=h_1(n)*h_2(n)$。",
-                "第 2 步：系统输出 $y(n)=x(n)*h(n)=x(n)*h_1(n)*h_2(n)$。"
-              ],
-              "answer": "A。"
-            }
-          ],
-          "moreExamples": [
-            {
-              "id": "KP-05-M1",
-              "originType": "original",
-              "source": "原题 · 样卷2 二.8",
-              "question": "[单选题] 设一个 LTI 系统是由两个子系统并联形成的，两个子系统的单位抽样响应分别为 $h_1(n)$、$h_2(n)$，则系统的输出可以表示为（ ）。A. $y(n)=x(n)*h_1(n)*h_2(n)$　B. $y(n)=x(n)*h_1(n)+x(n)*h_2(n)$　C. $y(n)=x(n)\\cdot h_1(n)\\cdot h_2(n)$　D. $y(n)=x(n)*h_1(n)\\cdot h_2(n)$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：并联系统等效 $h(n)=h_1(n)+h_2(n)$。",
-                "第 2 步：由卷积分配律得 $y(n)=x(n)*[h_1(n)+h_2(n)]=x(n)*h_1(n)+x(n)*h_2(n)$。"
-              ],
-              "answer": "B。"
-            },
-            {
-              "id": "KP-05-M2",
               "originType": "original",
               "source": "原题 · 样卷3 二.3",
               "question": "[填空题] 离散 LTI 系统 $h(n)$ 对输入序列 $x(n)$ 所产生的零状态响应 $y(n)=$______。",
@@ -760,7 +628,8 @@
               ],
               "answer": "$x(n)*h(n)=\\sum_{m=-\\infty}^{\\infty}x(m)h(n-m)$。"
             }
-          ]
+          ],
+          "moreExamples": []
         }
       ]
     },
@@ -889,14 +758,14 @@
               "id": "KP-06-EX1",
               "originType": "original",
               "source": "原题 · 样卷3 六",
-              "question": "已知序列 $x(n)=R_4(n)$，求序列的 DTFT 变换 $X(e^{j\\omega})$，ZT 变换 $X(z)$ 以及 8 点的 DFT 变换 $X(k)$。",
+              "question": "已知序列 $x(n)=R_4(n)$，求序列的 DTFT 变换 $X(e^{j\\omega})$、Z 变换 $X(z)$ 以及 8 点的 DFT 变换 $X(k)$。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步（求 DTFT）：$X(e^{j\\omega})=\\sum_{n=0}^{3}e^{-j\\omega n}=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}=e^{-j\\frac{3}{2}\\omega}\\frac{\\sin(2\\omega)}{\\sin(\\omega/2)}$（$\\omega=2m\\pi$ 时为 $4$）。",
-                "第 2 步（求 ZT 并标 ROC）：$X(z)=\\sum_{n=0}^{3}z^{-n}=\\frac{1-z^{-4}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}$，收敛域 $|z|>0$。",
-                "第 3 步（求 8 点 DFT 并标具体 $k$ 范围）：令 $\\omega=\\frac{2\\pi}{8}k=\\frac{\\pi}{4}k$，得 $X(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)},\\ k=0,1,\\dots,7$（其中 $X(0)=4$）。"
+                "(1) DTFT：$X(e^{j\\omega})=\\sum_{n=0}^{3}e^{-j\\omega n}=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}=e^{-j\\frac{3}{2}\\omega}\\frac{\\sin(2\\omega)}{\\sin(\\omega/2)}$（$\\omega=2m\\pi$ 时为 $4$）。",
+                "(2) Z 变换：$X(z)=\\sum_{n=0}^{3}z^{-n}=\\frac{1-z^{-4}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}$，收敛域 ROC：$|z|>0$。",
+                "(3) 8 点 DFT（代入 $N=8$）：$X(k)=\\sum_{n=0}^{3}W_8^{kn}=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}$，$k=0,1,\\dots,7$（$X(0)=4$）。"
               ],
-              "answer": "$X(e^{j\\omega})=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}$；$X(z)=\\frac{1-z^{-4}}{1-z^{-1}}\\ (|z|>0)$；$X(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (k=0,1,\\dots,7,\\ X(0)=4)$。"
+              "answer": "$X(e^{j\\omega})=e^{-j\\frac{3}{2}\\omega}\\frac{\\sin(2\\omega)}{\\sin(\\omega/2)}$；$X(z)=\\frac{1-z^{-4}}{1-z^{-1}}\\ (|z|>0)$；$X(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (k=0,1,\\dots,7)$。"
             },
             {
               "id": "KP-06-EX2",
@@ -905,140 +774,62 @@
               "question": "(1) 求序列 $R_6(n)$ 的 10 点 DFT $X(k)$；(2) 求序列 $\\delta(n-2)$ 的 8 点 DFT $X(k)$。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步（小题 1）：$X(k)=\\sum_{n=0}^{5}W_{10}^{kn}=\\frac{1-e^{-j\\frac{12\\pi}{10}k}}{1-e^{-j\\frac{2\\pi}{10}k}}=e^{-j\\frac{\\pi}{2}k}\\frac{\\sin(\\frac{3\\pi}{5}k)}{\\sin(\\frac{\\pi}{10}k)},\\ k=0,1,\\dots,9$（$k=0$ 时 $X(0)=6$，$k=5$ 时 $X(5)=0$）。",
-                "第 2 步（小题 2）：仅 $n=2$ 处非零，$X(k)=\\sum_{n=0}^{7}\\delta(n-2)W_8^{kn}=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}=(-j)^k,\\ k=0,1,\\dots,7$。"
+                "(1) 代入 $N=10$：$X(k)=\\sum_{n=0}^{5}W_{10}^{kn}=\\frac{1-e^{-j\\frac{6\\pi}{5}k}}{1-e^{-j\\frac{\\pi}{5}k}}=e^{-j\\frac{\\pi}{2}k}\\frac{\\sin(\\frac{3\\pi}{5}k)}{\\sin(\\frac{\\pi}{10}k)}$，$k=0,1,\\dots,9$（$X(0)=6$）。",
+                "(2) 代入 $N=8$ 并利用 $\\delta$ 筛选性：$X(k)=\\sum_{n=0}^{7}\\delta(n-2)W_8^{kn}=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}=(-j)^k$，$k=0,1,\\dots,7$。"
               ],
-              "answer": "(1) $X(k)=e^{-j\\frac{\\pi}{2}k}\\frac{\\sin(\\frac{3\\pi}{5}k)}{\\sin(\\frac{\\pi}{10}k)}\\ (k=0,\\dots,9,\\ X(0)=6)$；(2) $X(k)=e^{-j\\frac{\\pi}{2}k}=(-j)^k\\ (k=0,\\dots,7)$。"
+              "answer": "(1) $X(k)=e^{-j\\frac{\\pi}{2}k}\\frac{\\sin(\\frac{3\\pi}{5}k)}{\\sin(\\frac{\\pi}{10}k)}\\ (k=0,\\dots,9)$；(2) $X(k)=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}\\ (k=0,\\dots,7)$。"
             }
           ],
           "moreExamples": [
             {
               "id": "KP-06-M1",
               "originType": "original",
-              "source": "原题 · week4-1",
-              "question": "求下面序列的傅里叶变换（DTFT）：(1) $x_1(n)=\\delta(n-3)$；(2) $x_2(n)=\\frac{1}{2}\\delta(n+1)+\\delta(n)+\\frac{1}{2}\\delta(n-1)$；(3) $x_3(n)=a^n u(n),\\ 0<a<1$。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：(1) 由移位定义得 $X_1(e^{j\\omega})=e^{-j3\\omega}$。",
-                "第 2 步：(2) $X_2(e^{j\\omega})=\\frac{1}{2}e^{j\\omega}+1+\\frac{1}{2}e^{-j\\omega}=1+\\cos\\omega$。",
-                "第 3 步：(3) 无穷等比求和（因 $|a|<1$ 收敛）：$X_3(e^{j\\omega})=\\sum_{n=0}^{\\infty}(ae^{-j\\omega})^n=\\frac{1}{1-ae^{-j\\omega}}$。"
-              ],
-              "answer": "(1) $e^{-j3\\omega}$；(2) $1+\\cos\\omega$；(3) $\\frac{1}{1-ae^{-j\\omega}}$。"
-            },
-            {
-              "id": "KP-06-M2",
-              "originType": "original",
-              "source": "原题 · chap3-1 T2",
-              "question": "[单选题] 已知 $x(n)$ 为 16 点序列，其 DFT 应为（ ）。A. $X(k)=\\frac{1}{16}\\sum_{n=0}^{15}x(n)W_{16}^{nk},\\ 0\\le k\\le 15$　B. $X(k)=\\sum_{n=0}^{16}x(n)W_{16}^{nk},\\ 0\\le k\\le 15$　C. $X(k)=\\sum_{n=0}^{15}x(n)W_{16}^{nk},\\ 0\\le k\\le 15$　D. $X(k)=\\sum_{n=0}^{15}x(n)W_{15}^{nk},\\ 0\\le k\\le 15$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：核对三要素——正变换无 $\\frac{1}{N}$（排 A）、求和上限 $N-1=15$（排 B）、旋转因子下标 $N=16$（排 D）。"
-              ],
-              "answer": "C。"
-            },
-            {
-              "id": "KP-06-M3",
-              "originType": "original",
-              "source": "原题 · 样卷1 一.3",
-              "question": "[单选题] 关于序列的 DTFT 变换，说法不正确的一项是（ ）。A. 连续函数　B. 周期函数　C. 复变函数　D. 离散函数",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：DTFT $X(e^{j\\omega})$ 是频率 $\\omega$ 的连续、以 $2\\pi$ 为周期的复函数，不是离散函数。"
-              ],
-              "answer": "D。"
-            },
-            {
-              "id": "KP-06-M4",
-              "originType": "original",
-              "source": "原题 · 样卷1 一.4",
-              "question": "[单选题] 设有限长序列为 $x(n)$，$N_1\\le n\\le N_2$，当 $N_1>0,\\ N_2>0$ 时，Z 变换的收敛域为（ ）。A. $0<|z|<\\infty$　B. $|z|>0$　C. $|z|<\\infty$　D. $|z|\\le\\infty$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：$X(z)=\\sum_{n=N_1}^{N_2}x(n)z^{-n}$ 仅含 $z$ 的负幂次，在 $z=0$ 发散、在 $z=\\infty$ 收敛为 0，故 ROC 为 $|z|>0$（即 $0<|z|\\le\\infty$）。"
-              ],
-              "answer": "B。"
-            },
-            {
-              "id": "KP-06-M5",
-              "originType": "original",
-              "source": "原题 · 样卷1 四",
-              "question": "设 $x(n)=R_N(n)$，求 $x(n)$ 的 Z 变换。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：等比级数求和 $X(z)=\\sum_{n=0}^{N-1}z^{-n}=\\frac{1-z^{-N}}{1-z^{-1}}$。",
-                "第 2 步：标注收敛域——有限长因果序列，ROC 为 $|z|>0$（$z=1$ 时值为 $N$）。"
-              ],
-              "answer": "$X(z)=\\frac{1-z^{-N}}{1-z^{-1}}$，ROC：$|z|>0$。"
-            },
-            {
-              "id": "KP-06-M6",
-              "originType": "original",
               "source": "原题 · 样卷1 五",
               "question": "已知 $x(n)=R_4(n)$，分别求 $N=8$ 和 $N=16$ 点的 DFT。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步：通式 $X_N(k)=\\sum_{n=0}^{3}W_N^{kn}=e^{-j\\frac{3\\pi}{N}k}\\frac{\\sin(\\frac{4\\pi}{N}k)}{\\sin(\\frac{\\pi}{N}k)}$（$k=0$ 时为 $4$）。",
-                "第 2 步：代 $N=8$ 得 $X_8(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)},\\ k=0,1,\\dots,7$。",
-                "第 3 步：代 $N=16$ 得 $X_{16}(k)=e^{-j\\frac{3\\pi}{16}k}\\frac{\\sin(\\frac{\\pi}{4}k)}{\\sin(\\frac{\\pi}{16}k)},\\ k=0,1,\\dots,15$。"
+                "通用式：$X(k)=\\sum_{n=0}^{3}W_N^{kn}=e^{-j\\frac{3\\pi}{N}k}\\frac{\\sin(\\frac{4\\pi}{N}k)}{\\sin(\\frac{\\pi}{N}k)}$，$k=0,1,\\dots,N-1$（$X(0)=4$）。",
+                "代入 $N=8$：$X_8(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (k=0,1,\\dots,7)$。",
+                "代入 $N=16$：$X_{16}(k)=e^{-j\\frac{3\\pi}{16}k}\\frac{\\sin(\\frac{\\pi}{4}k)}{\\sin(\\frac{\\pi}{16}k)}\\ (k=0,1,\\dots,15)$。"
               ],
-              "answer": "$N=8$: $e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (0\\le k\\le 7)$；$N=16$: $e^{-j\\frac{3\\pi}{16}k}\\frac{\\sin(\\frac{\\pi}{4}k)}{\\sin(\\frac{\\pi}{16}k)}\\ (0\\le k\\le 15)$（$k=0$ 均为 4）。"
+              "answer": "$X_8(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (0\\le k\\le 7)$；$X_{16}(k)=e^{-j\\frac{3\\pi}{16}k}\\frac{\\sin(\\frac{\\pi}{4}k)}{\\sin(\\frac{\\pi}{16}k)}\\ (0\\le k\\le 15)$。"
             },
             {
-              "id": "KP-06-M7",
-              "originType": "original",
-              "source": "原题 · 样卷2 二.2",
-              "question": "[单选题] 对于长度为 $N$ 的序列 $x(n)$ 的傅立叶变换 $X(e^{j\\omega})$，说法正确的一项是（ ）。A. 周期为 $N$　B. 周期为 $2\\pi$　C. 隐含 $2\\pi$ 周期性　D. 隐含 $N$ 周期性",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：DTFT $X(e^{j\\omega})$ 是真正以 $2\\pi$ 为周期的连续函数（注意与 DFT 的“隐含周期 $N$”区分）。"
-              ],
-              "answer": "B。"
-            },
-            {
-              "id": "KP-06-M8",
-              "originType": "original",
-              "source": "原题 · 样卷2 二.3",
-              "question": "[单选题] 实序列的傅里叶变换必是（ ）。A. 共轭对称函数　B. 共轭反对称函数　C. 奇函数　D. 偶函数",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：实序列满足 $X(e^{-j\\omega})=X^*(e^{j\\omega})$，即共轭对称函数（幅频偶对称、相频奇对称）。"
-              ],
-              "answer": "A。"
-            },
-            {
-              "id": "KP-06-M9",
-              "originType": "original",
-              "source": "原题 · 样卷2 四",
-              "question": "设 $x(n)=R_6(n)$，求 $x(n)$ 的 Z 变换。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：等比求和 $X(z)=\\sum_{n=0}^{5}z^{-n}=\\frac{1-z^{-6}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}+z^{-4}+z^{-5}$。",
-                "第 2 步：写出收敛域 ROC：$|z|>0$。"
-              ],
-              "answer": "$X(z)=\\frac{1-z^{-6}}{1-z^{-1}}$，ROC：$|z|>0$。"
-            },
-            {
-              "id": "KP-06-M10",
+              "id": "KP-06-M2",
               "originType": "original",
               "source": "原题 · 样卷2 五",
               "question": "分别求序列 $x_1(n)=\\delta(n)$ 和 $x_2(n)=R_4(n)$ 的 8 点 DFT。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步：$X_1(k)=\\sum_{n=0}^{7}\\delta(n)W_8^{kn}=1,\\ k=0,1,\\dots,7$（即 $R_8(k)$）。",
-                "第 2 步：$X_2(k)=\\sum_{n=0}^{3}W_8^{kn}=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)},\\ k=0,1,\\dots,7$（$k=0$ 时为 $4$）。"
+                "$x_1(n)=\\delta(n)$：$X_1(k)=\\sum_{n=0}^{7}\\delta(n)W_8^{kn}=1$，$k=0,1,\\dots,7$（即 $R_8(k)$）。",
+                "$x_2(n)=R_4(n)$：$X_2(k)=\\sum_{n=0}^{3}W_8^{kn}=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}$，$k=0,1,\\dots,7$（$X_2(0)=4$）。"
               ],
-              "answer": "$X_1(k)=1\\ (0\\le k\\le 7)$；$X_2(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (0\\le k\\le 7,\\ X_2(0)=4)$。"
+              "answer": "$X_1(k)=1\\ (0\\le k\\le 7)$；$X_2(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (0\\le k\\le 7)$。"
             },
             {
-              "id": "KP-06-M11",
+              "id": "KP-06-M3",
               "originType": "original",
-              "source": "原题 · 样卷3 二.1",
-              "question": "[填空题] 如果用 DTFT 对非周期序列进行频谱分析，其频率分析范围是______。",
+              "source": "原题 · 样卷1 四 & 样卷2 四",
+              "question": "设 $x_1(n)=R_N(n)$、$x_2(n)=R_6(n)$，分别求它们的 Z 变换及收敛域。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步：DTFT 以 $2\\pi$ 为周期，分析一个主值周期范围 $[-\\pi,\\pi]$ 或 $[0,2\\pi)$ 即可。"
+                "$X_1(z)=\\sum_{n=0}^{N-1}z^{-n}=\\frac{1-z^{-N}}{1-z^{-1}}$，仅含非正幂故 ROC 为 $|z|>0$。",
+                "$X_2(z)=\\sum_{n=0}^{5}z^{-n}=\\frac{1-z^{-6}}{1-z^{-1}}=1+z^{-1}+\\cdots+z^{-5}$，ROC 为 $|z|>0$。"
               ],
-              "answer": "$[-\\pi,\\pi]$ 或 $[0,2\\pi)$。"
+              "answer": "$X_1(z)=\\frac{1-z^{-N}}{1-z^{-1}}\\ (|z|>0)$；$X_2(z)=\\frac{1-z^{-6}}{1-z^{-1}}\\ (|z|>0)$。"
+            },
+            {
+              "id": "KP-06-M4",
+              "originType": "original",
+              "source": "原题 · week4-1",
+              "question": "求下列序列的 DTFT：(1) $x_1(n)=\\delta(n-3)$；(2) $x_2(n)=\\frac{1}{2}\\delta(n+1)+\\delta(n)+\\frac{1}{2}\\delta(n-1)$；(3) $x_3(n)=a^n u(n)\\ (0<a<1)$。",
+              "diagramSpec": null,
+              "steps": [
+                "(1) $X_1(e^{j\\omega})=\\sum\\delta(n-3)e^{-j\\omega n}=e^{-j3\\omega}$。",
+                "(2) $X_2(e^{j\\omega})=\\frac{1}{2}e^{j\\omega}+1+\\frac{1}{2}e^{-j\\omega}=1+\\cos\\omega$。",
+                "(3) 因 $|a|<1$，等比求和得 $X_3(e^{j\\omega})=\\sum_{n=0}^{\\infty}(ae^{-j\\omega})^n=\\frac{1}{1-ae^{-j\\omega}}$。"
+              ],
+              "answer": "(1) $e^{-j3\\omega}$；(2) $1+\\cos\\omega$；(3) $\\frac{1}{1-ae^{-j\\omega}}$。"
             }
           ]
         },
@@ -1075,81 +866,157 @@
             {
               "id": "KP-07-EX1",
               "originType": "original",
-              "source": "原题 · week6-2 题 21.(3)",
-              "question": "已知因果 LTI 系统差分方程 $y(n)-0.8y(n-1)+0.15y(n-2)=\\delta(n)$，用 Z 变换法求系统的零状态响应 $y_{zs}(n)$。（注：原作业另含初始条件求零输入，期末仅考零状态部分）",
-              "diagramSpec": null,
+              "source": "原题 · week6-2 题21(3) 零状态",
+              "question": "已知因果 LTI 系统差分方程 $y(n)-0.8y(n-1)+0.15y(n-2)=\\delta(n)$，用 Z 变换法求系统零状态响应 $y_{zs}(n)$。",
+              "diagramSpec": {
+                "type": "pole_zero",
+                "title": "母题极零点与因果收敛域（|z| > 0.5）",
+                "params": {
+                  "poles": [
+                    [
+                      0.5,
+                      0
+                    ],
+                    [
+                      0.3,
+                      0
+                    ]
+                  ],
+                  "zeros": [
+                    [
+                      0,
+                      0
+                    ],
+                    [
+                      0,
+                      0
+                    ]
+                  ],
+                  "roc": {
+                    "type": "outside",
+                    "rMin": 0.5,
+                    "rMax": null
+                  }
+                }
+              },
               "steps": [
-                "第 1 步（两边取零状态 Z 变换）：输入 $X(z)=\\mathcal{Z}[\\delta(n)]=1$，得 $(1-0.8z^{-1}+0.15z^{-2})Y_{zs}(z)=1$。",
-                "第 2 步（分解分母）：$Y_{zs}(z)=\\frac{1}{1-0.8z^{-1}+0.15z^{-2}}=\\frac{1}{(1-0.5z^{-1})(1-0.3z^{-1})}$。",
-                "第 3 步（部分分式展开）：令 $Y_{zs}(z)=\\frac{A}{1-0.5z^{-1}}+\\frac{B}{1-0.3z^{-1}}$，代 $z^{-1}=2$ 得 $A=\\frac{1}{1-0.6}=2.5$；代 $z^{-1}=\\frac{10}{3}$ 得 $B=\\frac{1}{1-5/3}=-1.5$。",
-                "第 4 步（反变换与验算）：$y_{zs}(n)=[2.5(0.5)^n-1.5(0.3)^n]u(n)$；验算 $n=0$ 为 $1$、$n=1$ 为 $0.8$，与差分方程完全吻合。"
+                "零初始条件取 Z 变换：$(1-0.8z^{-1}+0.15z^{-2})Y_{zs}(z)=1\\implies Y_{zs}(z)=\\frac{1}{(1-0.5z^{-1})(1-0.3z^{-1})}=\\frac{z^2}{(z-0.5)(z-0.3)}$（$|z|>0.5$）。",
+                "留数法：构造 $Y_{zs}(z)z^{n-1}=\\frac{z^{n+1}}{(z-0.5)(z-0.3)}$，$\\operatorname{Res}(0.5)=\\frac{0.5^{n+1}}{0.2}=2.5(0.5)^n$，$\\operatorname{Res}(0.3)=\\frac{0.3^{n+1}}{-0.2}=-1.5(0.3)^n$。",
+                "或部分分式法：$Y_{zs}(z)=\\frac{2.5}{1-0.5z^{-1}}-\\frac{1.5}{1-0.3z^{-1}}$，逐项查表反变换。",
+                "合并并补 $u(n)$：$y_{zs}(n)=[2.5(0.5)^n-1.5(0.3)^n]u(n)$；验算 $n=0\\to 1$、$n=1\\to 0.8$ 与原方程一致。"
               ],
-              "answer": "$y_{zs}(n)=\\big[2.5(0.5)^n-1.5(0.3)^n\\big]u(n)$。"
+              "answer": "$y_{zs}(n)=\\big[2.5(0.5)^n-1.5(0.3)^n\\big]u(n)$"
             },
             {
               "id": "KP-07-EX2",
               "originType": "original",
-              "source": "原题 · week6-2 题 21.(1)",
-              "question": "用 Z 变换法解差分方程 $y(n)-0.9y(n-1)=0.05u(n)$，已知 $y(n)=0\\ (n\\le -1)$。",
+              "source": "原题 · week6-2 题21(1)",
+              "question": "用 Z 变换法解差分方程 $y(n)-0.9y(n-1)=0.05u(n)$，初始状态 $y(n)=0\\ (n\\le -1)$。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步（取零状态 Z 变换）：输入 $X(z)=\\frac{0.05}{1-z^{-1}}$，得 $(1-0.9z^{-1})Y(z)=\\frac{0.05}{1-z^{-1}}$。",
-                "第 2 步（整理并部分分式展开）：$Y(z)=\\frac{0.05}{(1-z^{-1})(1-0.9z^{-1})}=\\frac{A}{1-z^{-1}}+\\frac{B}{1-0.9z^{-1}}$，算得 $A=\\frac{0.05}{1-0.9}=0.5$，$B=\\frac{0.05}{1-1/0.9}=-0.45$。",
-                "第 3 步（反变换与验算）：$y(n)=[0.5-0.45(0.9)^n]u(n)$；验算 $n=0$ 为 $0.05$、$n=1$ 为 $0.095$，完全正确。"
+                "零初始条件取 Z 变换：$(1-0.9z^{-1})Y(z)=\\frac{0.05}{1-z^{-1}}\\implies Y(z)=\\frac{0.05}{(1-z^{-1})(1-0.9z^{-1})}$（$|z|>1$）。",
+                "部分分式展开：$Y(z)=\\frac{A}{1-z^{-1}}+\\frac{B}{1-0.9z^{-1}}$，令 $z^{-1}=1$ 得 $A=\\frac{0.05}{0.1}=0.5$；令 $z^{-1}=\\frac{10}{9}$ 得 $B=\\frac{0.05}{-1/9}=-0.45$。",
+                "查表逆 Z 变换并校验：$y(n)=[0.5-0.45(0.9)^n]u(n)$；验算 $y(0)=0.05,\\ y(1)=0.095$ 与原方程递推完全一致。"
               ],
-              "answer": "$y(n)=\\big[0.5-0.45(0.9)^n\\big]u(n)=0.5\\big[1-(0.9)^{n+1}\\big]u(n)$。"
+              "answer": "$y(n)=\\big[0.5-0.45(0.9)^n\\big]u(n)$"
             }
           ],
           "moreExamples": [
             {
               "id": "KP-07-M1",
               "originType": "original",
-              "source": "原题 · week6-1 题 18",
-              "question": "已知 $X(z)=\\dfrac{-3z^{-1}}{2-5z^{-1}+2z^{-2}}$，分别求：(1) 收敛域 $0.5<|z|<2$ 对应的原序列 $x(n)$；(2) 收敛域 $|z|>2$ 对应的原序列 $x(n)$。",
-              "diagramSpec": null,
+              "source": "原题 · 样卷1 六",
+              "question": "已知系统差分方程 $y(n)=0.8y(n-1)+x(n)+0.8x(n-1)$，(1) 求系统函数 $H(z)$ 并画极零分布图；(2) 限定系统因果稳定，写收敛域并求 $h(n)$。",
+              "diagramSpec": {
+                "type": "pole_zero",
+                "title": "样卷1 六：H(z) 极零点与因果稳定收敛域（|z| > 0.8）",
+                "params": {
+                  "poles": [
+                    [
+                      0.8,
+                      0
+                    ]
+                  ],
+                  "zeros": [
+                    [
+                      -0.8,
+                      0
+                    ]
+                  ],
+                  "roc": {
+                    "type": "outside",
+                    "rMin": 0.8,
+                    "rMax": null
+                  }
+                }
+              },
               "steps": [
-                "第 1 步（部分分式分解）：$X(z)=\\frac{-1.5z^{-1}}{(1-2z^{-1})(1-0.5z^{-1})}=\\frac{1}{1-0.5z^{-1}}-\\frac{1}{1-2z^{-1}}$（极点 $0.5$ 与 $2$）。",
-                "第 2 步（按 ROC 反变换）：(1) $0.5<|z|<2$ 时 $0.5$ 取右边、$2$ 取左边，得 $x(n)=(0.5)^n u(n)+2^n u(-n-1)$；(2) $|z|>2$ 时两项均取右边，得 $x(n)=[(0.5)^n-2^n]u(n)$。"
+                "(1) 移项取 Z 变换：$H(z)=\\frac{1+0.8z^{-1}}{1-0.8z^{-1}}=\\frac{z+0.8}{z-0.8}$，零点 $z=-0.8$（○），极点 $p=0.8$（×）。",
+                "(2) 因果稳定 ROC 为 $|z|>0.8$；拆项 $H(z)=\\frac{1}{1-0.8z^{-1}}+\\frac{0.8z^{-1}}{1-0.8z^{-1}}=-1+\\frac{2}{1-0.8z^{-1}}$。",
+                "逆 Z 变换得 $h(n)=2(0.8)^n u(n)-\\delta(n)$（等价于 $(0.8)^n u(n)+0.8(0.8)^{n-1}u(n-1)$）；验算 $h(0)=1, h(1)=1.6$。"
               ],
-              "answer": "(1) $(0.5)^n u(n)+2^n u(-n-1)$；(2) $[(0.5)^n-2^n]u(n)$。"
+              "answer": "$H(z)=\\frac{1+0.8z^{-1}}{1-0.8z^{-1}}$（零点 $-0.8$，极点 $0.8$）；ROC $|z|>0.8$；$h(n)=2(0.8)^n u(n)-\\delta(n)$。"
             },
             {
               "id": "KP-07-M2",
               "originType": "original",
-              "source": "原题 · 样卷1 六",
-              "question": "已知系统差分方程 $y(n)=0.8y(n-1)+x(n)+0.8x(n-1)$：(1) 求系统函数 $H(z)$，并画极零分布图；(2) 限定系统因果稳定，写出 ROC 并求单位脉冲响应 $h(n)$。",
-              "diagramSpec": null,
+              "source": "原题 · 样卷2 六",
+              "question": "已知系统差分方程 $y(n)=0.6y(n-1)+x(n)+0.6x(n-1)$，(1) 求系统函数 $H(z)$ 并画极零分布图；(2) 限定系统因果稳定，写收敛域并求 $h(n)$。",
+              "diagramSpec": {
+                "type": "pole_zero",
+                "title": "样卷2 六：H(z) 极零点与因果稳定收敛域（|z| > 0.6）",
+                "params": {
+                  "poles": [
+                    [
+                      0.6,
+                      0
+                    ]
+                  ],
+                  "zeros": [
+                    [
+                      -0.6,
+                      0
+                    ]
+                  ],
+                  "roc": {
+                    "type": "outside",
+                    "rMin": 0.6,
+                    "rMax": null
+                  }
+                }
+              },
               "steps": [
-                "第 1 步：$H(z)=\\frac{1+0.8z^{-1}}{1-0.8z^{-1}}=\\frac{z+0.8}{z-0.8}$，零点 $z_1=-0.8$（○），极点 $p_1=0.8$（×）。",
-                "第 2 步：因果稳定 $\\Rightarrow$ ROC 为 $|z|>0.8$；拆分 $H(z)=\\frac{1}{1-0.8z^{-1}}+\\frac{0.8z^{-1}}{1-0.8z^{-1}}=-1+\\frac{2}{1-0.8z^{-1}}$。",
-                "第 3 步：逆 Z 变换得 $h(n)=2(0.8)^n u(n)-\\delta(n)$（等价于 $(0.8)^n u(n)+0.8(0.8)^{n-1}u(n-1)$）。"
+                "(1) 移项取 Z 变换：$H(z)=\\frac{1+0.6z^{-1}}{1-0.6z^{-1}}=\\frac{z+0.6}{z-0.6}$，零点 $z=-0.6$（○），极点 $p=0.6$（×）。",
+                "(2) 因果稳定 ROC 为 $|z|>0.6$；拆项 $H(z)=-1+\\frac{2}{1-0.6z^{-1}}$。",
+                "逆 Z 变换得 $h(n)=2(0.6)^n u(n)-\\delta(n)$；验算 $h(0)=1, h(1)=1.2, h(2)=0.72$。"
               ],
-              "answer": "(1) $H(z)=\\frac{1+0.8z^{-1}}{1-0.8z^{-1}}$，零点 $-0.8$、极点 $0.8$；(2) ROC $|z|>0.8$，$h(n)=2(0.8)^n u(n)-\\delta(n)$。"
+              "answer": "$H(z)=\\frac{1+0.6z^{-1}}{1-0.6z^{-1}}$（零点 $-0.6$，极点 $0.6$）；ROC $|z|>0.6$；$h(n)=2(0.6)^n u(n)-\\delta(n)$。"
             },
             {
               "id": "KP-07-M3",
               "originType": "original",
-              "source": "原题 · 样卷2 六",
-              "question": "已知系统差分方程 $y(n)=0.6y(n-1)+x(n)+0.6x(n-1)$：(1) 求系统函数 $H(z)$，并画极零分布图；(2) 限定系统因果稳定，写出 ROC 并求单位脉冲响应 $h(n)$。",
+              "source": "原题 · week6-4 题24",
+              "question": "已知线性因果网络 $y(n)=0.9y(n-1)+x(n)+0.9x(n-1)$，(1) 求系统函数 $H(z)$ 及单位脉冲响应 $h(n)$；(2) 写出频率响应 $H(e^{j\\omega})$。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步：$H(z)=\\frac{1+0.6z^{-1}}{1-0.6z^{-1}}$，零点 $z_1=-0.6$（○），极点 $p_1=0.6$（×）。",
-                "第 2 步：因果稳定 $\\Rightarrow$ ROC 为 $|z|>0.6$；拆分 $H(z)=-1+\\frac{2}{1-0.6z^{-1}}$，逆 Z 变换得 $h(n)=2(0.6)^n u(n)-\\delta(n)$。"
+                "(1) $H(z)=\\frac{1+0.9z^{-1}}{1-0.9z^{-1}}$（因果 ROC：$|z|>0.9$）；拆为 $-1+\\frac{2}{1-0.9z^{-1}}$，逆 Z 变换得 $h(n)=2(0.9)^n u(n)-\\delta(n)$。",
+                "(2) ROC 包含单位圆，令 $z=e^{j\\omega}$ 得 $H(e^{j\\omega})=\\frac{1+0.9e^{-j\\omega}}{1-0.9e^{-j\\omega}}$。"
               ],
-              "answer": "(1) $H(z)=\\frac{1+0.6z^{-1}}{1-0.6z^{-1}}$，零点 $-0.6$、极点 $0.6$；(2) ROC $|z|>0.6$，$h(n)=2(0.6)^n u(n)-\\delta(n)$。"
+              "answer": "$H(z)=\\frac{1+0.9z^{-1}}{1-0.9z^{-1}}$；$h(n)=2(0.9)^n u(n)-\\delta(n)$；$H(e^{j\\omega})=\\frac{1+0.9e^{-j\\omega}}{1-0.9e^{-j\\omega}}$。"
             },
             {
               "id": "KP-07-M4",
               "originType": "original",
               "source": "原题 · 样卷3 七",
-              "question": "已知系统差分方程 $y(n)-0.8y(n-1)+0.15y(n-2)=x(n)$，输入 $x(n)=\\delta(n)$，初始状态 $y(-1)=0,\\ y(-2)=4$，用 Z 变换法求响应 $y(n)$。（注：期末已降难只考零状态，此题供完整巩固）",
+              "question": "已知系统差分方程 $y(n)-0.8y(n-1)+0.15y(n-2)=x(n)$，输入序列 $x(n)=\\delta(n)$，初始状态 $y(-1)=0,\\ y(-2)=4$，用 Z 变换法求系统响应 $y(n)$。",
               "diagramSpec": null,
               "steps": [
-                "第 1 步（单边 Z 变换）：$(1-0.8z^{-1}+0.15z^{-2})Y^+(z)-0.8y(-1)+0.15[y(-1)z^{-1}+y(-2)]=1$，代入初值得 $(1-0.8z^{-1}+0.15z^{-2})Y^+(z)+0.6=1$。",
-                "第 2 步（部分分式展开）：$Y^+(z)=\\frac{0.4}{(1-0.5z^{-1})(1-0.3z^{-1})}=\\frac{1}{1-0.5z^{-1}}-\\frac{0.6}{1-0.3z^{-1}}$。",
-                "第 3 步（反变换）：$y(n)=[(0.5)^n-0.6(0.3)^n]u(n)$。"
+                "【考纲降难对比说明】原样卷带初始条件 $y(-1)=0,\\ y(-2)=4$，而老师明确今年期末降难只考零状态响应（$y(-1)=y(-2)=0$），下述给出完整原题解并与零状态解法对比练习。",
+                "单边 Z 变换（含初值）：$(1-0.8z^{-1}+0.15z^{-2})Y^+(z)-0.8y(-1)+0.15[y(-1)z^{-1}+y(-2)]=1$，代入初值得 $(1-0.8z^{-1}+0.15z^{-2})Y^+(z)+0.6=1$，故 $Y^+(z)=\\frac{0.4}{(1-0.5z^{-1})(1-0.3z^{-1})}=\\frac{1}{1-0.5z^{-1}}-\\frac{0.6}{1-0.3z^{-1}}$。",
+                "反变换得原题全响应 $y(n)=\\big[(0.5)^n-0.6(0.3)^n\\big]u(n)$（验算 $y(0)=0.4,\\ y(1)=0.32,\\ y(2)=0.196$ 与原差分方程递推完全一致）。",
+                "【对比：按期末零状态解法】令 $y(-1)=y(-2)=0$，得 $Y_{zs}(z)=\\frac{1}{(1-0.5z^{-1})(1-0.3z^{-1})}=\\frac{2.5}{1-0.5z^{-1}}-\\frac{1.5}{1-0.3z^{-1}}$，即 $y_{zs}(n)=\\big[2.5(0.5)^n-1.5(0.3)^n\\big]u(n)$（与 BP03-EX1 完全一致）。"
               ],
-              "answer": "$y(n)=\\big[(0.5)^n-0.6(0.3)^n\\big]u(n)$。"
+              "answer": "原题全响应 $y(n)=\\big[(0.5)^n-0.6(0.3)^n\\big]u(n)$（按今年期末降难零状态解法为 $y_{zs}(n)=\\big[2.5(0.5)^n-1.5(0.3)^n\\big]u(n)$）。"
             }
           ]
         },
@@ -1214,17 +1081,6 @@
                 "第 2 步（求广义 DTFT）：$\\tilde{X}(e^{j\\omega})=\\frac{2\\pi}{8}\\sum_{k=-\\infty}^{\\infty}\\tilde{X}(k)\\delta(\\omega-\\frac{2\\pi}{8}k)=\\frac{\\pi}{4}\\sum_{k=-\\infty}^{\\infty}\\tilde{X}(k)\\delta(\\omega-\\frac{\\pi}{4}k)$。"
               ],
               "answer": "$\\tilde{X}(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}$（$k=8m$ 时为 4）；$\\tilde{X}(e^{j\\omega})=\\frac{\\pi}{4}\\sum_{k=-\\infty}^{\\infty}\\tilde{X}(k)\\delta(\\omega-\\frac{\\pi}{4}k)$。"
-            },
-            {
-              "id": "KP-08-M2",
-              "originType": "original",
-              "source": "原题 · 样卷3 三.2",
-              "question": "[判断题] 如果在变换域引入冲激函数，则周期序列也可以通过 DTFT 变换分析频谱（ ）。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：引入冲激函数 $\\delta(\\omega-k\\omega_0)$ 后，周期序列的 DTFT 表现为加权周期冲激串，表述正确。"
-              ],
-              "answer": "√（对）。"
             }
           ]
         },
@@ -1281,29 +1137,6 @@
             {
               "id": "KP-09-M1",
               "originType": "original",
-              "source": "原题 · week6-4 题 24.(1)",
-              "question": "已知线性因果网络 $y(n)=0.9y(n-1)+x(n)+0.9x(n-1)$，求系统函数 $H(z)$。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：移项得 $y(n)-0.9y(n-1)=x(n)+0.9x(n-1)$，直读 $H(z)=\\frac{1+0.9z^{-1}}{1-0.9z^{-1}}$。"
-              ],
-              "answer": "$H(z)=\\dfrac{1+0.9z^{-1}}{1-0.9z^{-1}}$。"
-            },
-            {
-              "id": "KP-09-M2",
-              "originType": "original",
-              "source": "原题 · 样卷3 四(1)",
-              "question": "设数字滤波器的差分方程为 $y(n)=3x(n)+4x(n-1)+x(n-2)+5y(n-1)-6y(n-2)$，求系统函数 $H(z)$。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：移项变号得 $y(n)-5y(n-1)+6y(n-2)=3x(n)+4x(n-1)+x(n-2)$。",
-                "第 2 步：上 $x$ 下 $y$ 得 $H(z)=\\frac{3+4z^{-1}+z^{-2}}{1-5z^{-1}+6z^{-2}}$。"
-              ],
-              "answer": "$H(z)=\\dfrac{3+4z^{-1}+z^{-2}}{1-5z^{-1}+6z^{-2}}$。"
-            },
-            {
-              "id": "KP-09-M3",
-              "originType": "original",
               "source": "原题 · 样卷1 六(1)",
               "question": "已知系统差分方程 $y(n)=0.8y(n-1)+x(n)+0.8x(n-1)$，求系统函数 $H(z)$。",
               "diagramSpec": null,
@@ -1313,7 +1146,7 @@
               "answer": "$H(z)=\\dfrac{1+0.8z^{-1}}{1-0.8z^{-1}}$。"
             },
             {
-              "id": "KP-09-M4",
+              "id": "KP-09-M2",
               "originType": "original",
               "source": "原题 · 样卷2 六(1)",
               "question": "已知系统差分方程 $y(n)=0.6y(n-1)+x(n)+0.6x(n-1)$，求系统函数 $H(z)$。",
@@ -1504,39 +1337,6 @@
             {
               "id": "KP-11-M1",
               "originType": "original",
-              "source": "原题 · chap2-5 T1 / 样卷1 一.2",
-              "question": "[单选题] 线性时不变的离散系统，其稳定的充分必要条件是其系统函数 $H(z)$ 的收敛域包括（ ）。A. 原点　B. 实轴　C. 虚轴　D. 单位圆",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：稳定充要条件为 ROC 包含单位圆 $|z|=1$。"
-              ],
-              "answer": "D（单位圆）。"
-            },
-            {
-              "id": "KP-11-M2",
-              "originType": "original",
-              "source": "原题 · chap2-5 T2",
-              "question": "[单选题] 线性时不变的离散系统，其因果性的充分必要条件是其系统函数 $H(z)$ 的收敛域为（ ）。A. 圆外　B. 圆内　C. 环状域　D. 以上都有可能",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：因果系统对应右边序列，ROC 必须为包含 $\\infty$ 点的圆外域 $|z|>R_{\\max}$。"
-              ],
-              "answer": "A（圆外）。"
-            },
-            {
-              "id": "KP-11-M3",
-              "originType": "original",
-              "source": "原题 · chap2-5 T3",
-              "question": "[单选题] 如果一个离散系统 $H(z)$ 是因果稳定的，则其零点和极点必须满足（ ）。A. 所有的极点必须在单位圆内　B. 所有的零点和极点必须在单位圆内　C. 所有的零点必须在单位圆内　D. 所有的零点在单位圆外，而所有的极点必须在单位圆内",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：因果且稳定只要求全部极点严格在单位圆内，与零点位置无关。"
-              ],
-              "answer": "A。"
-            },
-            {
-              "id": "KP-11-M4",
-              "originType": "original",
               "source": "原题 · chap2-5 T4",
               "question": "[单选题] 已知系统 $H(z)=\\dfrac{1}{(1-2z)(1-2z^{-1})},\\ 2<|z|\\le\\infty$，则该系统是（ ）。A. 因果稳定　B. 因果不稳定　C. 非因果稳定　D. 非因果不稳定",
               "diagramSpec": null,
@@ -1547,49 +1347,37 @@
               "answer": "B（因果不稳定）。"
             },
             {
-              "id": "KP-11-M5",
+              "id": "KP-11-M2",
               "originType": "original",
-              "source": "原题 · week6-3 题 23.(2)(3)",
-              "question": "已知系统 $H(z)=\\dfrac{z^{-1}}{1-z^{-1}-z^{-2}}$（极点 $p_1=\\frac{1+\\sqrt{5}}{2}\\approx 1.618,\\ p_2=\\frac{1-\\sqrt{5}}{2}\\approx -0.618$）：(1) 限定系统因果，写收敛域；(2) 限定系统稳定，写收敛域。",
+              "source": "原题 · chap2-5 T3",
+              "question": "[单选题] 如果一个离散系统 $H(z)$ 是因果稳定的，则其零点和极点必须满足（ ）。A. 所有的极点必须在单位圆内　B. 所有的零点和极点必须在单位圆内　C. 所有的零点必须在单位圆内　D. 所有的零点在单位圆外，而所有的极点必须在单位圆内",
               "diagramSpec": null,
               "steps": [
-                "第 1 步（因果）：ROC 取最外极点圆外，即 $|z|>\\frac{1+\\sqrt{5}}{2}\\ (\\approx 1.618)$。",
-                "第 2 步（稳定）：ROC 必须包含单位圆 $|z|=1$，故取两极点之间的圆环 $\\frac{\\sqrt{5}-1}{2}<|z|<\\frac{\\sqrt{5}+1}{2}$。"
-              ],
-              "answer": "(1) $|z|>\\frac{1+\\sqrt{5}}{2}$；(2) $\\frac{\\sqrt{5}-1}{2}<|z|<\\frac{\\sqrt{5}+1}{2}$。"
-            },
-            {
-              "id": "KP-11-M6",
-              "originType": "original",
-              "source": "原题 · 样卷1 一.1",
-              "question": "[单选题] 设系统的单位抽样响应为 $h(n)$，则系统因果的充要条件为（ ）。A. 当 $n>0$ 时，$h(n)=0$　B. 当 $n>0$ 时，$h(n)\\neq 0$　C. 当 $n<0$ 时，$h(n)=0$　D. 当 $n<0$ 时，$h(n)\\neq 0$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：系统输出不超前于输入，等价于 $n<0$ 时 $h(n)=0$。"
-              ],
-              "answer": "C。"
-            },
-            {
-              "id": "KP-11-M7",
-              "originType": "original",
-              "source": "原题 · 样卷2 二.1",
-              "question": "[单选题] 设系统的单位抽样响应为 $h(n)$，则系统稳定的充要条件为（ ）。A. $\\sum_{n=-\\infty}^{\\infty}|h(n)|<\\infty$　B. $\\sum_{n=-\\infty}^{\\infty}|h(n)|=\\infty$　C. $\\sum_{n=-\\infty}^{\\infty}h(n)<\\infty$　D. $\\sum_{n=-\\infty}^{\\infty}h(n)=\\infty$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：BIBO 稳定充要条件为 $h(n)$ 绝对可和（必须带绝对值符号）。"
+                "第 1 步：因果且稳定只要求全部极点严格在单位圆内，与零点位置无关。"
               ],
               "answer": "A。"
             },
             {
-              "id": "KP-11-M8",
+              "id": "KP-11-M3",
               "originType": "original",
-              "source": "原题 · 样卷2 二.4 / 样卷3 一.5",
-              "question": "[单选题] 已知序列 Z 变换的收敛域为 $|z|>2$，则该序列为（ ）。A. 有限长序列　B. 右边序列　C. 左边序列　D. 双边序列",
+              "source": "原题 · chap2-5 T1 / 样卷1 一.2",
+              "question": "[单选题] 线性时不变的离散系统，其稳定的充分必要条件是其系统函数 $H(z)$ 的收敛域包括（ ）。A. 原点　B. 实轴　C. 虚轴　D. 单位圆",
               "diagramSpec": null,
               "steps": [
-                "第 1 步：圆外域 $|z|>R_x$（$R_x>0$）对应无限长右边序列。"
+                "第 1 步：稳定充要条件为 ROC 包含单位圆 $|z|=1$。"
               ],
-              "answer": "B（右边序列）。"
+              "answer": "D（单位圆）。"
+            },
+            {
+              "id": "KP-11-M4",
+              "originType": "original",
+              "source": "原题 · chap2-5 T2",
+              "question": "[单选题] 线性时不变的离散系统，其因果性的充分必要条件是其系统函数 $H(z)$ 的收敛域为（ ）。A. 圆外　B. 圆内　C. 环状域　D. 以上都有可能",
+              "diagramSpec": null,
+              "steps": [
+                "第 1 步：因果系统对应右边序列，ROC 必须为包含 $\\infty$ 点的圆外域 $|z|>R_{\\max}$。"
+              ],
+              "answer": "A（圆外）。"
             }
           ]
         }
@@ -1679,20 +1467,6 @@
             {
               "id": "KP-12-EX2",
               "originType": "original",
-              "source": "原题 · chap3-1 T6",
-              "question": "[判断题] 序列 $x(n)$ 的 DFT 变换 $X(k)$ 是序列的傅里叶变换 $X(e^{j\\omega})$ 的等间隔采样。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：检查采样前提——题干缺少“在 $[0,2\\pi)$ 一个周期内的 $N$ 点等间隔采样”。",
-                "第 2 步：若在全频轴等间隔采样得到的是周期序列 DFS 而非有限长 DFT，故原命题错。"
-              ],
-              "answer": "错（×）。"
-            }
-          ],
-          "moreExamples": [
-            {
-              "id": "KP-12-M1",
-              "originType": "original",
               "source": "原题 · chap3-1 T1 / 样卷1 一.7 / 样卷2 二.7",
               "question": "[单选题] 下面描述中最适合离散傅立叶变换 DFT 的是（ ）。A. 时域为离散序列，频域也为离散序列　B. 时域为离散有限长序列，频域也为离散有限长序列　C. 时域为离散无限长序列，频域为连续周期信号　D. 时域为离散周期序列，频域也为离散周期序列",
               "diagramSpec": null,
@@ -1700,9 +1474,11 @@
                 "第 1 步：DFT 时频域均为离散有限长（C 是 DTFT，D 是 DFS），选 B。"
               ],
               "answer": "B。"
-            },
+            }
+          ],
+          "moreExamples": [
             {
-              "id": "KP-12-M2",
+              "id": "KP-12-M1",
               "originType": "original",
               "source": "原题 · chap3-1 T3 / 样卷2 二.6",
               "question": "[单选题] 有限长序列 $x(n)$ 的 $N$ 点离散傅立叶变换为 $X(k)$，下面说法正确的一项是（ ）。A. 周期为 $N$　B. 周期为 $2\\pi$　C. 隐含周期 $N$　D. 隐含周期 $2\\pi$",
@@ -1713,7 +1489,7 @@
               "answer": "C（隐含周期 N）。"
             },
             {
-              "id": "KP-12-M3",
+              "id": "KP-12-M2",
               "originType": "original",
               "source": "原题 · chap3-1 T5 / 样卷1 一.9",
               "question": "[单选题] 序列的 Z 变换和 DFT 的关系是（ ）。A. 序列的 N 点 DFT 是 $x(n)$ 在单位圆上的 Z 变换　B. 序列的 N 点 DFT 是 $x(n)$ 的 Z 变换在单位圆上 N 点采样　C. 序列的 N 点 DFT 是 $x(n)$ 的 Z 变换在单位圆上 N 点的等间隔采样　D. 以上都不对",
@@ -1722,17 +1498,6 @@
                 "第 1 步：抓全关键词“单位圆上”+“N 点”+“等间隔采样”，选 C。"
               ],
               "answer": "C。"
-            },
-            {
-              "id": "KP-12-M4",
-              "originType": "original",
-              "source": "原题 · chap3-1 T7",
-              "question": "[判断题] 序列的 DFT 变换是一种线性变换（ ）。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：DFT 为线性加权求和运算，满足可加性与齐次性，是线性变换。"
-              ],
-              "answer": "对（√）。"
             }
           ]
         },
@@ -1803,28 +1568,6 @@
                 "第 1 步：由频域采样定理，不发生时域混叠需满足 $N\\ge M=20$，选 A。"
               ],
               "answer": "A（$N\\ge 20$）。"
-            },
-            {
-              "id": "KP-13-M2",
-              "originType": "original",
-              "source": "原题 · 样卷1 一.6 / 样卷3 一.7",
-              "question": "[单选题] 若序列的长度为 $M$，要能够由频域抽样信号 $X(k)$ 恢复原序列，而不发生时域混叠现象，则频域抽样点数 $N$ 需满足的条件是（ ）。A. $N\\ge M$　B. $N\\le M$　C. $N\\le 2M$　D. $N\\ge 2M$",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：频域等间隔采样相当于时域以 $N$ 为周期延拓，不混叠条件为 $N\\ge M$，选 A。"
-              ],
-              "answer": "A（$N\\ge M$）。"
-            },
-            {
-              "id": "KP-13-M3",
-              "originType": "original",
-              "source": "原题 · 样卷2 一.2",
-              "question": "[填空题] 要使实信号采样后能够不失真还原，采样频率 $f_s$ 与信号最高频率 $f_m$ 关系为______。",
-              "diagramSpec": null,
-              "steps": [
-                "第 1 步：直接填写奈奎斯特采样定理 $f_s\\ge 2f_m$（或 $f_s>2f_m$）。"
-              ],
-              "answer": "$f_s\\ge 2f_m$。"
             }
           ]
         }

@@ -243,12 +243,16 @@
       ? sum.weakList.map(function (w) {
           var kp = DSP.helpers.getKpById(w.kpId);
           var cid = DSP.helpers.getKpChapterId(w.kpId);
+          var bpObj = DSP.helpers.getBigProblemByKpId ? DSP.helpers.getBigProblemByKpId(w.kpId) : null;
+          var practiceLink = bpObj
+            ? '<a class="chip-link" href="#/big-problems?topic=' + esc(bpObj.id) + '">🎯 去练大题专项</a>'
+            : '<a class="chip-link" href="#/quiz?kp=' + esc(w.kpId) + '">✏️ 刷本点小题</a>';
           return (
             '<div class="rescue-item">' +
             '<div><strong>' + esc(w.kpId + (kp ? " " + kp.name : "")) + '</strong> <span class="badge btn-danger mono">失分 -' + w.loss + " 分</span></div>" +
             '<div style="display:flex;gap:6px;flex-wrap:wrap">' +
             '<a class="chip-link" href="#/chapter/' + esc(cid) + "?kp=" + esc(w.kpId) + '">📘 直达考点解法</a>' +
-            '<a class="chip-link" href="#/quiz?kp=' + esc(w.kpId) + '">✏️ 刷本点原题</a>' +
+            practiceLink +
             "</div></div>"
           );
         }).join("")
@@ -356,7 +360,9 @@
         '<div><strong>解析：</strong>' + rt(q.analysis || "") + "</div>" +
         '<div class="quiz-analysis-actions">' +
         '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 考点解法 ' + esc(q.kpId) + "</a>" +
-        '<a class="chip-link" href="#/quiz?kp=' + esc(q.kpId) + '">✏️ 刷本点原题</a>' +
+        (DSP.helpers.getBigProblemByKpId && DSP.helpers.getBigProblemByKpId(q.kpId)
+          ? '<a class="chip-link" href="#/big-problems?topic=' + esc(DSP.helpers.getBigProblemByKpId(q.kpId).id) + '">🎯 去练大题专项</a>'
+          : '<a class="chip-link" href="#/quiz?kp=' + esc(q.kpId) + '">✏️ 刷本点小题</a>') +
         "</div></div>";
     }
 
@@ -412,7 +418,9 @@
         "</div></div>" +
         '<div class="quiz-analysis-actions">' +
         '<a class="chip-link" href="#/chapter/' + esc(chapId) + "?kp=" + esc(q.kpId) + '">📘 直达考点解法 ' + esc(q.kpId) + "</a>" +
-        '<a class="chip-link" href="#/quiz?kp=' + esc(q.kpId) + '">✏️ 刷本点原题</a>' +
+        (DSP.helpers.getBigProblemByKpId && DSP.helpers.getBigProblemByKpId(q.kpId)
+          ? '<a class="chip-link" href="#/big-problems?topic=' + esc(DSP.helpers.getBigProblemByKpId(q.kpId).id) + '">🎯 去练大题专项</a>'
+          : '<a class="chip-link" href="#/quiz?kp=' + esc(q.kpId) + '">✏️ 刷本点小题</a>') +
         "</div></div>";
     }
 

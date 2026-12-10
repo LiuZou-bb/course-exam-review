@@ -75,12 +75,12 @@
     var exHtml = DSP.helpers.renderExampleList(kp.examples, kp.moreExamples, kp.id);
     if (exHtml) parts.push('<div class="kp-block">' + exHtml + "</div>");
 
-    // 卡底唯一跳转按钮
-    parts.push(
-      '<div class="kp-footer kp-footer-end">' +
-      '<a class="btn btn-primary btn-sm" href="#/quiz?kp=' + esc(kp.id) + '">去做本考点原题自测 →</a>' +
-      "</div></article>"
-    );
+    // 卡底唯一跳转按钮：大题考点直达大题专项，小题考点直达原题自测
+    var bpMatch = DSP.helpers.getBigProblemByKpId ? DSP.helpers.getBigProblemByKpId(kp.id) : null;
+    var footerBtn = bpMatch
+      ? '<a class="btn btn-primary btn-sm" href="#/big-problems?topic=' + esc(bpMatch.id) + '">进入大题专项精练 →</a>'
+      : '<a class="btn btn-primary btn-sm" href="#/quiz?kp=' + esc(kp.id) + '">去做本考点原题自测 →</a>';
+    parts.push('<div class="kp-footer kp-footer-end">' + footerBtn + "</div></article>");
 
     return parts.join("");
   }

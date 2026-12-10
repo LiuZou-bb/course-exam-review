@@ -160,14 +160,18 @@
       })
     ).join("");
 
-    // 考点下拉：若选定章节则只列该章考点，否则列全部 24 个考点
+    // 考点下拉：只列当前题库实际有题的客观小题考点（17 个，排除 7 个大题考点避免选出空页）
+    var bankKpSet = {};
+    (bank || []).forEach(function (q) { if (q.kpId) bankKpSet[q.kpId] = true; });
     var kps = [];
     chapters.forEach(function (c) {
       if (st.chapter === "all" || st.chapter === c.id) {
-        (c.kps || []).forEach(function (k) { kps.push(k); });
+        (c.kps || []).forEach(function (k) {
+          if (bankKpSet[k.id]) kps.push(k);
+        });
       }
     });
-    var kpOpts = ['<option value="all">全部考点 (' + kps.length + ")</option>"].concat(
+    var kpOpts = ['<option value="all">全部小题考点 (' + kps.length + ")</option>"].concat(
       kps.map(function (k) {
         return '<option value="' + esc(k.id) + '"' + (st.kp === k.id ? " selected" : "") + ">" + esc(k.id + " " + k.name) + "</option>";
       })
