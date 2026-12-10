@@ -1,0 +1,102 @@
+/* 专项实验室：SVG 仪表画布、余弦脉冲表、大题步骤与仿真模考 */
+.lab-panel {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
+  padding: 15px 16px; margin-bottom: 14px;
+}
+.lab-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 10px 12px;
+  background: var(--bg-subtle); border-radius: 8px; margin-bottom: 12px; font-size: 13.5px;
+}
+.lab-slider-group { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 210px; }
+.lab-slider-group input[type="range"] { flex: 1; accent-color: var(--accent-rf); cursor: pointer; }
+
+.svg-dual { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.svg-box {
+  background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 10px;
+  padding: 10px; overflow: hidden; position: relative;
+}
+.svg-box svg { width: 100%; height: auto; display: block; }
+.svg-caption { font-size: 12.5px; color: var(--text-secondary); margin-top: 6px; text-align: center; }
+
+.readout-bar {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; padding: 10px 12px;
+  border-radius: 8px; background: var(--bg-subtle); font-family: var(--font-mono); font-size: 13px;
+}
+.readout-chip {
+  padding: 4px 9px; border-radius: 6px; background: var(--bg-surface); border: 1px solid var(--border-hairline);
+}
+
+/* 第 7 章四级信号链路节点 */
+.chain-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+.chain-node {
+  padding: 10px 12px; border-radius: 9px; border: 1.5px solid var(--border-hairline);
+  background: var(--bg-surface); cursor: pointer; text-align: left; transition: all .15s;
+}
+.chain-node:hover, .chain-node.active {
+  border-color: var(--accent-cyan); background: var(--accent-cyan-soft);
+}
+
+/* 数据表通用与余弦脉冲查表器 */
+.table-wrap { width: 100%; overflow-x: auto; border: 1px solid var(--border-hairline); border-radius: 10px; background: var(--bg-surface); }
+.data-table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.data-table th, .data-table td {
+  padding: 8px 10px; border-bottom: 1px solid var(--border-hairline); text-align: center; white-space: nowrap;
+}
+.data-table th {
+  position: sticky; top: 0; z-index: 2; background: var(--bg-subtle); font-weight: 700; color: var(--text-primary);
+}
+.data-table tbody tr { cursor: pointer; transition: background .12s; }
+.data-table tbody tr:hover { background: var(--bg-elevated); }
+.data-table tr.row-highlight { background: var(--signal-amber-soft); }
+.data-table tr.row-matched { background: var(--accent-cyan-soft) !important; outline: 2px solid var(--accent-cyan); outline-offset: -2px; }
+.data-table tr.row-typo td:first-child { border-left: 3px solid var(--signal-danger); }
+
+.cosine-scroll { max-height: 540px; overflow: auto; }
+.cosine-lookup-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+.lookup-box { padding: 11px 12px; border-radius: 9px; background: var(--bg-subtle); border: 1px solid var(--border-hairline); }
+.lookup-input {
+  width: 100%; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--border-strong);
+  background: var(--bg-surface); font-family: var(--font-mono); margin-top: 5px;
+}
+
+/* 大题步骤与立方根自检卡片 */
+.step-card {
+  border: 1px solid var(--border-hairline); border-radius: 9px; padding: 10px 13px;
+  margin-bottom: 8px; background: var(--bg-elevated);
+}
+.step-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.cbrt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 10px 0; }
+.cbrt-btn {
+  padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--border-hairline);
+  background: var(--bg-surface); text-align: left; cursor: pointer; font-size: 13px;
+}
+.cbrt-btn:hover { border-color: var(--accent-rf); }
+.cbrt-btn.correct { border-color: var(--signal-ok); background: var(--signal-ok-soft); }
+.cbrt-btn.wrong { border-color: var(--signal-danger); background: var(--signal-danger-soft); }
+
+/* 仿真模考顶部条与答题卡 */
+.exam-sticky-bar {
+  position: sticky; top: calc(var(--topbar-h) + 8px); z-index: 20;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 10px 14px; border-radius: 10px; background: var(--bg-surface);
+  border: 1.5px solid var(--border-strong); box-shadow: var(--shadow-md); margin-bottom: 14px;
+}
+.exam-timer { font-family: var(--font-mono); font-size: 20px; font-weight: 800; color: var(--accent-rf); }
+.exam-timer.urgent { color: var(--signal-danger); }
+.exam-layout { display: grid; grid-template-columns: minmax(0, 1fr) 232px; gap: 16px; align-items: start; }
+.exam-sheet {
+  position: sticky; top: calc(var(--topbar-h) + 78px); background: var(--bg-surface);
+  border: 1px solid var(--border-hairline); border-radius: 10px; padding: 12px;
+}
+.sheet-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin: 6px 0 10px; }
+.sheet-dot {
+  height: 28px; border-radius: 6px; border: 1px solid var(--border-hairline); background: var(--bg-subtle);
+  font-size: 12px; font-family: var(--font-mono); cursor: pointer;
+}
+.sheet-dot.answered { background: var(--accent-rf-soft); border-color: var(--accent-rf); color: var(--accent-rf); font-weight: 700; }
+.sheet-dot.ok { background: var(--signal-ok-soft); border-color: var(--signal-ok); color: var(--signal-ok); }
+.sheet-dot.err { background: var(--signal-danger-soft); border-color: var(--signal-danger); color: var(--signal-danger); }
+.draft-area {
+  width: 100%; min-height: 76px; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--bg-surface); resize: vertical; margin-top: 8px;
+}

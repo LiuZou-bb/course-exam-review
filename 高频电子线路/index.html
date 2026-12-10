@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高频电子线路 · 期末冲刺复习系统</title>
+  <link rel="stylesheet" href="./assets/vendor/katex/katex.min.css" />
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/layout.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/labs.css" />
+  <link rel="stylesheet" href="./assets/css/responsive.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button type="button" id="btn-menu" class="icon-btn mobile-only" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+      <a href="#/overview" class="brand" aria-label="返回考前总览">
+        <span class="brand-badge">RF</span>
+        <span class="brand-title">高频电子线路</span>
+      </a>
+      <span class="discipline-pill" title="闭卷 90 分钟，满分 100 分，严禁携带计算器">🚫 禁计算器 · 90min/100分</span>
+    </div>
+
+    <div class="topbar-center">
+      <button type="button" id="btn-search-open" class="search-trigger" aria-label="打开全站实时搜索">
+        <span aria-hidden="true">🔍</span>
+        <span class="search-placeholder">搜考点、公式、题号 Q-CH4-19、P277、0.253…</span>
+        <kbd class="search-kbd">Ctrl K</kbd>
+      </button>
+    </div>
+
+    <div class="topbar-right">
+      <div id="topbar-progress" class="progress-pill" title="已刷课后测验进度">刷题 0/102</div>
+      <button type="button" id="btn-theme" class="icon-btn" title="切换亮色 / 示波器暗色主题" aria-label="切换主题">
+        <span id="theme-icon" aria-hidden="true">🌙</span>
+      </button>
+      <button type="button" id="btn-backup" class="icon-btn" title="学习进度导出 / 导入 / 题库基线管理" aria-label="备份管理">💾</button>
+    </div>
+  </header>
+
+  <div id="sidebar-backdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="主导航">
+      <nav class="nav-group">
+        <div class="nav-label">期末实战导航</div>
+        <a href="#/overview" class="nav-item" data-nav="overview"><span class="nav-icon">🎯</span><span>考前总览</span></a>
+        <div class="nav-section">
+          <a href="#/chapter/ch1" class="nav-item" data-nav="chapter"><span class="nav-icon">📘</span><span>第 1–8 章精讲</span></a>
+          <div id="sidebar-chapters" class="nav-sublist"></div>
+        </div>
+        <a href="#/quiz" class="nav-item" data-nav="quiz">
+          <span class="nav-icon">✏️</span><span>课后测验刷题库</span>
+          <span id="nav-wrong-badge" class="nav-badge badge-danger hidden">0 错</span>
+        </a>
+        <a href="#/drill" class="nav-item" data-nav="drill"><span class="nav-icon">⚡</span><span>判断与填空特训</span></a>
+        <a href="#/big-problems" class="nav-item" data-nav="big-problems">
+          <span class="nav-icon">🧪</span><span>四大计算实验室</span><span class="nav-badge badge-amber">44分</span>
+        </a>
+        <a href="#/cosine-table" class="nav-item" data-nav="cosine-table"><span class="nav-icon">📊</span><span>余弦脉冲查表器</span></a>
+        <a href="#/mock-exam" class="nav-item" data-nav="mock-exam"><span class="nav-icon">📝</span><span>100 分仿真模考</span></a>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" id="sidebar-quiz-status" class="sidebar-status-btn" title="点击导入本地章节测验 JSON">
+          已载入 92+10 题 · CH6 待接入
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-wrap" role="main">
+      <div id="storage-notice" class="storage-notice hidden" role="status">
+        当前浏览器限制本地存储，已自动切换为内存模式，建议随时通过右上角 💾 导出进度备份。
+      </div>
+      <div id="app-view" class="app-view" tabindex="-1">
+        <div class="loading-state">正在初始化高频电子线路离线复习数据…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- 移动端 5 键固定底栏 -->
+  <nav class="mobile-bottom-nav" aria-label="移动端快捷导航">
+    <a href="#/overview" data-nav="overview"><span>🎯</span><small>总览</small></a>
+    <a href="#/chapter/ch1" data-nav="chapter"><span>📘</span><small>章节</small></a>
+    <a href="#/quiz" data-nav="quiz"><span>✏️</span><small>刷题</small></a>
+    <a href="#/cosine-table" data-nav="cosine-table"><span>📊</span><small>查表</small></a>
+    <a href="#/mock-exam" data-nav="mock-exam"><span>📝</span><small>模考</small></a>
+  </nav>
+
+  <!-- 全局搜索弹层 -->
+  <div id="search-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="全站实时搜索">
+    <div class="modal-backdrop" data-close-modal="search-modal"></div>
+    <div class="modal-dialog search-dialog">
+      <div class="search-input-wrap">
+        <span aria-hidden="true">🔍</span>
+        <input type="text" id="search-input" class="search-input" placeholder="输入关键词 / 题号 / 公式如 P277 / U_BZ / 0.253 / 镜像干扰…" autocomplete="off" />
+        <button type="button" class="icon-btn btn-sm" data-close-modal="search-modal" aria-label="关闭搜索">✕</button>
+      </div>
+      <div id="search-tabs" class="search-tabs"></div>
+      <div id="search-results" class="search-results"></div>
+      <div class="search-footer"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 直达</span><span><kbd>Esc</kbd> 关闭</span></div>
+    </div>
+  </div>
+
+  <!-- 通用媒体放大灯箱（测验原图 + 交互 SVG） -->
+  <div id="media-lightbox" class="modal hidden" role="dialog" aria-modal="true" aria-label="图形放大查看">
+    <div class="modal-backdrop" data-close-modal="media-lightbox"></div>
+    <div class="modal-dialog lightbox-dialog">
+      <div class="modal-header">
+        <h3 id="lightbox-title" class="modal-title">高清查看</h3>
+        <button type="button" class="icon-btn btn-sm" data-close-modal="media-lightbox" aria-label="关闭灯箱">✕</button>
+      </div>
+      <div id="lightbox-body" class="lightbox-body"></div>
+    </div>
+  </div>
+
+  <!-- 进度备份与基线管理弹窗 -->
+  <div id="backup-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="学习进度备份与恢复">
+    <div class="modal-backdrop" data-close-modal="backup-modal"></div>
+    <div class="modal-dialog backup-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">学习进度与题库基线管理</h3>
+        <button type="button" class="icon-btn btn-sm" data-close-modal="backup-modal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div id="backup-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- 本地导入章节测验 JSON 向导弹窗（通道 B） -->
+  <div id="import-quiz-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="本地导入章节测验 JSON">
+    <div class="modal-backdrop" data-close-modal="import-quiz-modal"></div>
+    <div class="modal-dialog backup-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title">📥 导入章节测验 JSON（通道 B 免重构热接入）</h3>
+        <button type="button" class="icon-btn btn-sm" data-close-modal="import-quiz-modal" aria-label="关闭弹窗">✕</button>
+      </div>
+      <div id="import-quiz-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- 本地离线 KaTeX -->
+  <script defer src="./assets/vendor/katex/katex.min.js"></script>
+  <script defer src="./assets/vendor/katex/auto-render.min.js"></script>
+  <!-- 12 份离线数据脚本（window.HF_DATA，零 CORS） -->
+  <script defer src="./data/meta.js"></script>
+  <script defer src="./data/chapters.js"></script>
+  <script defer src="./data/drill_judge_fill.js"></script>
+  <script defer src="./data/big_problems.js"></script>
+  <script defer src="./data/cosine_table.js"></script>
+  <script defer src="./data/mock_exam.js"></script>
+  <script defer src="./data/quiz_ch1_2.js"></script>
+  <script defer src="./data/quiz_ch3.js"></script>
+  <script defer src="./data/quiz_ch4.js"></script>
+  <script defer src="./data/quiz_ch6.js"></script>
+  <script defer src="./data/quiz_ch7.js"></script>
+  <script defer src="./data/quiz_ch8_extra.js"></script>
+  <!-- 核心引擎与 SVG 实验室 -->
+  <script defer src="./assets/js/store.js"></script>
+  <script defer src="./assets/js/utils.js"></script>
+  <script defer src="./assets/js/search.js"></script>
+  <script defer src="./assets/js/svg_ratio_disc.js"></script>
+  <script defer src="./assets/js/svg_rf_charts.js"></script>
+  <!-- 7 大核心视图 -->
+  <script defer src="./assets/js/view_overview.js"></script>
+  <script defer src="./assets/js/view_chapter.js"></script>
+  <script defer src="./assets/js/view_quiz.js"></script>
+  <script defer src="./assets/js/view_drill.js"></script>
+  <script defer src="./assets/js/view_big_problems.js"></script>
+  <script defer src="./assets/js/view_cosine_table.js"></script>
+  <script defer src="./assets/js/view_mock_exam.js"></script>
+  <!-- 路由与应用入口 -->
+  <script defer src="./assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+/* 桌面 -> 平板 -> 移动端响应式适配 */
+@media (max-width: 1120px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .exam-layout { grid-template-columns: 1fr; }
+  .exam-sheet { position: static; order: -1; }
+}
+
+@media (max-width: 960px) {
+  .mobile-only { display: inline-flex; }
+  .discipline-pill { display: none; }
+  .topbar-center { max-width: 240px; }
+  .search-kbd { display: none; }
+
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.2s ease;
+    width: 270px;
+    box-shadow: var(--shadow-md);
+  }
+  .sidebar.open { transform: translateX(0); }
+
+  .main-wrap {
+    margin-left: 0;
+    padding: 16px 14px 80px;
+  }
+
+  .svg-dual, .grid-3, .cosine-lookup-grid, .chain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mobile-bottom-nav {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 56px; z-index: 35;
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    background: var(--bg-surface); border-top: 1px solid var(--border-hairline);
+    box-shadow: 0 -2px 10px rgba(15, 29, 48, 0.08);
+  }
+  .mobile-bottom-nav a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    color: var(--text-secondary); font-size: 11px; text-decoration: none;
+  }
+  .mobile-bottom-nav a.active { color: var(--accent-rf); font-weight: 700; }
+  .toast-container { bottom: 68px; right: 12px; left: 12px; align-items: flex-end; }
+}
+
+@media (max-width: 768px) {
+  .topbar { padding: 0 10px; gap: 8px; }
+  .brand-title { display: none; }
+  .progress-pill { display: none; }
+  .topbar-center { max-width: none; min-width: 0; overflow: hidden; }
+  .search-trigger { min-width: 0; padding: 0 9px; gap: 6px; }
+  .search-placeholder { min-width: 0; font-size: 12.5px; }
+}
+
+@media (max-width: 600px) {
+  html, body { overflow-x: clip; max-width: 100%; }
+  .topbar { padding: 0 8px; gap: 6px; }
+  .topbar-left, .topbar-right { gap: 6px; }
+  .icon-btn { width: 34px; height: 34px; flex-shrink: 0; }
+  .card, .roi-hero, .routine-card, .lab-panel { padding: 13px 12px; max-width: 100%; }
+  .grid-2, .grid-4, .cbrt-grid { grid-template-columns: 1fr; }
+  .badge, .chip { white-space: normal; text-align: left; word-break: break-word; max-width: 100%; }
+  .btn { white-space: normal; text-align: center; }
+  .formula-box, .kc-block, .banner-danger, .banner-info, .banner-amber, .analysis-box {
+    max-width: 100%; overflow-x: auto; word-break: break-word;
+  }
+  .lab-slider-group { min-width: 0; width: 100%; flex-wrap: wrap; }
+  .btn, .opt-btn, .fill-input { min-height: 40px; }
+  .fill-input { width: 100%; }
+  .fill-item { width: 100%; flex-direction: column; align-items: stretch; }
+  .data-table th:first-child,
+  .data-table td:first-child {
+    position: sticky; left: 0; z-index: 1; background: var(--bg-surface);
+    border-right: 1px solid var(--border-hairline);
+  }
+  .data-table th:first-child { z-index: 3; background: var(--bg-subtle); }
+  .modal { padding: 20px 10px; }
+}

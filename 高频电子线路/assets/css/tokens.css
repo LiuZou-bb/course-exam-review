@@ -1,0 +1,99 @@
+/* RF 仪表学术风设计 Token（亮色默认 + 示波器暗色双主题） */
+:root {
+  --bg-canvas: #f4f7fa;
+  --bg-surface: #ffffff;
+  --bg-subtle: #ebf1f7;
+  --bg-elevated: #f8fbff;
+  --text-primary: #0f1d30;
+  --text-secondary: #475a73;
+  --text-muted: #6b7d94;
+  --accent-rf: #0066cc;
+  --accent-rf-soft: rgba(0, 102, 204, 0.1);
+  --accent-cyan: #0891b2;
+  --accent-cyan-soft: rgba(8, 145, 178, 0.12);
+  --signal-amber: #d97706;
+  --signal-amber-soft: rgba(217, 119, 6, 0.12);
+  --signal-danger: #dc2626;
+  --signal-danger-soft: rgba(220, 38, 38, 0.1);
+  --signal-ok: #059669;
+  --signal-ok-soft: rgba(5, 150, 105, 0.12);
+  --border-hairline: #d8e2ee;
+  --border-strong: #b8c9dc;
+  --shadow-sm: 0 1px 3px rgba(15, 29, 48, 0.06);
+  --shadow-md: 0 6px 20px rgba(15, 29, 48, 0.1);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --topbar-h: 56px;
+  --sidebar-w: 248px;
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", "SFMono-Regular", ui-monospace, monospace;
+  --svg-grid: rgba(15, 29, 48, 0.1);
+  --svg-axis: #52657d;
+}
+
+html[data-theme="dark"] {
+  --bg-canvas: #0b1220;
+  --bg-surface: #111b2e;
+  --bg-subtle: #17253d;
+  --bg-elevated: #1b2c47;
+  --text-primary: #e6eef9;
+  --text-secondary: #9bb0cb;
+  --text-muted: #768ca8;
+  --accent-rf: #38bdf8;
+  --accent-rf-soft: rgba(56, 189, 248, 0.15);
+  --accent-cyan: #22d3ee;
+  --accent-cyan-soft: rgba(34, 211, 238, 0.16);
+  --signal-amber: #fbbf24;
+  --signal-amber-soft: rgba(251, 191, 36, 0.16);
+  --signal-danger: #f87171;
+  --signal-danger-soft: rgba(248, 113, 113, 0.16);
+  --signal-ok: #34d399;
+  --signal-ok-soft: rgba(52, 211, 153, 0.16);
+  --border-hairline: #223450;
+  --border-strong: #324a6e;
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.5);
+  --svg-grid: rgba(148, 168, 196, 0.16);
+  --svg-axis: #94a8c4;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 15px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-rf); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, textarea, select { font: inherit; color: inherit; }
+h1, h2, h3, h4 { margin: 0 0 0.5rem; line-height: 1.35; font-weight: 700; }
+p { margin: 0 0 0.65rem; }
+ul, ol { margin: 0.35rem 0 0.7rem; padding-left: 1.3rem; }
+.hidden { display: none !important; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-secondary); }
+.text-danger { color: var(--signal-danger); }
+.text-ok { color: var(--signal-ok); }
+.text-amber { color: var(--signal-amber); }
+
+/* KaTeX 公式防溢出与视觉调优 */
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 6px 2px;
+  margin: 0.5rem 0 !important;
+  max-width: 100%;
+}
+.katex { font-size: 1.04em; }
+
+@keyframes pulseTarget {
+  0% { box-shadow: 0 0 0 0 rgba(8, 145, 178, 0.55); border-color: var(--accent-cyan); }
+  50% { box-shadow: 0 0 0 8px rgba(8, 145, 178, 0); border-color: var(--accent-rf); }
+  100% { box-shadow: 0 0 0 0 rgba(8, 145, 178, 0); }
+}
+.pulse-highlight { animation: pulseTarget 1.5s ease-out 2; }

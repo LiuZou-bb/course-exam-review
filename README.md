@@ -5,6 +5,7 @@
 ## 在线访问地址
 
 - **总导航入口**：`https://LiuZou-bb.github.io/course-exam-review/`
+- **高频电子线路**：`https://LiuZou-bb.github.io/course-exam-review/高频电子线路/`
 - **数字信号处理（DSP）**：`https://LiuZou-bb.github.io/course-exam-review/数字信号处理/`
 - **微机原理与接口技术**：`https://LiuZou-bb.github.io/course-exam-review/微机原理与接口技术/`
 
@@ -14,6 +15,11 @@
 course-exam-review/
 ├── index.html                  # 多课程总导航入口页
 ├── .nojekyll                   # 禁用 Jekyll 处理，原样托管静态资源
+├── 高频电子线路/                # 高频电子线路纯静态离线复习网页（92+10题双乱序/四大题原题与固定套路/余弦查表/比例鉴频SVG/100分禁计算器模考）
+│   ├── index.html
+│   ├── assets/
+│   ├── data/
+│   └── tools/
 ├── 数字信号处理/                # 数字信号处理复习网页 + 整理后的讲义/纯干货考点版/模拟试卷
 │   ├── index.html
 │   ├── assets/
