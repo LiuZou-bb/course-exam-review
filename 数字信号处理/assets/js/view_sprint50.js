@@ -179,25 +179,25 @@
 
   fg["KP-02"] = [
     {
-      label: "线性卷积和与长度公式",
-      latex: "y_l(n)=\\sum_{m=-\\infty}^{\\infty}x_1(m)x_2(n-m),\\quad L_{\\text{线}}=N+M-1",
-      useFor: "求两个有限长序列的线性卷积时，先用长度公式确认结果一共有几个样点，再列表（竖式不进位乘法）或翻褶移位相乘求和算出每个 $y_l(n)$ 并画出火柴杆波形图。",
+      label: "线性卷积：起点相加 + 长度公式（小学竖式算完用它验对错）",
+      latex: "n_{\\text{起}}=n_{1\\text{起}}+n_{2\\text{起}},\\qquad n_{\\text{终}}=n_{1\\text{终}}+n_{2\\text{终}},\\qquad L_{\\text{线}}=N+M-1",
+      useFor: "算线性卷积 $y_l(n)$ 前先用左式定出第 1 个非零数落在哪个 $n$，再用不进位小学乘法竖式算出全部数字，最后用 $N+M-1$ 检查有没有少算一位。",
       symbols: [
-        { sym: "$x_1(n), x_2(n)$", desc: "参与卷积的两个离散序列，长度分别为 $N$ 和 $M$" },
-        { sym: "$m$", desc: "求和哑变量（把 $x_2$ 翻褶成 $x_2(-m)$，再右移 $n$ 位得到 $x_2(n-m)$ 后逐点相乘累加）" },
-        { sym: "$y_l(n)$", desc: "线性卷积输出序列（下标 $l$ 表示 linear 线性卷积）" },
-        { sym: "$L_{\\text{线}} = N+M-1$", desc: "线性卷积结果的总长度，用来快速核对有没有少算或错位" }
+        { sym: "$n_{1\\text{起}}, n_{2\\text{起}}$", desc: "两个序列各自第一个非零数的位置（如 $R_4(n-2)$ 起点为 $2$，$\\{\\underline{2},3,4,5,6\\}$ 起点为 $0$）" },
+        { sym: "$n_{\\text{起}}$", desc: "线性卷积结果的第一个非零数位置，直接等于两个起点相加（如 $2+0=2$）" },
+        { sym: "$N, M$", desc: "两个序列各自的**非零样点个数**（如 $R_4(n-2)$ 长 $4$，$\\{2,3,4,5,6\\}$ 长 $5$）" },
+        { sym: "$L_{\\text{线}}=N+M-1$", desc: "线性卷积结果一共有几个非零数（如 $4+5-1=8$ 个，从 $n=2$ 数到 $n=9$）" }
       ]
     },
     {
-      label: "$L$ 点循环卷积（先线性再混叠折叠法）",
-      latex: "y_c(n)=\\left[\\sum_{r=-\\infty}^{\\infty}y_l(n+rL)\\right]R_L(n)",
-      useFor: "求 $L$ 点循环卷积时，先算线性卷积 $y_l(n)$：若 $L < N+M-1$，把 $n \\ge L$ 的尾部按周期 $L$ 折叠加回头部；若 $L \\ge N+M-1$，主值区间内循环卷积就等于线性卷积。",
+      label: "$L$ 点循环卷积：一刀切折回法（下标减 $L$ 叠回前面相加）",
+      latex: "y_c(n) = y_l(n) + y_l(n+L) + y_l(n+2L) + \\cdots \\quad (0\\le n\\le L-1)",
+      useFor: "不用死背复杂定义式！直接把刚才算好的线性卷积 $y_l(n)$ 在第 $L$ 位切一刀，把所有 $n\\ge L$ 的尾巴依次挪回 $n=0,1,\\dots$ 竖着相加即得 $L$ 点循环卷积 $y_c(n)$。",
       symbols: [
-        { sym: "$y_c(n)$", desc: "$L$ 点循环卷积（圆周卷积）结果序列，仅保留在主值区间 $0\\le n\\le L-1$" },
-        { sym: "$L$", desc: "题目指定的循环卷积点数（有的题目也记作 $N$）" },
-        { sym: "$r$", desc: "周期延拓的整数移位倍数（实操就是把超出 $L-1$ 的样点下标减 $L$ 叠回前面相加）" },
-        { sym: "$R_L(n)$", desc: "长度为 $L$ 的矩形窗序列（$0\\le n\\le L-1$ 时取 $1$，其余全为 $0$），表示只截取主值区间" }
+        { sym: "$y_l(n)$", desc: "已经用小学竖式算好的线性卷积结果" },
+        { sym: "$L$", desc: "题目指定的循环卷积点数（如 6 点、8 点），结果只保留 $n=0\\sim L-1$ 这 $L$ 个位置" },
+        { sym: "$y_l(n+L)$", desc: "超出位置 $L-1$ 的尾巴（例如 $L=8$ 时，$n=8$ 的数折回加到 $n=0$，$n=9$ 折回加到 $n=1$）" },
+        { sym: "$y_c(n)$", desc: "最终求得的 $L$ 点循环卷积序列（下标 $c$ 表示 circular 循环卷积）" }
       ]
     }
   ];
@@ -571,6 +571,7 @@
     if (task.kpId === "KP-14") parts.push(cfg.renderEmbeddedHandCalc());
     if (task.kpId === "KP-19") parts.push(cfg.renderEmbeddedIirTrainer());
     if (task.kpId === "KP-16" && DSP.iirDrawWorkshop) parts.push(DSP.iirDrawWorkshop.render());
+    if (task.kpId === "KP-02" && DSP.convWorkshop) parts.push(DSP.convWorkshop.render());
 
     var mainEx = bp ? (bp.examples || []) : ((kp && kp.examples) || []);
     var moreEx = bp ? (bp.moreExamples || []) : [];
@@ -727,6 +728,9 @@
     cfg.bindEmbeddedIirEvents(container);
     if (DSP.iirDrawWorkshop && DSP.iirDrawWorkshop.bind) {
       DSP.iirDrawWorkshop.bind(container);
+    }
+    if (DSP.convWorkshop && DSP.convWorkshop.bind) {
+      DSP.convWorkshop.bind(container);
     }
 
     // 展开大题学习区时，首次按需渲染区内公式
