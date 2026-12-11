@@ -1313,3 +1313,18 @@ mark.hl {
 }
 
 .ex-step-table { margin-top: 10px; }
+
+.ex-exam-write {
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--bg-surface); border: 1px solid var(--border-default);
+  border-left: 3px solid var(--accent-primary);
+  margin-bottom: 10px;
+}
+.ex-explain-box {
+  padding: 10px 14px; border-radius: 10px;
+  background: var(--bg-subtle); border: 1px dashed var(--border-default);
+  margin-bottom: 10px; font-size: 0.88rem; color: var(--text-secondary);
+}
+.ex-sub-head { font-weight: 700; font-size: 0.88rem; color: var(--text-primary); margin-bottom: 8px; }
+.ex-exam-lines { display: flex; flex-direction: column; gap: 6px; font-size: 0.92rem; line-height: 1.7; }
+.ex-explain-list { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }

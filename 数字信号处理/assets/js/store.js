@@ -429,8 +429,29 @@
     var isAnswerDiagram = !!(ex.diagramSpec && !isQuestionDiagram);
     var qSvgHtml = isAnswerDiagram ? "" : svgHtml;
     var aSvgHtml = isAnswerDiagram ? svgHtml : "";
+    var examWriteHtml = "";
+    if (Array.isArray(ex.examWrite) && ex.examWrite.length) {
+      examWriteHtml =
+        '<div class="ex-exam-write">' +
+        '<div class="ex-sub-head">✍️ 卷面解答过程</div>' +
+        '<div class="ex-exam-lines">' +
+        ex.examWrite.map(function (line) { return '<div class="ex-exam-line">' + renderRichText(line) + "</div>"; }).join("") +
+        "</div></div>";
+    }
+    var notesHtml = "";
+    if (Array.isArray(ex.notes) && ex.notes.length) {
+      notesHtml =
+        '<div class="ex-explain-box">' +
+        '<div class="ex-sub-head">💡 思路讲解</div>' +
+        '<ul class="ex-explain-list">' +
+        ex.notes.map(function (n) { return "<li>" + renderRichText(n) + "</li>"; }).join("") +
+        "</ul></div>";
+    }
+    var solMainHtml = examWriteHtml
+      ? (examWriteHtml + notesHtml)
+      : (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "");
     var solHtml = "";
-    if (stepsHtml || ex.answer || aSvgHtml) {
+    if (solMainHtml || ex.answer || aSvgHtml) {
       solHtml =
         '<div class="example-solution-wrap is-masked" data-ex-solution>' +
         '<div class="ex-sol-bar">' +
@@ -439,7 +460,7 @@
         "</div>" +
         '<div class="ex-mask-cover" data-ex-mask-toggle role="button" tabindex="0">🙈 解答步骤、最终答案与参考图已遮蔽 — 先试着自己做，点击查看解析</div>' +
         '<div class="ex-sol-content">' +
-        (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "") +
+        solMainHtml +
         (ex.answer ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
         aSvgHtml +
         "</div></div>";
