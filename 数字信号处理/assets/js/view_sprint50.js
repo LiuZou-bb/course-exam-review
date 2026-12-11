@@ -204,79 +204,45 @@
 
   fg["KP-06"] = [
     {
-      label: "DTFT 定义（三连求第 1 问）",
-      latex: "X(e^{j\\omega})=\\sum_{n=-\\infty}^{\\infty}x(n)e^{-j\\omega n}",
-      useFor: "求序列的离散时间傅里叶变换（DTFT）时直接套用；将 $x(n)$ 代入后凑成等比数列求和得闭式。",
+      label: "三连求一通百通对照式（会一个等于会三个）",
+      latex: "X(e^{j\\omega})=\\sum x(n)e^{-j\\omega n},\\quad X(z)=\\sum x(n)z^{-n}\\ (\\text{写 ROC}),\\quad X(k)=\\sum_{n=0}^{N-1}x(n)W_N^{kn}\\ (k=0\\dots N-1)",
+      useFor: "算出 DTFT 后，把 $e^{-j\\omega}$ 换成 $z^{-1}$ 就是 Z 变换（有限长 $R_M(n)$ 必补 ROC：$|z|>0$），把 $\\omega$ 换成 $\\frac{2\\pi}{N}k$ 就是 $N$ 点 DFT（必写具体 $k=0,1,\\dots,N-1$）。",
       symbols: [
-        { sym: "$x(n)$", desc: "题目给定的时域离散序列" },
-        { sym: "$\\omega$", desc: "连续数字角频率变量（频谱以 $2\\pi$ 为周期）" },
-        { sym: "$e^{-j\\omega n}$", desc: "DTFT 的复指数变换核（相当于把 Z 变换中的 $z$ 换成 $e^{j\\omega}$）" },
-        { sym: "$X(e^{j\\omega})$", desc: "求得的连续频域表达式" }
+        { sym: "$\\omega$", desc: "连续角频率；换成 $\\frac{2\\pi}{N}k$ 即变成离散下标 $k$" },
+        { sym: "$W_N = e^{-j\\frac{2\\pi}{N}}$", desc: "$N$ 点 DFT 旋转因子，题目给具体 $N$（如 8、10）必须代入" },
+        { sym: "$\\text{ROC}$", desc: "收敛域，仅含非正幂的有限长序列（如 $R_4(n)$）直接写 $|z|>0$" }
       ]
     },
     {
-      label: "Z 变换定义（三连求第 2 问，必写收敛域 ROC）",
-      latex: "X(z)=\\sum_{n=-\\infty}^{\\infty}x(n)z^{-n},\\quad \\text{ROC: }|z|>0\\ (R_M(n))",
-      useFor: "求序列 Z 变换时套用，化简为闭式后必须在末尾写明收敛域 ROC（因果有限长序列通常为 $|z|>0$）。",
+      label: "有限长等比求和 + 提半角化 sin（化简必套）",
+      latex: "\\sum_{n=0}^{L-1} q^n = \\frac{1 - q^L}{1 - q},\\qquad \\frac{1-e^{-jL\\theta}}{1-e^{-j\\theta}}=e^{-j\\frac{L-1}{2}\\theta}\\frac{\\sin(L\\theta/2)}{\\sin(\\theta/2)}",
+      useFor: "遇 $R_L(n)$ 时直接套左式求和，再分子提 $e^{-j\\frac{L}{2}\\theta}$、分母提 $e^{-j\\frac{1}{2}\\theta}$ 约成右式（当 $\\theta=0$ 即 $k=0$ 时分母为 0，直接回原和得 $L$）。",
       symbols: [
-        { sym: "$z$", desc: "复平面变量，$z^{-n}$ 为 Z 变换核" },
-        { sym: "$X(z)$", desc: "序列 $x(n)$ 的双边 Z 变换表达式" },
-        { sym: "$\\text{ROC}$", desc: "收敛域（Region of Convergence），使求和级数收敛的 $|z|$ 取值范围" },
-        { sym: "$R_M(n)$", desc: "长度为 $M$ 的有限长矩形序列（$0\\le n\\le M-1$），非零项有限，通常 $|z|>0$ 收敛" }
-      ]
-    },
-    {
-      label: "$N$ 点 DFT 定义（三连求第 3 问）",
-      latex: "X(k)=\\sum_{n=0}^{N-1}x(n)W_N^{kn},\\quad W_N=e^{-j\\frac{2\\pi}{N}},\\quad k=0,1,\\dots,N-1",
-      useFor: "求 $N$ 点 DFT 时套用；本质上就是把 DTFT 中的 $\\omega$ 替换为离散抽样点 $\\frac{2\\pi}{N}k$（或把 $z^{-1}$ 换为 $W_N^k$）。",
-      symbols: [
-        { sym: "$N$", desc: "DFT 的变换点数（把 $[0, 2\\pi)$ 等分为 $N$ 份）" },
-        { sym: "$k$", desc: "离散频率下标，答题时必须标清范围 $k=0,1,\\dots,N-1$" },
-        { sym: "$W_N = e^{-j\\frac{2\\pi}{N}}$", desc: "旋转因子，$W_N^{kn} = e^{-j\\frac{2\\pi}{N}kn}$ 为 DFT 变换核" },
-        { sym: "$X(k)$", desc: "长度为 $N$ 的离散频谱序列" }
-      ]
-    },
-    {
-      label: "有限长等比数列求和（三连求通用化简工具）",
-      latex: "\\sum_{n=0}^{L-1} q^n = \\frac{1 - q^L}{1 - q}\\quad (q \\neq 1)",
-      useFor: "三连求化简的核心一步：把 $x(n)$ 与变换核合并成 $q^n$ 后直接套此公式（DTFT 令 $q=ae^{-j\\omega}$，ZT 令 $q=az^{-1}$，DFT 令 $q=aW_N^k$）。",
-      symbols: [
-        { sym: "$q$", desc: "等比数列公比（相邻两项之比；当 $q=1$ 时总和直接等于项数 $L$）" },
-        { sym: "$L$", desc: "参与求和的总项数（$n$ 从 $0$ 到 $L-1$ 共 $L$ 项）" }
+        { sym: "$q$", desc: "公比（DTFT 时 $q=e^{-j\\omega}$，ZT 时 $q=z^{-1}$，DFT 时 $q=W_N^k=e^{-j\\frac{2\\pi}{N}k}$）" },
+        { sym: "$L$", desc: "非零项个数（如 $R_4(n)$ 时 $L=4$，$R_6(n)$ 时 $L=6$）" }
       ]
     }
   ];
 
   fg["KP-07"] = [
     {
-      label: "零状态系统函数与输出 Z 变换（第 1、2 步）",
-      latex: "H(z) = \\frac{Y_{zs}(z)}{X(z)} = \\frac{\\sum_{r} b_r z^{-r}}{1 + \\sum_{k} a_k z^{-k}},\\qquad Y_{zs}(z) = H(z)X(z)",
-      useFor: "第 1 步对差分方程两边取 Z 变换（零状态初始条件全为 $0$）写出 $H(z)$；第 2 步乘上输入 $X(z)$ 得到输出 $Y_{zs}(z)$。",
+      label: "零状态输出 $Y_{zs}(z)$ 与部分分式遮盖法",
+      latex: "Y_{zs}(z)=H(z)X(z)=\\frac{A}{1-p_1 z^{-1}}+\\frac{B}{1-p_2 z^{-1}},\\qquad A=(1-p_1 z^{-1})Y_{zs}(z)\\Big|_{z^{-1}=1/p_1}",
+      useFor: "差分方程直接令初始条件全为 0 写出 $H(z)$，乘输入 $X(z)$ 得 $Y_{zs}(z)$，再用右式遮盖法秒算系数 $A, B$。",
       symbols: [
-        { sym: "$H(z)$", desc: "因果 LTI 系统的系统函数" },
-        { sym: "$X(z)$", desc: "题目给定输入序列 $x(n)$ 的 Z 变换" },
-        { sym: "$Y_{zs}(z)$", desc: "系统零状态响应 $y_{zs}(n)$ 的 Z 变换（下标 $zs$ 表示 zero-state 零状态）" },
-        { sym: "$a_k, b_r$", desc: "差分方程中输出延迟项 $y(n-k)$ 与输入延迟项 $x(n-r)$ 的常系数" }
+        { sym: "$Y_{zs}(z)$", desc: "零状态响应的 Z 变换（已降难，初始条件 $y(-1)=y(-2)=0$）" },
+        { sym: "$p_1, p_2$", desc: "分母拆出的两个极点（如 $(1-0.5z^{-1})(1-0.3z^{-1})$ 得 $p_1=0.5, p_2=0.3$）" },
+        { sym: "$A, B$", desc: "部分分式分子系数；算 $A$ 就遮住分母 $(1-p_1 z^{-1})$ 再令 $z^{-1}=1/p_1$ 代入剩余式子" }
       ]
     },
     {
-      label: "常用因果 Z 变换对（第 3、4 步部分分式查表）",
-      latex: "\\frac{1}{1-az^{-1}}\\leftrightarrow a^n u(n),\\quad \\frac{1}{1-z^{-1}}\\leftrightarrow u(n),\\quad 1\\leftrightarrow\\delta(n)",
-      useFor: "把 $Y_{zs}(z)$ 拆成若干个一阶部分分式后，逐项对照这 3 个最常用变换对直接写出时域零状态响应 $y_{zs}(n)$。",
+      label: "3 个必背因果逆 Z 变换（直接查表出答案）",
+      latex: "\\frac{1}{1-az^{-1}}\\leftrightarrow a^n u(n),\\qquad \\frac{1}{1-z^{-1}}\\leftrightarrow u(n),\\qquad 1\\leftrightarrow\\delta(n)",
+      useFor: "算出 $A, B$ 后逐项对照这 3 个式子写出 $y_{zs}(n)$，最后代 $n=0, 1$ 回原差分方程验算两步即稳拿满分。",
       symbols: [
-        { sym: "$a$", desc: "一阶极点常数（例如 $\\frac{1}{1-0.5z^{-1}}$ 对应 $a=0.5$，逆变换为 $0.5^n u(n)$）" },
-        { sym: "$u(n)$", desc: "单位阶跃序列（$n\\ge 0$ 为 $1$，$n<0$ 为 $0$），因果系统答案末尾必乘 $u(n)$" },
-        { sym: "$\\delta(n)$", desc: "单位脉冲序列（仅 $n=0$ 时为 $1$，其余全为 $0$）" }
-      ]
-    },
-    {
-      label: "留数法求逆 Z 变换（备选求逆工具）",
-      latex: "y_{zs}(n)=\\sum_{i}\\operatorname{Res}\\!\\left[Y_{zs}(z)z^{n-1},\\ z_i\\right]u(n)",
-      useFor: "若 $Y_{zs}(z)$ 含重极点或部分分式不好拆，可用留数法计算各极点 $z_i$ 处的留数之和得到 $y_{zs}(n)$。",
-      symbols: [
-        { sym: "$y_{zs}(n)$", desc: "最终求得的时域因果零状态响应序列" },
-        { sym: "$z_i$", desc: "$Y_{zs}(z)z^{n-1}$ 在收敛域内的第 $i$ 个极点" },
-        { sym: "$\\operatorname{Res}[\\cdot,\\ z_i]$", desc: "在极点 $z_i$ 处的留数（单极点即 $\\lim_{z\\to z_i}(z-z_i)Y_{zs}(z)z^{n-1}$）" }
+        { sym: "$a$", desc: "极点常数（例如 $\\frac{2.5}{1-0.5z^{-1}}\\to 2.5(0.5)^n u(n)$）" },
+        { sym: "$u(n)$", desc: "单位阶跃（$n\\ge 0$ 为 1），因果答案末尾必乘 $u(n)$" },
+        { sym: "$\\delta(n)$", desc: "单位脉冲（仅 $n=0$ 为 1），对应常数项 $1$" }
       ]
     }
   ];
@@ -556,7 +522,9 @@
   function renderKpInlineBody(task, kp, bp) {
     if (!kp && !bp) return '<p class="muted">考点数据加载中…</p>';
     var parts = [];
-    if (kp && kp.howToSolve && kp.howToSolve.length) {
+    // 阶段二（KP-02/KP-06/KP-07）去重精简：不重复渲染步骤，直接公式详解 + 全部原题一步步教做
+    var isStage2Direct = task.kpId === "KP-02" || task.kpId === "KP-06" || task.kpId === "KP-07";
+    if (!isStage2Direct && kp && kp.howToSolve && kp.howToSolve.length) {
       parts.push(
         '<div class="sprint-sub-block">' +
         '<div class="kp-block-title">🪜 考场做题步骤</div>' +
@@ -571,7 +539,6 @@
     if (task.kpId === "KP-14") parts.push(cfg.renderEmbeddedHandCalc());
     if (task.kpId === "KP-19") parts.push(cfg.renderEmbeddedIirTrainer());
     if (task.kpId === "KP-16" && DSP.iirDrawWorkshop) parts.push(DSP.iirDrawWorkshop.render());
-    if (task.kpId === "KP-02" && DSP.convWorkshop) parts.push(DSP.convWorkshop.render());
 
     var mainEx = bp ? (bp.examples || []) : ((kp && kp.examples) || []);
     var moreEx = bp ? (bp.moreExamples || []) : [];
@@ -728,9 +695,6 @@
     cfg.bindEmbeddedIirEvents(container);
     if (DSP.iirDrawWorkshop && DSP.iirDrawWorkshop.bind) {
       DSP.iirDrawWorkshop.bind(container);
-    }
-    if (DSP.convWorkshop && DSP.convWorkshop.bind) {
-      DSP.convWorkshop.bind(container);
     }
 
     // 展开大题学习区时，首次按需渲染区内公式
