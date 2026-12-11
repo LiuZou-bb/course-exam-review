@@ -1311,3 +1311,5 @@ mark.hl {
   color: var(--text-primary);
   font-weight: 700;
 }
+
+.ex-step-table { margin-top: 10px; }

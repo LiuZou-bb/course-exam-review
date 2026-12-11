@@ -384,6 +384,7 @@
       return "\uE000CODE" + idx + "\uE001";
     });
     safe = safe.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    safe = safe.replace(/\n/g, "<br>");
     safe = safe.replace(/\uE000CODE(\d+)\uE001/g, function (_, idx) {
       return codeBlocks[Number(idx)];
     });
@@ -399,10 +400,28 @@
     return '<span class="origin-badge ' + (isGen ? "is-generated" : "is-original") + '">' + escapeHtml(text) + "</span>";
   }
 
+  function renderExampleTable(tbl) {
+    if (!tbl || !Array.isArray(tbl.headers) || !Array.isArray(tbl.rows)) return "";
+    var ths = tbl.headers.map(function (h) { return "<th>" + renderRichText(h) + "</th>"; }).join("");
+    var trs = tbl.rows.map(function (row, rIdx) {
+      var cls = rIdx === 0 && tbl.highlightFirstRow ? ' class="conv-sum-row"' : "";
+      var tds = row.map(function (c) { return "<td>" + renderRichText(c) + "</td>"; }).join("");
+      return "<tr" + cls + ">" + tds + "</tr>";
+    }).join("");
+    return (
+      '<div class="ex-step-table">' +
+      (tbl.title ? '<div class="conv-demo-title" style="margin-bottom:6px">' + renderRichText(tbl.title) + "</div>" : "") +
+      '<div class="table-scroll-wrap"><table class="compare-table conv-grid-table">' +
+      "<thead><tr>" + ths + "</tr></thead><tbody>" + trs + "</tbody></table></div></div>"
+    );
+  }
+
   function renderSingleExample(ex, labelText, groupId) {
     var preview = String(ex.question || "").replace(/\s+/g, " ").trim();
+    var tables = Array.isArray(ex.tables) ? ex.tables : [];
     var stepsHtml = (ex.steps || []).map(function (st, i) {
-      return '<li><span class="ex-step-idx">步骤 ' + (i + 1) + "：</span>" + renderRichText(st) + "</li>";
+      var tblHtml = tables.filter(function (t) { return t.afterStep === i + 1; }).map(renderExampleTable).join("");
+      return '<li><span class="ex-step-idx">步骤 ' + (i + 1) + "：</span>" + renderRichText(st) + tblHtml + "</li>";
     }).join("");
     var svgHtml = ex.diagramSpec && DSP.svg ? '<div class="ex-diagram">' + DSP.svg.renderCard(ex.diagramSpec) + "</div>" : "";
     var diagTitle = ex.diagramSpec ? String(ex.diagramSpec.title || "") : "";
