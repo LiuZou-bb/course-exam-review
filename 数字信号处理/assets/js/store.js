@@ -442,26 +442,27 @@
     if (Array.isArray(ex.notes) && ex.notes.length) {
       notesHtml =
         '<div class="ex-explain-box">' +
-        '<div class="ex-sub-head">💡 思路讲解</div>' +
-        '<ul class="ex-explain-list">' +
+        '<div class="ex-sub-head">💡 详细步骤讲解（为什么这么算、每步怎么来的）</div>' +
+        '<ol class="ex-explain-list">' +
         ex.notes.map(function (n) { return "<li>" + renderRichText(n) + "</li>"; }).join("") +
-        "</ul></div>";
+        "</ol></div>";
     }
     var solMainHtml = examWriteHtml
       ? (examWriteHtml + notesHtml)
       : (stepsHtml ? '<ol class="example-steps">' + stepsHtml + "</ol>" : "");
+    var showFinalAns = !examWriteHtml && !!ex.answer;
     var solHtml = "";
-    if (solMainHtml || ex.answer || aSvgHtml) {
+    if (solMainHtml || showFinalAns || aSvgHtml) {
       solHtml =
         '<div class="example-solution-wrap is-masked" data-ex-solution>' +
         '<div class="ex-sol-bar">' +
-        '<span class="ex-sol-title">解答与答案</span>' +
-        '<button type="button" class="btn btn-sm ex-mask-btn" data-ex-mask-toggle>👁 显示答案与步骤</button>' +
+        '<span class="ex-sol-title">解答与讲解</span>' +
+        '<button type="button" class="btn btn-sm ex-mask-btn" data-ex-mask-toggle>👁 显示解答与讲解</button>' +
         "</div>" +
-        '<div class="ex-mask-cover" data-ex-mask-toggle role="button" tabindex="0">🙈 解答步骤、最终答案与参考图已遮蔽 — 先试着自己做，点击查看解析</div>' +
+        '<div class="ex-mask-cover" data-ex-mask-toggle role="button" tabindex="0">🙈 卷面解答过程与详细讲解已遮蔽 — 先试着自己做，点击查看</div>' +
         '<div class="ex-sol-content">' +
         solMainHtml +
-        (ex.answer ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
+        (showFinalAns ? '<div class="example-answer">✓ 最终答案：' + renderRichText(ex.answer) + "</div>" : "") +
         aSvgHtml +
         "</div></div>";
     }
