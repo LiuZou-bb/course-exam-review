@@ -36,54 +36,82 @@
     },
     {
       id: "stage-3",
-      badge: "阶段三 · 30 秒白捡分",
-      title: "从各章（chap）挑出的 9 个最简单送分小题",
+      badge: "阶段三 · 简单送分小题",
+      title: "从各章（chap）挑出的 9 个最简单小题",
       meta: "每题 2 分 · 共 18 分",
       tasks: [
         {
           id: "S3-KP10", kind: "easy_kp", kpId: "KP-10", chap: "Chap-2", examType: "填空题", points: 2,
           title: "由 $H(z)$ 写出系统频率特性 $H(e^{j\\omega})$",
-          oneLiner: "5 秒纯抄写：把 $H(z)$ 里所有 $z^{-k}$ 全部替换成 $e^{-jk\\omega}$（$z^{-1}\\to e^{-j\\omega}$、$z^{-2}\\to e^{-j2\\omega}$），保持分式原样即满分！"
+          pointsList: [
+            "频率特性 $H(e^{j\\omega})$ 是系统函数 $H(z)$ 在单位圆 $|z|=1$ 上的取值。",
+            "当 $H(z)$ 的收敛域包含单位圆（如因果稳定系统）时，直接令 $z=e^{j\\omega}$（即 $z^{-k}\\to e^{-jk\\omega}$）即得 $H(e^{j\\omega})$。"
+          ]
         },
         {
           id: "S3-KP09", kind: "easy_kp", kpId: "KP-09", chap: "Chap-2", examType: "填空题", points: 2,
           title: "由差分方程直接写出系统函数 $H(z)$",
-          oneLiner: "10 秒抄系数：先把所有 $y$ 移到等号左边并**变号**，$x$ 留在右边；**分子抄 $x$ 系数、分母抄 $y$ 系数**，延时几拍乘 $z^{-k}$！"
+          pointsList: [
+            "系统函数定义为 $H(z)=\\dfrac{Y(z)}{X(z)}$。",
+            "将所有 $y(n-k)$ 项移至等号左侧（移项变号）、$x(n-r)$ 项留在右侧后，分子为 $x$ 项系数多项式，分母为 $y$ 项系数多项式，延时 $k$ 拍对应 $z^{-k}$。"
+          ]
         },
         {
           id: "S3-KP17", kind: "easy_kp", kpId: "KP-17", chap: "Chap-5", examType: "填空题", points: 2,
           title: "由 FIR 直接型框图写单位脉冲响应 $h(n)$",
-          oneLiner: "10 秒看图抄数：从左到右把每条向下支路的增益数字抄进 $h(n)=\\{\\dots\\}$；画线没写数默认 $1$，没画支路必须补 $0$！"
+          pointsList: [
+            "FIR 直接型系统函数 $H(z)=\\sum_{k=0}^{N-1}h(k)z^{-k}$，从输入端起第 $k$ 级延时后向下引出的支路增益即为 $h(k)$。",
+            "画有支路但未标数值时默认增益为 $1$，无向下支路的延时节点对应 $h(k)=0$；集合写法中在 $h(0)$ 下加下划线。"
+          ]
         },
         {
           id: "S3-KP05", kind: "easy_kp", kpId: "KP-05", chap: "Chap-1", examType: "填空题", points: 2,
           title: "利用 $\\delta(n-n_0)$ 卷积性质求零状态响应",
-          oneLiner: "10 秒直接代换：见到 $x(n)*\\delta(n-n_0)$ 不用画图，直接把式子里每一处 $n$（包括 $u(n)$ 里的 $n$）全换成 $n-n_0$！"
+          pointsList: [
+            "离散 LTI 系统的零状态响应为 $y(n)=x(n)*h(n)=\\sum_{m=-\\infty}^{\\infty}x(m)h(n-m)$。",
+            "单位脉冲卷积性质：$x(n)*\\delta(n)=x(n)$，$x(n)*\\delta(n-n_0)=x(n-n_0)$（表达式中所有 $n$ 含 $u(n)$ 同步替换为 $n-n_0$）；级联等效 $h_1*h_2$，并联等效 $h_1+h_2$。"
+          ]
         },
         {
           id: "S3-KP04", kind: "easy_kp", kpId: "KP-04", chap: "Chap-1", examType: "判断题", points: 2,
           title: "序列周期性的判断（`chap1-1`）",
-          oneLiner: "15 秒看 $\\pi$ 秒杀：看 $n$ 前系数 $\\omega_0$——**不含 $\\pi$ 直接判非周期**；含 $\\pi$ 算 $\\frac{2\\pi}{\\omega_0}$ 化最简分数取分子即为周期！"
+          pointsList: [
+            "序列 $\\cos(\\omega_0 n)$、$\\sin(\\omega_0 n)$、$e^{j\\omega_0 n}$ 为周期序列的充要条件是 $\\dfrac{\\omega_0}{2\\pi}=\\dfrac{k}{N}$ 为有理数（即 $\\omega_0$ 须为 $\\pi$ 的有理数倍）。",
+            "将 $\\dfrac{2\\pi}{\\omega_0}$ 化为最简分数 $\\dfrac{N}{k}$ 时，分子 $N$ 为最小正周期；若 $\\omega_0$ 不含 $\\pi$ 则为非周期序列。"
+          ]
         },
         {
           id: "S3-KP11", kind: "easy_kp", kpId: "KP-11", chap: "Chap-2", examType: "判断题", points: 2,
           title: "系统 $H(z)$ 因果性与稳定性条件（`chap2-5`）",
-          oneLiner: "3 句铁律：**因果 = ROC 在圆外**；**稳定 = ROC 包含单位圆**；**因果且稳定 = 全部极点在单位圆内（零点在哪不管）**！"
+          pointsList: [
+            "**因果性充要条件**：时域 $h(n)=0\\ (n<0)$；Z 域 $H(z)$ 的收敛域为包含 $\\infty$ 的**圆外域** $|z|>R_{\\max}$。",
+            "**稳定性充要条件**：时域绝对可和 $\\sum_{n=-\\infty}^{\\infty}|h(n)|<\\infty$；Z 域 $H(z)$ 的收敛域**包含单位圆** $|z|=1$。",
+            "**因果且稳定充要条件**：$H(z)$ 的**全部极点严格位于单位圆内**（$|p_i|<1$），与零点位置无关。"
+          ]
         },
         {
           id: "S3-KP12", kind: "easy_kp", kpId: "KP-12", chap: "Chap-3", examType: "选择题", points: 2,
           title: "DFT 变换的特点（`chap3-1`）",
-          oneLiner: "3 个避坑点：时域频域全是**离散有限长**；只有**隐含周期 $N$**（说“周期为 $N$”必错）；须在单位圆 / $[0,2\\pi)$ 上 **$N$ 点等间隔采样**！"
+          pointsList: [
+            "DFT 是**时域离散有限长 $\\leftrightarrow$ 频域离散有限长**的线性变换，仅具有**隐含周期 $N$**（本身不是周期为 $N$ 的周期序列）。",
+            "$N$ 点 DFT 是 DTFT 在 $[0,2\\pi)$ 一个周期内的 $N$ 点等间隔采样，也是 Z 变换在单位圆 $|z|=1$ 上的 $N$ 点等间隔采样。"
+          ]
         },
         {
           id: "S3-KP23", kind: "easy_kp", kpId: "KP-23", chap: "Chap-7", examType: "选择题", points: 2,
           title: "窗函数设计法的特点（`chap7-2`）",
-          oneLiner: "3 句秒选：窗函数法是**时域法**；增大阶数 $N$ 只让**过渡带变窄**（不减小波纹）；吉布斯效应本质是**窗谱存在旁瓣**！"
+          pointsList: [
+            "窗函数法属于**时域设计法**，本质是用窗函数 $w(n)$ 对理想冲激响应 $h_d(n)$ 加窗截断。",
+            "增大窗长（阶数）$N$ 仅使主瓣变窄、**过渡带变窄**，不会减小由窗型决定的通/阻带波纹；产生吉布斯效应的本质原因是**窗函数频谱存在旁瓣**。"
+          ]
         },
         {
           id: "S3-KP24", kind: "easy_kp", kpId: "KP-24", chap: "Chap-7", examType: "选择题", points: 2,
           title: "FIR 滤波器与 IIR 滤波器的比较（`chap7-2`）",
-          oneLiner: "2 个反向坑：同指标 **FIR 阶数远高于 IIR**；FIR 严格线性相位+恒稳定；IIR 借模拟原型低阶高效、对计算工具要求低！"
+          pointsList: [
+            "相同幅频指标下，**FIR 滤波器的阶数远高于 IIR 滤波器**。",
+            "FIR 可实现严格线性相位、无反馈极点故**总是稳定**，适合复杂幅频特性；IIR 可借模拟原型设计，适合片段常数选频且对计算工具要求较低。"
+          ]
         }
       ]
     },
@@ -674,15 +702,6 @@
   function renderEasyKpInlineBody(task, kp) {
     if (!kp) return '<p class="muted">考点数据加载中…</p>';
     var parts = [];
-    if (kp.howToSolve && kp.howToSolve.length) {
-      parts.push(
-        '<div class="sprint-sub-block">' +
-        '<div class="kp-block-title">🪜 考场秒杀步骤</div>' +
-        '<ol class="sprint-steps-list">' +
-        kp.howToSolve.map(function (st) { return "<li>" + rt(st) + "</li>"; }).join("") +
-        "</ol></div>"
-      );
-    }
     var formulaHtml = renderFormulaGuides(task.kpId, kp);
     if (formulaHtml) parts.push(formulaHtml);
 
@@ -702,6 +721,12 @@
     var totalExCount = kp
       ? (kp.examples || []).length + (kp.moreExamples || []).length
       : 0;
+    var ptsList = Array.isArray(task.pointsList) ? task.pointsList : [];
+    var ptsHtml = ptsList.length
+      ? '<ul class="rule-list" style="margin:6px 0 0">' +
+        ptsList.map(function (p) { return "<li>" + rt(p) + "</li>"; }).join("") +
+        "</ul>"
+      : "";
     return (
       '<article class="sprint-card' + (done ? " is-done" : "") + '" data-sprint-card="' + esc(task.id) + '">' +
       '<div class="sprint-card-head">' +
@@ -719,11 +744,11 @@
       "<span>" + (done ? "✓ 已吃透 (+" + task.points + "分)" : "我已吃透 (+" + task.points + "分)") + "</span>" +
       "</label></div>" +
       '<div class="recognize-box is-compact">' +
-      '<div class="recognize-title">⚡ 一句话秒杀口诀</div>' +
-      '<div class="recognize-prompt"><div class="recognize-text">' + rt(task.oneLiner || "") + "</div></div>" +
+      '<div class="recognize-title">📌 核心知识点</div>' +
+      ptsHtml +
       "</div>" +
       '<details class="sprint-inline-study" data-sprint-inline="' + esc(task.id) + '">' +
-      "<summary>📖 展开：秒杀步骤 + 全部 " + totalExCount + " 道原题（答案默认遮蔽）</summary>" +
+      "<summary>📖 展开：核心公式 + 全部 " + totalExCount + " 道原题（答案默认遮蔽）</summary>" +
       '<div class="sprint-inline-body">' + renderEasyKpInlineBody(task, kp) + "</div>" +
       "</details></article>"
     );
