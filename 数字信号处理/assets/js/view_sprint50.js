@@ -204,22 +204,35 @@
 
   fg["KP-06"] = [
     {
-      label: "三连求一通百通对照式（会一个等于会三个）",
-      latex: "X(e^{j\\omega})=\\sum x(n)e^{-j\\omega n},\\quad X(z)=\\sum x(n)z^{-n}\\ (\\text{写 ROC}),\\quad X(k)=\\sum_{n=0}^{N-1}x(n)W_N^{kn}\\ (k=0\\dots N-1)",
-      useFor: "算出 DTFT 后，把 $e^{-j\\omega}$ 换成 $z^{-1}$ 就是 Z 变换（有限长 $R_M(n)$ 必补 ROC：$|z|>0$），把 $\\omega$ 换成 $\\frac{2\\pi}{N}k$ 就是 $N$ 点 DFT（必写具体 $k=0,1,\\dots,N-1$）。",
+      label: "第 1 步 · 三大变换定义式（会算 1 个，另外 2 个 5 秒换元秒出）",
+      latex: "X(e^{j\\omega})=\\sum_{n=-\\infty}^{\\infty}x(n)e^{-j\\omega n},\\quad X(z)=\\sum_{n=-\\infty}^{\\infty}x(n)z^{-n},\\quad X(k)=\\sum_{n=0}^{N-1}x(n)W_N^{kn}",
+      useFor: "同题三连求的核心捷径：先算出 DTFT $X(e^{j\\omega})$，然后把 $e^{-j\\omega}$ 换成 $z^{-1}$ 直接得 **Z 变换**（必补 ROC），再把 $\\omega$ 换成 $\\frac{2\\pi}{N}k$ 直接得 **$N$ 点 DFT**（必代具体数字 $N$ 并写 $k=0,1,\\dots,N-1$）。",
       symbols: [
-        { sym: "$\\omega$", desc: "连续角频率；换成 $\\frac{2\\pi}{N}k$ 即变成离散下标 $k$" },
-        { sym: "$W_N = e^{-j\\frac{2\\pi}{N}}$", desc: "$N$ 点 DFT 旋转因子，题目给具体 $N$（如 8、10）必须代入" },
-        { sym: "$\\text{ROC}$", desc: "收敛域，仅含非正幂的有限长序列（如 $R_4(n)$）直接写 $|z|>0$" }
+        { sym: "$\\omega$", desc: "DTFT 的连续数字角频率；换成 $\\frac{2\\pi}{N}k$ 即变成 $N$ 点 DFT（频域等间隔采样）" },
+        { sym: "$z^{-1}$", desc: "Z 变换算子；把 DTFT 中的 $e^{-j\\omega}$ 换成 $z^{-1}$ 即得 $X(z)$" },
+        { sym: "$W_N = e^{-j\\frac{2\\pi}{N}}$", desc: "$N$ 点 DFT 旋转因子（如 $N=8$ 时 $W_8=e^{-j\\frac{\\pi}{4}}$，$N=10$ 时 $W_{10}=e^{-j\\frac{\\pi}{5}}$），试卷给什么 $N$ 就代什么数" }
       ]
     },
     {
-      label: "有限长等比求和 + 提半角化 sin（化简必套）",
-      latex: "\\sum_{n=0}^{L-1} q^n = \\frac{1 - q^L}{1 - q},\\qquad \\frac{1-e^{-jL\\theta}}{1-e^{-j\\theta}}=e^{-j\\frac{L-1}{2}\\theta}\\frac{\\sin(L\\theta/2)}{\\sin(\\theta/2)}",
-      useFor: "遇 $R_L(n)$ 时直接套左式求和，再分子提 $e^{-j\\frac{L}{2}\\theta}$、分母提 $e^{-j\\frac{1}{2}\\theta}$ 约成右式（当 $\\theta=0$ 即 $k=0$ 时分母为 0，直接回原和得 $L$）。",
+      label: "第 2 步 · 考场唯二求和武器（停在指数分式即满分，不强制化 $\\sin$！）",
+      latex: "\\sum_{n=0}^{L-1} q^n = \\frac{1 - q^L}{1 - q}\\quad (\\text{有限长 }L\\text{ 项}),\\qquad \\sum_{n=0}^{\\infty} q^n = \\frac{1}{1 - q}\\quad (|q|<1\\text{ 无穷项})",
+      useFor: "核实老师录音原话：**不要求硬凑 $\\sin/\\sin$**，用等比求和停在指数分式（如 $\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}$）并顺手补一句分母为 $0$ 时的值即可稳拿满分，避免硬凑半角算错指数反扣分！若遇单个冲激 $\\delta(n-n_0)$，不用求和，直接把 $n=n_0$ 代进核函数筛出这一项。",
       symbols: [
-        { sym: "$q$", desc: "公比（DTFT 时 $q=e^{-j\\omega}$，ZT 时 $q=z^{-1}$，DFT 时 $q=W_N^k=e^{-j\\frac{2\\pi}{N}k}$）" },
-        { sym: "$L$", desc: "非零项个数（如 $R_4(n)$ 时 $L=4$，$R_6(n)$ 时 $L=6$）" }
+        { sym: "$q$", desc: "等比公比：对 $R_L(n)$，DTFT 取 $q=e^{-j\\omega}$、ZT 取 $q=z^{-1}$、DFT 取 $q=W_N^k=e^{-j\\frac{2\\pi}{N}k}$；对 $a^n u(n)$，取 $q=ae^{-j\\omega}$" },
+        { sym: "$L$", desc: "非零项总个数（如 $R_4(n)$ 为 $n=0\\sim 3$ 共 $L=4$ 项；$R_6(n)$ 共 $L=6$ 项）" },
+        { sym: "首项与特值", desc: "若序列从 $n_0$ 起（如 $R_4(n-2)$），分子多乘首项 $q^{n_0}$；当分母 $1-q=0$（即 $\\omega=2m\\pi$ 或 $k=0$）时回原和直接写 $L$" }
+      ]
+    },
+    {
+      label: "第 3 步 · 老师反复强调的 2 个必保分尾巴（ROC 速查 + DFT 具体 $k$ 范围）",
+      latex: "\\text{ROC: }|z|>0\\ (R_M(n)\\text{ 或 }\\delta(n-n_0)),\\quad |z|>|a|\\ (a^n u(n)),\\qquad k=0,1,\\dots,N-1",
+      useFor: "录音反复点名**最容易白丢分的两处**：写完 $X(z)$ 必须紧跟收敛域 ROC；写完 $X(k)$ 必须把具体数字 $N$ 代入并写出 $k=0,1,\\dots,N-1$（绝不能留字母 $N$）。",
+      symbols: [
+        { sym: "仅 $n=0$ 项", desc: "如 $\\delta(n)\\leftrightarrow 1$，无正幂也无负幂，ROC 为**全 $z$ 平面**" },
+        { sym: "有限长 $n\\ge 0$ 项", desc: "如 $R_M(n),\\ R_M(n-n_0),\\ \\delta(n-3),\\ a^n R_M(n)$（只含负幂 $z^{-n}$），只在 $z=0$ 发散，ROC 写 **$|z|>0$**" },
+        { sym: "有限长双边项", desc: "同时含 $n<0$（正幂 $z^k$）与 $n>0$（负幂 $z^{-k}$）时，在 $0$ 和 $\\infty$ 均发散，ROC 写 **$0<|z|<\\infty$**" },
+        { sym: "无限长 $a^n u(n)$", desc: "需要 $|az^{-1}|<1$ 才收敛，故 ROC 写 **$|z|>|a|$**" },
+        { sym: "具体 $k$ 范围", desc: "如 8 点 DFT 必须写 $k=0,1,\\dots,7$，10 点写 $k=0,1,\\dots,9$，16 点写 $k=0,1,\\dots,15$" }
       ]
     }
   ];

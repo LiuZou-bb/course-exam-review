@@ -1035,9 +1035,9 @@
           "examType": "大题（计算）",
           "scoreHint": "8~10 分大题",
           "howToSolve": [
-            "第 1 步（先算 $X(z)$ 并标 ROC）：用定义展开或等比求和 $\\sum_{n=0}^{M-1}r^n=\\frac{1-r^M}{1-r}$ 算出 $X(z)$，**紧跟写明收敛域 ROC**（有限长因果序列如 $R_M(n)$ 为 $|z|>0$）。",
-            "第 2 步（秒出 DTFT）：在 ROC 包含单位圆前提下，把 $X(z)$ 中的 $z$ 直接换成 $e^{j\\omega}$ 即得 $X(e^{j\\omega})$。",
-            "第 3 步（秒出 $N$ 点 DFT）：把 $X(e^{j\\omega})$ 中的 $\\omega$ 换成 $\\frac{2\\pi}{N}k$，**代入试卷具体数字 $N$** 化简，并在式子后**写明具体 $k$ 范围**（如 $k=0,1,\\dots,7$）及 $k=0$ 处的极限值。"
+            "第 1 步（先算 DTFT，停在等比求和指数分式即可）：写出非零项求和，遇 $R_M(n)$ 套 $\\frac{1-q^M}{1-q}$ 得 $\\frac{1-e^{-jM\\omega}}{1-e^{-j\\omega}}$（不强制化 $\\sin$，补写 $\\omega=2m\\pi$ 时为 $M$）。",
+            "第 2 步（5 秒换元出 Z 变换 + 必写 ROC）：把 $e^{-j\\omega}$ 换成 $z^{-1}$ 即得 $X(z)$，**紧跟写明收敛域 ROC**（有限长 $n\\ge 0$ 写 $|z|>0$，无限长 $a^n u(n)$ 写 $|z|>|a|$）。",
+            "第 3 步（5 秒换元出 $N$ 点 DFT）：把 $\\omega$ 换成 $\\frac{2\\pi}{N}k$，**代入试卷具体数字 $N$** 约分，并在式子后**写明具体 $k$ 范围**（如 $k=0,1,\\dots,7$）及 $k=0$ 处的特值。"
           ],
           "formulas": [
             {
@@ -1148,27 +1148,48 @@
             {
               "id": "KP-06-EX1",
               "originType": "original",
-              "source": "原题 · 样卷3 六",
+              "source": "原题 · 样卷3 六（核心母题三连求）",
               "question": "已知序列 $x(n)=R_4(n)$，求序列的 DTFT 变换 $X(e^{j\\omega})$、Z 变换 $X(z)$ 以及 8 点的 DFT 变换 $X(k)$。",
               "diagramSpec": null,
               "steps": [
-                "(1) DTFT：$X(e^{j\\omega})=\\sum_{n=0}^{3}e^{-j\\omega n}=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}=e^{-j\\frac{3}{2}\\omega}\\frac{\\sin(2\\omega)}{\\sin(\\omega/2)}$（$\\omega=2m\\pi$ 时为 $4$）。",
-                "(2) Z 变换：$X(z)=\\sum_{n=0}^{3}z^{-n}=\\frac{1-z^{-4}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}$，收敛域 ROC：$|z|>0$。",
-                "(3) 8 点 DFT（代入 $N=8$）：$X(k)=\\sum_{n=0}^{3}W_8^{kn}=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}$，$k=0,1,\\dots,7$（$X(0)=4$）。"
+                "(1) DTFT：$R_4(n)$ 仅在 $n=0,1,2,3$ 为 $1$，套 4 项等比求和得 $X(e^{j\\omega})=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}$（$\\omega=2m\\pi$ 时为 $4$）。",
+                "(2) Z 变换：把 $e^{-j\\omega}$ 换成 $z^{-1}$ 得 $X(z)=\\frac{1-z^{-4}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}$，必写收敛域 ROC：$|z|>0$。",
+                "(3) 8 点 DFT：把 $\\omega$ 换成 $\\frac{2\\pi}{8}k=\\frac{\\pi}{4}k$ 得 $X(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}$，必写 $k=0,1,\\dots,7$（$k=0$ 时为 $4$）。"
               ],
-              "answer": "$X(e^{j\\omega})=e^{-j\\frac{3}{2}\\omega}\\frac{\\sin(2\\omega)}{\\sin(\\omega/2)}$；$X(z)=\\frac{1-z^{-4}}{1-z^{-1}}\\ (|z|>0)$；$X(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (k=0,1,\\dots,7)$。"
+              "answer": "$X(e^{j\\omega})=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}$；$X(z)=\\frac{1-z^{-4}}{1-z^{-1}}\\ (|z|>0)$；$X(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}\\ (k=0,1,\\dots,7)$。",
+              "examWrite": [
+                "**解：** 序列 $x(n)=R_4(n)$ 仅在 $n=0,1,2,3$ 处为 $1$，其余为 $0$。",
+                "**(1) DTFT：**\n$$X(e^{j\\omega})=\\sum_{n=0}^{3}e^{-j\\omega n}=\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}$$（当 $\\omega=2m\\pi,\\ m\\in\\mathbb{Z}$ 时，$X(e^{j\\omega})=4$）",
+                "**(2) Z 变换：**\n$$X(z)=\\sum_{n=0}^{3}z^{-n}=1+z^{-1}+z^{-2}+z^{-3}=\\frac{1-z^{-4}}{1-z^{-1}},\\qquad \\text{ROC: }|z|>0$$",
+                "**(3) 8 点 DFT（$N=8,\\ W_8=e^{-j\\frac{2\\pi}{8}}=e^{-j\\frac{\\pi}{4}}$）：**\n$$X(k)=\\sum_{n=0}^{3}W_8^{kn}=\\sum_{n=0}^{3}e^{-j\\frac{\\pi}{4}kn}=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}},\\qquad k=0,1,\\dots,7$$（当 $k=0$ 时，$X(0)=4$）"
+              ],
+              "notes": [
+                "**第 (1) 问 DTFT：求和上下限为什么是 $0$ 到 $3$？分式怎么套出来的？**\n• $R_4(n)$ 是长度 $4$ 的矩形序列，只在 $n=0,1,2,3$ 这 4 个点等于 $1$，其他所有 $n$ 全是 $0$；\n• 代进 DTFT 定义 $\\sum_{n=-\\infty}^{\\infty}x(n)e^{-j\\omega n}$，只剩 4 项：$1+e^{-j\\omega}+e^{-j2\\omega}+e^{-j3\\omega}$；\n• 这是首项 $1$、公比 $q=e^{-j\\omega}$、共 $4$ 项的等比数列，套高中求和公式 $\\frac{1-q^4}{1-q}$ 立刻得 $\\frac{1-e^{-j4\\omega}}{1-e^{-j\\omega}}$；\n• **补写特值**：当 $\\omega=2m\\pi$（如 $\\omega=0$）时分母 $1-e^0=0$ 没意义，直接回原和 $1+1+1+1=4$，括号里顺手补一句最保险！\n• *（不必强行化 $\\sin$：老师录音明确不要求整理成 $e^{-j\\frac{3}{2}\\omega}\\frac{\\sin(2\\omega)}{\\sin(\\omega/2)}$，写到上面指数分式即满分，避免硬凑半角算错指数反扣分。）*",
+                "**第 (2) 问 Z 变换：怎么 3 秒抄完？为什么 ROC 必须是 $|z|>0$？**\n• 直接把第 (1) 问里的 $e^{-j\\omega}$ 全部换成 $z^{-1}$，立刻得到 $X(z)=\\frac{1-z^{-4}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}$；\n• **ROC 判法**：展开式写成 $1+\\frac{1}{z}+\\frac{1}{z^2}+\\frac{1}{z^3}$，一共只有 4 项，分母只在 $z=0$ 处为 $0$ 发散；而在 $z=\\infty$ 处 $\\frac{1}{\\infty}=0$ 收敛为 $1$，所以收敛域包含 $\\infty$ 但不含 $0$，**必须写 `ROC: |z|>0`**（漏写必扣分！）。",
+                "**第 (3) 问 8 点 DFT：怎么 5 秒换元秒出？哪两个地方最容易扣分？**\n• 8 点 DFT 就是把第 (1) 问的 $\\omega$ 换成 $\\frac{2\\pi}{8}k=\\frac{\\pi}{4}k$：分子指数 $-j4\\omega=-j4\\cdot\\frac{\\pi}{4}k=-j\\pi k$，分母指数 $-j\\omega=-j\\frac{\\pi}{4}k$，立刻得 $\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}$；\n• **两个必保分点**：① $N=8$ 必须代入具体数字（不能写字母 $N$）；② 末尾必须写明具体下标 **$k=0,1,\\dots,7$**（$k=0$ 时分母为 $0$，回原和写 $X(0)=4$）。"
+              ]
             },
             {
               "id": "KP-06-EX2",
               "originType": "original",
-              "source": "原题 · week7-1",
+              "source": "原题 · week7-1（PPT 点名原题）",
               "question": "(1) 求序列 $R_6(n)$ 的 10 点 DFT $X(k)$；(2) 求序列 $\\delta(n-2)$ 的 8 点 DFT $X(k)$。",
               "diagramSpec": null,
               "steps": [
-                "(1) 代入 $N=10$：$X(k)=\\sum_{n=0}^{5}W_{10}^{kn}=\\frac{1-e^{-j\\frac{6\\pi}{5}k}}{1-e^{-j\\frac{\\pi}{5}k}}=e^{-j\\frac{\\pi}{2}k}\\frac{\\sin(\\frac{3\\pi}{5}k)}{\\sin(\\frac{\\pi}{10}k)}$，$k=0,1,\\dots,9$（$X(0)=6$）。",
-                "(2) 代入 $N=8$ 并利用 $\\delta$ 筛选性：$X(k)=\\sum_{n=0}^{7}\\delta(n-2)W_8^{kn}=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}=(-j)^k$，$k=0,1,\\dots,7$。"
+                "(1) 代入 $N=10$（$W_{10}=e^{-j\\frac{\\pi}{5}}$），6 项等比求和得 $X_1(k)=\\frac{1-e^{-j\\frac{6\\pi}{5}k}}{1-e^{-j\\frac{\\pi}{5}k}}$，$k=0,1,\\dots,9$（$k=0$ 时为 $6$）。",
+                "(2) 代入 $N=8$ 并用 $\\delta(n-2)$ 筛选性只留 $n=2$ 一项：$X_2(k)=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}=(-j)^k$，$k=0,1,\\dots,7$。"
               ],
-              "answer": "(1) $X(k)=e^{-j\\frac{\\pi}{2}k}\\frac{\\sin(\\frac{3\\pi}{5}k)}{\\sin(\\frac{\\pi}{10}k)}\\ (k=0,\\dots,9)$；(2) $X(k)=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}\\ (k=0,\\dots,7)$。"
+              "answer": "(1) $X_1(k)=\\frac{1-e^{-j\\frac{6\\pi}{5}k}}{1-e^{-j\\frac{\\pi}{5}k}}\\ (k=0,\\dots,9,\\ X_1(0)=6)$；(2) $X_2(k)=e^{-j\\frac{\\pi}{2}k}=(-j)^k\\ (k=0,\\dots,7)$。",
+              "examWrite": [
+                "**解：**",
+                "**(1)** $x_1(n)=R_6(n)$ 的 10 点 DFT（$N=10,\\ W_{10}=e^{-j\\frac{2\\pi}{10}}=e^{-j\\frac{\\pi}{5}}$）：\n$$X_1(k)=\\sum_{n=0}^{5}W_{10}^{kn}=\\sum_{n=0}^{5}\\left(e^{-j\\frac{\\pi}{5}k}\\right)^n=\\frac{1-e^{-j\\frac{6\\pi}{5}k}}{1-e^{-j\\frac{\\pi}{5}k}},\\qquad k=0,1,\\dots,9$$（当 $k=0$ 时，$X_1(0)=6$）",
+                "**(2)** $x_2(n)=\\delta(n-2)$ 的 8 点 DFT（$N=8,\\ W_8=e^{-j\\frac{2\\pi}{8}}=e^{-j\\frac{\\pi}{4}}$）：\n$$X_2(k)=\\sum_{n=0}^{7}\\delta(n-2)W_8^{kn}=W_8^{2k}=e^{-j\\frac{\\pi}{2}k}=(-j)^k,\\qquad k=0,1,\\dots,7$$"
+              ],
+              "notes": [
+                "**第 (1) 问：10 点 DFT 为什么求和只从 $n=0$ 加到 $n=5$？**\n10 点 DFT 定义原本是 $\\sum_{n=0}^{9}x_1(n)W_{10}^{kn}$，但 $R_6(n)$ 只在 $n=0,1,2,3,4,5$ 这 6 个点为 $1$，$n=6,7,8,9$ 全是 $0$，所以求和上限直接缩成 $5$（一共 6 项）。",
+                "**分式 $\\frac{1-e^{-j\\frac{6\\pi}{5}k}}{1-e^{-j\\frac{\\pi}{5}k}}$ 怎么约分出来的？**\n• 先算旋转因子：$W_{10}=e^{-j\\frac{2\\pi}{10}}=e^{-j\\frac{\\pi}{5}}$（分子分母同除 2 约分）；\n• 公比 $q=W_{10}^k=e^{-j\\frac{\\pi}{5}k}$，共 $6$ 项，套 $\\frac{1-q^6}{1-q}$：分子 $q^6=(e^{-j\\frac{\\pi}{5}k})^6=e^{-j\\frac{6\\pi}{5}k}$，分母 $1-e^{-j\\frac{\\pi}{5}k}$；\n• 停在这里即可拿满分（不强制化 $\\sin$）！记得补两处尾巴：① $k=0$ 时分母为 $0$，回原和 6 个 $1$ 相加得 $X_1(0)=6$；② 末尾必写 **$k=0,1,\\dots,9$**。",
+                "**第 (2) 问：$\\delta(n-2)$ 的 8 点 DFT 怎么一步筛出结果？**\n• $\\delta(n-2)$ 只在 $n-2=0$（即 $n=2$）这一点为 $1$，其他 7 个点全是 $0$！所以 $\\sum_{n=0}^{7}\\delta(n-2)W_8^{kn}$ 里只留 $n=2$ 这一项：$1\\cdot W_8^{k\\cdot 2}=W_8^{2k}$；\n• 代入 $W_8=e^{-j\\frac{2\\pi}{8}}=e^{-j\\frac{\\pi}{4}}$，平方得 $W_8^{2k}=e^{-j\\frac{\\pi}{2}k}$；又因 $e^{-j\\frac{\\pi}{2}}=\\cos\\frac{\\pi}{2}-j\\sin\\frac{\\pi}{2}=-j$，可顺手写成 $(-j)^k$（停在 $e^{-j\\frac{\\pi}{2}k}$ 也已满分），最后必写 **$k=0,1,\\dots,7$**！"
+              ]
             }
           ],
           "moreExamples": [
@@ -1179,11 +1200,21 @@
               "question": "已知 $x(n)=R_4(n)$，分别求 $N=8$ 和 $N=16$ 点的 DFT。",
               "diagramSpec": null,
               "steps": [
-                "通用式：$X(k)=\\sum_{n=0}^{3}W_N^{kn}=e^{-j\\frac{3\\pi}{N}k}\\frac{\\sin(\\frac{4\\pi}{N}k)}{\\sin(\\frac{\\pi}{N}k)}$，$k=0,1,\\dots,N-1$（$X(0)=4$）。",
-                "代入 $N=8$：$X_8(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (k=0,1,\\dots,7)$。",
-                "代入 $N=16$：$X_{16}(k)=e^{-j\\frac{3\\pi}{16}k}\\frac{\\sin(\\frac{\\pi}{4}k)}{\\sin(\\frac{\\pi}{16}k)}\\ (k=0,1,\\dots,15)$。"
+                "先写出 $R_4(n)$ 的 $N$ 点 DFT 通用等比求和式：$X(k)=\\sum_{n=0}^{3}W_N^{kn}=\\frac{1-e^{-j\\frac{8\\pi}{N}k}}{1-e^{-j\\frac{2\\pi}{N}k}}$（$k=0$ 时为 $4$）。",
+                "代入 $N=8$ 约分：$X_8(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}$，$k=0,1,\\dots,7$（$X_8(0)=4$）。",
+                "代入 $N=16$ 约分：$X_{16}(k)=\\frac{1-e^{-j\\frac{\\pi}{2}k}}{1-e^{-j\\frac{\\pi}{8}k}}$，$k=0,1,\\dots,15$（$X_{16}(0)=4$）。"
               ],
-              "answer": "$X_8(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (0\\le k\\le 7)$；$X_{16}(k)=e^{-j\\frac{3\\pi}{16}k}\\frac{\\sin(\\frac{\\pi}{4}k)}{\\sin(\\frac{\\pi}{16}k)}\\ (0\\le k\\le 15)$。"
+              "answer": "$X_8(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}\\ (k=0,\\dots,7,\\ X_8(0)=4)$；$X_{16}(k)=\\frac{1-e^{-j\\frac{\\pi}{2}k}}{1-e^{-j\\frac{\\pi}{8}k}}\\ (k=0,\\dots,15,\\ X_{16}(0)=4)$。",
+              "examWrite": [
+                "**解：** $x(n)=R_4(n)$ 仅在 $n=0,1,2,3$ 为 $1$，其 $N$ 点 DFT 为：\n$$X(k)=\\sum_{n=0}^{3}W_N^{kn}=\\sum_{n=0}^{3}\\left(e^{-j\\frac{2\\pi}{N}k}\\right)^n=\\frac{1-e^{-j\\frac{8\\pi}{N}k}}{1-e^{-j\\frac{2\\pi}{N}k}}$$",
+                "**(1) 当 $N=8$ 时：**\n$$X_8(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}},\\qquad k=0,1,\\dots,7$$（当 $k=0$ 时，$X_8(0)=4$）",
+                "**(2) 当 $N=16$ 时：**\n$$X_{16}(k)=\\frac{1-e^{-j\\frac{\\pi}{2}k}}{1-e^{-j\\frac{\\pi}{8}k}},\\qquad k=0,1,\\dots,15$$（当 $k=0$ 时，$X_{16}(0)=4$）"
+              ],
+              "notes": [
+                "**为什么要先推一行含 $N$ 的等比求和式？**\n题目要求同一个序列 $R_4(n)$ 算两次（$N=8$ 和 $N=16$），先用公比 $q=W_N^k=e^{-j\\frac{2\\pi}{N}k}$ 套一次 4 项等比求和 $\\frac{1-q^4}{1-q}=\\frac{1-e^{-j\\frac{8\\pi}{N}k}}{1-e^{-j\\frac{2\\pi}{N}k}}$，再分别把 $N=8$ 和 $N=16$ 代进去，省一半力气且绝不重复算错！",
+                "**代入 $N=8$ 怎么约分？**\n• 分子指数：$\\frac{8\\pi}{8}k=\\pi k$；分母指数：$\\frac{2\\pi}{8}k=\\frac{\\pi}{4}k$；\n• 写清具体范围 **$k=0,1,\\dots,7$**，括号注明 $k=0$ 时分母为 $0$、回原和得 $4$。",
+                "**代入 $N=16$ 怎么约分？**\n• 分子指数：$\\frac{8\\pi}{16}k=\\frac{\\pi}{2}k$；分母指数：$\\frac{2\\pi}{16}k=\\frac{\\pi}{8}k$；\n• 写清具体范围 **$k=0,1,\\dots,15$**，括号注明 $k=0$ 时为 $4$。（*同样停在指数分式即满分，不必硬凑 $\\sin$！*）"
+              ]
             },
             {
               "id": "KP-06-M2",
@@ -1192,10 +1223,19 @@
               "question": "分别求序列 $x_1(n)=\\delta(n)$ 和 $x_2(n)=R_4(n)$ 的 8 点 DFT。",
               "diagramSpec": null,
               "steps": [
-                "$x_1(n)=\\delta(n)$：$X_1(k)=\\sum_{n=0}^{7}\\delta(n)W_8^{kn}=1$，$k=0,1,\\dots,7$（即 $R_8(k)$）。",
-                "$x_2(n)=R_4(n)$：$X_2(k)=\\sum_{n=0}^{3}W_8^{kn}=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}$，$k=0,1,\\dots,7$（$X_2(0)=4$）。"
+                "(1) $x_1(n)=\\delta(n)$：只留 $n=0$ 项，$X_1(k)=W_8^0=1$，$k=0,1,\\dots,7$。",
+                "(2) $x_2(n)=R_4(n)$：4 项等比求和得 $X_2(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}$，$k=0,1,\\dots,7$（$k=0$ 时为 $4$）。"
               ],
-              "answer": "$X_1(k)=1\\ (0\\le k\\le 7)$；$X_2(k)=e^{-j\\frac{3\\pi}{8}k}\\frac{\\sin(\\frac{\\pi}{2}k)}{\\sin(\\frac{\\pi}{8}k)}\\ (0\\le k\\le 7)$。"
+              "answer": "$X_1(k)=1\\ (k=0,\\dots,7)$；$X_2(k)=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}\\ (k=0,\\dots,7,\\ X_2(0)=4)$。",
+              "examWrite": [
+                "**解：**",
+                "**(1)** $x_1(n)=\\delta(n)$ 的 8 点 DFT：\n$$X_1(k)=\\sum_{n=0}^{7}\\delta(n)W_8^{kn}=W_8^{0}=1,\\qquad k=0,1,\\dots,7$$",
+                "**(2)** $x_2(n)=R_4(n)$ 的 8 点 DFT（$W_8=e^{-j\\frac{2\\pi}{8}}=e^{-j\\frac{\\pi}{4}}$）：\n$$X_2(k)=\\sum_{n=0}^{3}W_8^{kn}=\\sum_{n=0}^{3}\\left(e^{-j\\frac{\\pi}{4}k}\\right)^n=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}},\\qquad k=0,1,\\dots,7$$（当 $k=0$ 时，$X_2(0)=4$）"
+              ],
+              "notes": [
+                "**第 (1) 问：为什么 $\\delta(n)$ 的 8 点 DFT 恒等于 $1$？**\n单位脉冲 $\\delta(n)$ 只在 $n=0$ 处等于 $1$，在 $n=1,2,\\dots,7$ 全是 $0$！代进 8 点 DFT 定义 $\\sum_{n=0}^{7}\\delta(n)W_8^{kn}$，只剩 $n=0$ 一项：$1\\cdot W_8^{k\\cdot 0}=W_8^0=1$。无论 $k$ 取 $0\\sim 7$ 哪个数都是 $1$，切记在末尾补写 **$k=0,1,\\dots,7$**！",
+                "**第 (2) 问：$R_4(n)$ 的 8 点 DFT 怎么 3 步算完？**\n• $R_4(n)$ 仅在 $n=0,1,2,3$ 为 $1$，求和上限缩成 $n=3$（共 4 项）；\n• 写出 $W_8=e^{-j\\frac{2\\pi}{8}}=e^{-j\\frac{\\pi}{4}}$，公比 $q=e^{-j\\frac{\\pi}{4}k}$，套 4 项等比求和 $\\frac{1-q^4}{1-q}=\\frac{1-e^{-j\\pi k}}{1-e^{-j\\frac{\\pi}{4}k}}$；\n• 停在指数分式即满分，补齐两处尾巴：**$k=0,1,\\dots,7$** 与 **($k=0$ 时 $X_2(0)=4$)**。"
+              ]
             },
             {
               "id": "KP-06-M3",
@@ -1204,23 +1244,44 @@
               "question": "设 $x_1(n)=R_N(n)$、$x_2(n)=R_6(n)$，分别求它们的 Z 变换及收敛域。",
               "diagramSpec": null,
               "steps": [
-                "$X_1(z)=\\sum_{n=0}^{N-1}z^{-n}=\\frac{1-z^{-N}}{1-z^{-1}}$，仅含非正幂故 ROC 为 $|z|>0$。",
-                "$X_2(z)=\\sum_{n=0}^{5}z^{-n}=\\frac{1-z^{-6}}{1-z^{-1}}=1+z^{-1}+\\cdots+z^{-5}$，ROC 为 $|z|>0$。"
+                "(1) $X_1(z)=\\sum_{n=0}^{N-1}z^{-n}=\\frac{1-z^{-N}}{1-z^{-1}}$，仅含非正幂故 ROC 为 $|z|>0$。",
+                "(2) $X_2(z)=\\sum_{n=0}^{5}z^{-n}=\\frac{1-z^{-6}}{1-z^{-1}}=1+z^{-1}+z^{-2}+z^{-3}+z^{-4}+z^{-5}$，ROC 为 $|z|>0$。"
               ],
-              "answer": "$X_1(z)=\\frac{1-z^{-N}}{1-z^{-1}}\\ (|z|>0)$；$X_2(z)=\\frac{1-z^{-6}}{1-z^{-1}}\\ (|z|>0)$。"
+              "answer": "$X_1(z)=\\frac{1-z^{-N}}{1-z^{-1}}\\ (|z|>0)$；$X_2(z)=\\frac{1-z^{-6}}{1-z^{-1}}\\ (|z|>0)$。",
+              "examWrite": [
+                "**解：**",
+                "**(1)** $x_1(n)=R_N(n)$ 的 Z 变换：\n$$X_1(z)=\\sum_{n=0}^{N-1}z^{-n}=\\frac{1-z^{-N}}{1-z^{-1}},\\qquad \\text{ROC: }|z|>0$$",
+                "**(2)** $x_2(n)=R_6(n)$ 的 Z 变换：\n$$X_2(z)=\\sum_{n=0}^{5}z^{-n}=1+z^{-1}+z^{-2}+z^{-3}+z^{-4}+z^{-5}=\\frac{1-z^{-6}}{1-z^{-1}},\\qquad \\text{ROC: }|z|>0$$"
+              ],
+              "notes": [
+                "**第 (1) 问：$R_N(n)$ 的 Z 变换公式怎么套？**\n$R_N(n)$ 在 $n=0,1,\\dots,N-1$ 共 $N$ 个点等于 $1$，其余为 $0$。代入 Z 变换定义得 $1+z^{-1}+z^{-2}+\\cdots+z^{-(N-1)}$，这是首项 $1$、公比 $q=z^{-1}$、共 $N$ 项的等比数列，套 $\\frac{1-q^N}{1-q}$ 得 $\\frac{1-z^{-N}}{1-z^{-1}}$。",
+                "**为什么收敛域 ROC 一定是 $|z|>0$？（老师点名最易丢分点！）**\n把展开式写成分数是 $1+\\frac{1}{z}+\\frac{1}{z^2}+\\cdots+\\frac{1}{z^{N-1}}$：因为只有有限项且分母只出现 $z$，只要 $z\\neq 0$ 就不会发散；在 $z=0$ 处分母为 $0$ 发散，在 $z=\\infty$ 处 $\\frac{1}{\\infty}=0$ 依然收敛（$=1$），所以包含 $\\infty$ 不含 $0$，写成 **$|z|>0$**（有时教材也写 $0<|z|\\le\\infty$，两者等价）。",
+                "**第 (2) 问：$R_6(n)$ 怎么算？**\n把第 (1) 问的 $N$ 换成 $6$：从 $n=0$ 加到 $n=5$ 共 6 项，得 $1+z^{-1}+z^{-2}+z^{-3}+z^{-4}+z^{-5}=\\frac{1-z^{-6}}{1-z^{-1}}$，同样只在 $z=0$ 处发散，故必写 **ROC：$|z|>0$**。"
+              ]
             },
             {
               "id": "KP-06-M4",
               "originType": "original",
-              "source": "原题 · week4-1",
+              "source": "原题 · week4-1（PPT 点名原题）",
               "question": "求下列序列的 DTFT：(1) $x_1(n)=\\delta(n-3)$；(2) $x_2(n)=\\frac{1}{2}\\delta(n+1)+\\delta(n)+\\frac{1}{2}\\delta(n-1)$；(3) $x_3(n)=a^n u(n)\\ (0<a<1)$。",
               "diagramSpec": null,
               "steps": [
-                "(1) $X_1(e^{j\\omega})=\\sum\\delta(n-3)e^{-j\\omega n}=e^{-j3\\omega}$。",
-                "(2) $X_2(e^{j\\omega})=\\frac{1}{2}e^{j\\omega}+1+\\frac{1}{2}e^{-j\\omega}=1+\\cos\\omega$。",
-                "(3) 因 $|a|<1$，等比求和得 $X_3(e^{j\\omega})=\\sum_{n=0}^{\\infty}(ae^{-j\\omega})^n=\\frac{1}{1-ae^{-j\\omega}}$。"
+                "(1) $\\delta(n-3)$ 仅在 $n=3$ 为 $1$，筛出 $X_1(e^{j\\omega})=e^{-j3\\omega}$。",
+                "(2) 3 个冲激分别筛出 $n=-1,0,1$ 三项：$X_2(e^{j\\omega})=\\frac{1}{2}e^{j\\omega}+1+\\frac{1}{2}e^{-j\\omega}=1+\\cos\\omega$。",
+                "(3) 因 $0<a<1$，公比 $|ae^{-j\\omega}|=a<1$，无穷等比求和得 $X_3(e^{j\\omega})=\\frac{1}{1-ae^{-j\\omega}}$。"
               ],
-              "answer": "(1) $e^{-j3\\omega}$；(2) $1+\\cos\\omega$；(3) $\\frac{1}{1-ae^{-j\\omega}}$。"
+              "answer": "(1) $e^{-j3\\omega}$；(2) $1+\\cos\\omega$；(3) $\\frac{1}{1-ae^{-j\\omega}}$。",
+              "examWrite": [
+                "**解：**",
+                "**(1)** $X_1(e^{j\\omega})=\\sum_{n=-\\infty}^{\\infty}\\delta(n-3)e^{-j\\omega n}=e^{-j3\\omega}$",
+                "**(2)** $X_2(e^{j\\omega})=\\frac{1}{2}e^{j\\omega}+1+\\frac{1}{2}e^{-j\\omega}=1+\\cos\\omega$",
+                "**(3)** 因 $0<a<1$，$|ae^{-j\\omega}|=a<1$，故：\n$$X_3(e^{j\\omega})=\\sum_{n=0}^{\\infty}a^n e^{-j\\omega n}=\\sum_{n=0}^{\\infty}(ae^{-j\\omega})^n=\\frac{1}{1-ae^{-j\\omega}}$$"
+              ],
+              "notes": [
+                "**第 (1) 问：$\\delta(n-3)$ 的 DTFT 怎么直接得出 $e^{-j3\\omega}$？**\n$\\delta(n-3)$ 只有在 $n-3=0$ 即 $n=3$ 时等于 $1$，其余所有 $n$ 全是 $0$。代进定义只剩 $n=3$ 一项：$1\\cdot e^{-j3\\omega}=e^{-j3\\omega}$。\n• *顺手练考场追问 Z 变换*：把 $e^{-j\\omega}$ 换成 $z^{-1}$ 得 $X_1(z)=z^{-3}$，只含负幂，ROC 写 **$|z|>0$**！",
+                "**第 (2) 问：$\\frac{1}{2}\\delta(n+1)+\\delta(n)+\\frac{1}{2}\\delta(n-1)$ 怎么变成 $1+\\cos\\omega$？**\n这个序列只在 $n=-1, 0, 1$ 非零，分别乘 $e^{-j\\omega n}$ 相加得 $\\frac{1}{2}e^{-j\\omega(-1)}+1\\cdot e^0+\\frac{1}{2}e^{-j\\omega(1)}=1+\\frac{e^{j\\omega}+e^{-j\\omega}}{2}$。套欧拉公式 $\\frac{e^{j\\omega}+e^{-j\\omega}}{2}=\\cos\\omega$ 即得 $1+\\cos\\omega$。\n• *顺手练考场追问 Z 变换*：$X_2(z)=\\frac{1}{2}z+1+\\frac{1}{2}z^{-1}$，既含正幂 $z$（在 $\\infty$ 发散）又含负幂 $z^{-1}$（在 $0$ 发散），所以双边有限长 ROC 必须写 **$0<|z|<\\infty$**！",
+                "**第 (3) 问：$a^n u(n)\\ (0<a<1)$ 怎么用无穷等比求和？**\n• $u(n)$ 把求和下限截成 $n=0$：$\\sum_{n=0}^{\\infty}a^n e^{-j\\omega n}=\\sum_{n=0}^{\\infty}(ae^{-j\\omega})^n$；\n• 这是首项 $1$、公比 $q=ae^{-j\\omega}$ 的**无穷等比数列**。因 $|e^{-j\\omega}|=1$，所以 $|q|=|a|=a<1$，满足收敛条件，直接套 $\\frac{1}{1-q}=\\frac{1}{1-ae^{-j\\omega}}$！\n• *顺手练考场追问 Z 变换*：$X_3(z)=\\frac{1}{1-az^{-1}}$，要求 $|az^{-1}|<1$ 即 $|z|>a$，故 ROC 写 **$|z|>a$**！"
+              ]
             }
           ]
         },
