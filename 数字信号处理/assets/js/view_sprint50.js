@@ -17,10 +17,37 @@
       title: "4 道零门槛纯模板大题",
       meta: "共 36 分",
       tasks: [
-        { id: "S1-KP14", kind: "kp", kpId: "KP-14", title: "FFT 运算量计算（直接 DFT vs 基-2 FFT）", points: 10 },
-        { id: "S1-KP19", kind: "kp", kpId: "KP-19", title: "IIR 滤波器设计（6 步简答 + $H_a(s)\\to H(z)$ 两种转换计算）", points: 8 },
-        { id: "S1-KP22", kind: "kp", kpId: "KP-22", title: "第一类线性相位 FIR（偶对称证明与频率响应）", points: 10 },
-        { id: "S1-KP16", kind: "kp", kpId: "KP-16", title: "IIR 直接型读图与级联型画图", points: 8 }
+        {
+          id: "S1-KP14", kind: "kp", kpId: "KP-14", title: "FFT 运算量计算（直接 DFT vs 基-2 FFT）", points: 10,
+          pointsList: [
+            "$N=2^M$ 点直接计算 DFT：复乘 $N^2$ 次、复加 $N(N-1)$ 次。",
+            "基-2 FFT：复乘 $\\frac{N}{2}\\log_2 N$ 次、复加 $N\\log_2 N$ 次，蝶形共 $\\log_2 N$ 级，旋转因子总数 $\\frac{N}{2}$ 个。",
+            "考场禁带计算器，必须代入试卷给定具体 $N$ 算出最终数值，不能只留字母通式。"
+          ]
+        },
+        {
+          id: "S1-KP19", kind: "kp", kpId: "KP-19", title: "IIR 滤波器设计（6 步简答 + $H_a(s)\\to H(z)$ 两种转换计算）", points: 8,
+          pointsList: [
+            "标准 6 步简答（8 分）：定指标 $\\to$ 频率映射（预畸变）$\\to$ 归一化低通原型 $\\to$ 选型求 $G(p)$ $\\to$ 去归一化得 $H_a(s)$ $\\to$ $s\\to z$ 变换得 $H(z)$（第 2、6 步公式各 2 分）。",
+            "双线性变换法：$\\Omega=\\frac{2}{T}\\tan(\\frac{\\omega}{2})$，$s=\\frac{2}{T}\\frac{1-z^{-1}}{1+z^{-1}}$（无混叠，全类型适用）。",
+            "脉冲响应不变法：$\\Omega=\\frac{\\omega}{T}$，$\\frac{A_k}{s-s_k}\\to\\frac{A_k}{1-e^{s_k T}z^{-1}}$（本课程口径前端不乘 $T$，写到部分分式求和即止）。"
+          ]
+        },
+        {
+          id: "S1-KP22", kind: "kp", kpId: "KP-22", title: "第一类线性相位 FIR（偶对称证明与频率响应）", points: 10,
+          pointsList: [
+            "偶对称条件 $h(n)=h(N-1-n)\\ (0\\le n\\le N-1)$，本课程口径下偶对称（无论 $N$ 奇偶）统称第一类线性相位 FIR，第二类（奇对称）不考。",
+            "频响分解 $H(e^{j\\omega})=e^{-j\\tau\\omega}H_g(\\omega)$，群延迟 $\\tau=\\frac{N-1}{2}$，相位特性 $\\theta(\\omega)=-\\frac{N-1}{2}\\omega$，幅频 $H_g(\\omega)$ 用 $e^{j\\alpha}+e^{-j\\alpha}=2\\cos\\alpha$ 化简。",
+            "卷面只答前 3 问（求 $h(n)$、判线性相位及类型、求 $H_g(\\omega)$ 与 $\\theta(\\omega)$），不答第 4 问特点说明。"
+          ]
+        },
+        {
+          id: "S1-KP16", kind: "kp", kpId: "KP-16", title: "IIR 直接型读图与级联型画图", points: 8,
+          pointsList: [
+            "直接型读 $H(z)$：通往右侧输出的前向支路系数原号放分子，回到左侧输入的反馈支路系数**取反号**放分母。",
+            "级联型结构：将 $H(z)$ 分子分母分解为若干实系数一阶/二阶节相乘，每节画为直接 II 型首尾串联（本课程不考并联型）。"
+          ]
+        }
       ]
     },
     {
@@ -29,9 +56,29 @@
       title: "3 道机械步骤计算大题",
       meta: "共 24 分",
       tasks: [
-        { id: "S2-KP02", kind: "kp", kpId: "KP-02", title: "线性卷积 + 循环卷积与离散波形作图", points: 10 },
-        { id: "S2-KP06", kind: "kp", kpId: "KP-06", title: "同题三连求：DTFT / Z 变换 / DFT", points: 8 },
-        { id: "S2-KP07", kind: "kp", kpId: "KP-07", title: "Z 变换求因果系统零状态响应 $y_{zs}(n)$", points: 6 }
+        {
+          id: "S2-KP02", kind: "kp", kpId: "KP-02", title: "线性卷积 + 循环卷积与离散波形作图", points: 10,
+          pointsList: [
+            "线性卷积 $y_l(n)=\\sum_m x_1(m)x_2(n-m)$，总长度 $L_1+L_2-1$，可用翻转平移表格法计算。",
+            "$L$ 点循环卷积 $y_c(n)=x_1(n)\\circledast_L x_2(n)$：两序列先补零至长度 $L$，可用循环矩阵法（第 1 行为 $x_1(n)$ 循环翻转，逐行循环右移）乘 $x_2$ 列向量求得。",
+            "题目明确要求画波形，必须绘制离散火柴杆波形图并标清坐标。"
+          ]
+        },
+        {
+          id: "S2-KP06", kind: "kp", kpId: "KP-06", title: "同题三连求：DTFT / Z 变换 / DFT", points: 8,
+          pointsList: [
+            "三大变换关系：求出 DTFT $X(e^{j\\omega})$ 后，将 $e^{-j\\omega}\\to z^{-1}$ 得 Z 变换，将 $\\omega\\to\\frac{2\\pi}{N}k$ 得 $N$ 点 DFT。",
+            "等比求和**停在指数分式即可，不强制化简到 $\\sin$**（括号补写分母为 $0$ 处的特值）。",
+            "Z 变换必写收敛域 ROC（如 $R_M(n)$ 为 $|z|>0$）；$N$ 点 DFT 必代具体数字 $N$ 并写明 $k=0,1,\\dots,N-1$。"
+          ]
+        },
+        {
+          id: "S2-KP07", kind: "kp", kpId: "KP-07", title: "Z 变换求因果系统零状态响应 $y_{zs}(n)$", points: 6,
+          pointsList: [
+            "本次期末仅考零状态响应（初始条件全为 $0$），由时移性质 $y(n-k)\\leftrightarrow z^{-k}Y_{zs}(z)$ 做 Z 正变换解出 $Y_{zs}(z)$ 并化为正幂 $z$。",
+            "用留数法求 Z 反变换：构造 $F(z)=Y_{zs}(z)z^{n-1}$，对围线内各单极点求留数相加，结果末尾必乘因果阶跃 $u(n)$。"
+          ]
+        }
       ]
     },
     {
@@ -626,17 +673,6 @@
   function renderKpInlineBody(task, kp, bp) {
     if (!kp && !bp) return '<p class="muted">考点数据加载中…</p>';
     var parts = [];
-    // 阶段二（KP-02/KP-06/KP-07）去重精简：不重复渲染步骤，直接公式详解 + 全部原题一步步教做
-    var isStage2Direct = task.kpId === "KP-02" || task.kpId === "KP-06" || task.kpId === "KP-07";
-    if (!isStage2Direct && kp && kp.howToSolve && kp.howToSolve.length) {
-      parts.push(
-        '<div class="sprint-sub-block">' +
-        '<div class="kp-block-title">🪜 考场做题步骤</div>' +
-        '<ol class="sprint-steps-list">' +
-        kp.howToSolve.map(function (st) { return "<li>" + rt(st) + "</li>"; }).join("") +
-        "</ol></div>"
-      );
-    }
     var formulaHtml = renderFormulaGuides(task.kpId, kp);
     if (formulaHtml) parts.push(formulaHtml);
 
@@ -654,17 +690,22 @@
     return parts.join("");
   }
 
-  function renderSprintRecognize(bp) {
+  function renderSprintRecognize(bp, task) {
     var rec = bp && bp.recognize;
-    if (!rec) return "";
-    var chips = (rec.triggers || []).map(function (tr) {
-      return '<span class="recognize-trigger-chip">' + rt(tr) + "</span>";
-    }).join("");
+    var ptsList = task && Array.isArray(task.pointsList) ? task.pointsList : [];
+    var ptsHtml = ptsList.length
+      ? '<div class="recognize-title" style="margin-top:8px">📌 核心知识点</div>' +
+        '<ul class="rule-list" style="margin:6px 0 0">' +
+        ptsList.map(function (p) { return "<li>" + rt(p) + "</li>"; }).join("") +
+        "</ul>"
+      : "";
+    if ((!rec || !rec.typicalPrompt) && !ptsHtml) return "";
     return (
       '<div class="recognize-box is-compact">' +
-      '<div class="recognize-title">🎯 考场题干长什么样</div>' +
-      (rec.typicalPrompt ? '<div class="recognize-prompt"><div class="recognize-text">' + rt(rec.typicalPrompt) + "</div></div>" : "") +
-      (chips ? '<div class="recognize-triggers"><span class="recognize-label">🔎 3 秒认题信号词：</span><div class="recognize-chips">' + chips + "</div></div>" : "") +
+      (rec && rec.typicalPrompt
+        ? '<div class="recognize-title">🎯 考场题干长什么样</div><div class="recognize-prompt"><div class="recognize-text">' + rt(rec.typicalPrompt) + "</div></div>"
+        : "") +
+      ptsHtml +
       "</div>"
     );
   }
@@ -691,9 +732,9 @@
       '<input type="checkbox" class="sprint-check-input" data-sprint-toggle="' + esc(task.id) + '" data-sprint-kp="' + esc(task.kpId) + '"' + (done ? " checked" : "") + " />" +
       "<span>" + (done ? "✓ 已吃透 (+" + task.points + "分)" : "我已吃透 (+" + task.points + "分)") + "</span>" +
       "</label></div>" +
-      renderSprintRecognize(bp) +
+      renderSprintRecognize(bp, task) +
       '<details class="sprint-inline-study" data-sprint-inline="' + esc(task.id) + '">' +
-      "<summary>📖 展开：做题步骤 + 公式符号详解 + 全部 " + totalExCount + " 道原题（答案默认遮蔽）</summary>" +
+      "<summary>📖 展开：核心公式 + 全部 " + totalExCount + " 道原题（答案默认遮蔽）</summary>" +
       '<div class="sprint-inline-body">' + renderKpInlineBody(task, kp, bp) + "</div>" +
       "</details></article>"
     );
