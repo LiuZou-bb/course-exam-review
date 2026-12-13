@@ -161,18 +161,21 @@
       var pts = {
         "S1-KP14": 10, "S1-KP19": 8, "S1-KP22": 10, "S1-KP16": 8,
         "S2-KP02": 10, "S2-KP06": 8, "S2-KP07": 6,
-        "S3-QUIZ": 16, "S3-EXAM": 6
+        "S3-KP10": 2, "S3-KP09": 2, "S3-KP17": 2, "S3-KP05": 2, "S3-KP04": 2,
+        "S3-KP11": 2, "S3-KP12": 2, "S3-KP23": 2, "S3-KP24": 2,
+        "S3-QUIZ": 6, "S3-EXAM": 6
       };
       var map = state.sprint50Done || {};
       var total = 0;
       var doneCount = 0;
-      Object.keys(pts).forEach(function (k) {
+      var keys = Object.keys(pts);
+      keys.forEach(function (k) {
         if (map[k]) {
           total += pts[k];
           doneCount++;
         }
       });
-      return { score: total, maxScore: 82, doneCount: doneCount, totalTasks: 9 };
+      return { score: total, maxScore: 90, doneCount: doneCount, totalTasks: keys.length };
     },
     recordQuizAnswer: function (qid, userAnswer, isCorrect) {
       var prev = state.quizRecords[qid];

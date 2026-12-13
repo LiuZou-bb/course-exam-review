@@ -7,7 +7,7 @@
   var DSP = (window.DSP = window.DSP || {});
   DSP.views = DSP.views || {};
 
-  var MAX_SCORE = 82;
+  var MAX_SCORE = 90;
   var SAFE_LINE = 50;
 
   var STAGES = [
@@ -36,11 +36,64 @@
     },
     {
       id: "stage-3",
-      badge: "阶段三 · 原题兜底",
-      title: "考纲小题 + 100 分模拟卷",
-      meta: "共 22 分",
+      badge: "阶段三 · 30 秒白捡分",
+      title: "从各章（chap）挑出的 9 个最简单送分小题",
+      meta: "每题 2 分 · 共 18 分",
       tasks: [
-        { id: "S3-QUIZ", kind: "quiz", title: "去刷考纲精选小题并清空错题本", points: 16 },
+        {
+          id: "S3-KP10", kind: "easy_kp", kpId: "KP-10", chap: "Chap-2", examType: "填空题", points: 2,
+          title: "由 $H(z)$ 写出系统频率特性 $H(e^{j\\omega})$",
+          oneLiner: "5 秒纯抄写：把 $H(z)$ 里所有 $z^{-k}$ 全部替换成 $e^{-jk\\omega}$（$z^{-1}\\to e^{-j\\omega}$、$z^{-2}\\to e^{-j2\\omega}$），保持分式原样即满分！"
+        },
+        {
+          id: "S3-KP09", kind: "easy_kp", kpId: "KP-09", chap: "Chap-2", examType: "填空题", points: 2,
+          title: "由差分方程直接写出系统函数 $H(z)$",
+          oneLiner: "10 秒抄系数：先把所有 $y$ 移到等号左边并**变号**，$x$ 留在右边；**分子抄 $x$ 系数、分母抄 $y$ 系数**，延时几拍乘 $z^{-k}$！"
+        },
+        {
+          id: "S3-KP17", kind: "easy_kp", kpId: "KP-17", chap: "Chap-5", examType: "填空题", points: 2,
+          title: "由 FIR 直接型框图写单位脉冲响应 $h(n)$",
+          oneLiner: "10 秒看图抄数：从左到右把每条向下支路的增益数字抄进 $h(n)=\\{\\dots\\}$；画线没写数默认 $1$，没画支路必须补 $0$！"
+        },
+        {
+          id: "S3-KP05", kind: "easy_kp", kpId: "KP-05", chap: "Chap-1", examType: "填空题", points: 2,
+          title: "利用 $\\delta(n-n_0)$ 卷积性质求零状态响应",
+          oneLiner: "10 秒直接代换：见到 $x(n)*\\delta(n-n_0)$ 不用画图，直接把式子里每一处 $n$（包括 $u(n)$ 里的 $n$）全换成 $n-n_0$！"
+        },
+        {
+          id: "S3-KP04", kind: "easy_kp", kpId: "KP-04", chap: "Chap-1", examType: "判断题", points: 2,
+          title: "序列周期性的判断（`chap1-1`）",
+          oneLiner: "15 秒看 $\\pi$ 秒杀：看 $n$ 前系数 $\\omega_0$——**不含 $\\pi$ 直接判非周期**；含 $\\pi$ 算 $\\frac{2\\pi}{\\omega_0}$ 化最简分数取分子即为周期！"
+        },
+        {
+          id: "S3-KP11", kind: "easy_kp", kpId: "KP-11", chap: "Chap-2", examType: "判断题", points: 2,
+          title: "系统 $H(z)$ 因果性与稳定性条件（`chap2-5`）",
+          oneLiner: "3 句铁律：**因果 = ROC 在圆外**；**稳定 = ROC 包含单位圆**；**因果且稳定 = 全部极点在单位圆内（零点在哪不管）**！"
+        },
+        {
+          id: "S3-KP12", kind: "easy_kp", kpId: "KP-12", chap: "Chap-3", examType: "选择题", points: 2,
+          title: "DFT 变换的特点（`chap3-1`）",
+          oneLiner: "3 个避坑点：时域频域全是**离散有限长**；只有**隐含周期 $N$**（说“周期为 $N$”必错）；须在单位圆 / $[0,2\\pi)$ 上 **$N$ 点等间隔采样**！"
+        },
+        {
+          id: "S3-KP23", kind: "easy_kp", kpId: "KP-23", chap: "Chap-7", examType: "选择题", points: 2,
+          title: "窗函数设计法的特点（`chap7-2`）",
+          oneLiner: "3 句秒选：窗函数法是**时域法**；增大阶数 $N$ 只让**过渡带变窄**（不减小波纹）；吉布斯效应本质是**窗谱存在旁瓣**！"
+        },
+        {
+          id: "S3-KP24", kind: "easy_kp", kpId: "KP-24", chap: "Chap-7", examType: "选择题", points: 2,
+          title: "FIR 滤波器与 IIR 滤波器的比较（`chap7-2`）",
+          oneLiner: "2 个反向坑：同指标 **FIR 阶数远高于 IIR**；FIR 严格线性相位+恒稳定；IIR 借模拟原型低阶高效、对计算工具要求低！"
+        }
+      ]
+    },
+    {
+      id: "stage-4",
+      badge: "阶段四 · 全量兜底",
+      title: "刷完考纲小题 + 100 分模拟卷",
+      meta: "共 12 分",
+      tasks: [
+        { id: "S3-QUIZ", kind: "quiz", title: "去刷 46 道考纲精选小题并清空错题本", points: 6 },
         { id: "S3-EXAM", kind: "exam", title: "去做 1 套 100 分仿真模拟卷", points: 6 }
       ]
     }
@@ -511,7 +564,7 @@
     var guides = (cfg.FORMULA_GUIDES && cfg.FORMULA_GUIDES[kpId]) || [];
     if (!guides.length && kp && kp.formulas && kp.formulas.length) {
       guides = kp.formulas.map(function (f) {
-        return { label: f.label || "", latex: f.latex || "", useFor: f.meaning || "", symbols: [] };
+        return { label: f.label || "", latex: f.latex || "", useFor: f.meaning || f.note || "", symbols: [] };
       });
     }
     if (!guides.length) return "";
@@ -618,9 +671,68 @@
     );
   }
 
+  function renderEasyKpInlineBody(task, kp) {
+    if (!kp) return '<p class="muted">考点数据加载中…</p>';
+    var parts = [];
+    if (kp.howToSolve && kp.howToSolve.length) {
+      parts.push(
+        '<div class="sprint-sub-block">' +
+        '<div class="kp-block-title">🪜 考场秒杀步骤</div>' +
+        '<ol class="sprint-steps-list">' +
+        kp.howToSolve.map(function (st) { return "<li>" + rt(st) + "</li>"; }).join("") +
+        "</ol></div>"
+      );
+    }
+    var formulaHtml = renderFormulaGuides(task.kpId, kp);
+    if (formulaHtml) parts.push(formulaHtml);
+
+    var mainEx = kp.examples || [];
+    var moreEx = kp.moreExamples || [];
+    var exHtml = DSP.helpers.renderExampleList(mainEx, moreEx, "sprint-" + task.id, {
+      flatAll: true,
+      title: "📝 本考点全部原题"
+    });
+    if (exHtml) parts.push('<div class="sprint-sub-block">' + exHtml + "</div>");
+    return parts.join("");
+  }
+
+  function renderEasyKpTaskCard(task, idx) {
+    var done = DSP.store.isSprintDone(task.id);
+    var kp = DSP.helpers.getKpById(task.kpId);
+    var totalExCount = kp
+      ? (kp.examples || []).length + (kp.moreExamples || []).length
+      : 0;
+    return (
+      '<article class="sprint-card' + (done ? " is-done" : "") + '" data-sprint-card="' + esc(task.id) + '">' +
+      '<div class="sprint-card-head">' +
+      '<div class="sprint-card-title-wrap">' +
+      '<div class="sprint-card-meta">' +
+      '<span class="sprint-idx mono">#' + idx + "</span>" +
+      '<span class="badge badge-normal mono">' + esc(task.chap || "") + "</span>" +
+      '<span class="badge badge-normal">' + esc(task.examType || "小题") + "</span>" +
+      '<span class="badge badge-score mono">+' + task.points + " 分</span>" +
+      "</div>" +
+      '<h3 class="sprint-card-title">' + rt(task.title) + "</h3>" +
+      "</div>" +
+      '<label class="sprint-check-btn' + (done ? " is-checked" : "") + '">' +
+      '<input type="checkbox" class="sprint-check-input" data-sprint-toggle="' + esc(task.id) + '" data-sprint-kp="' + esc(task.kpId) + '"' + (done ? " checked" : "") + " />" +
+      "<span>" + (done ? "✓ 已吃透 (+" + task.points + "分)" : "我已吃透 (+" + task.points + "分)") + "</span>" +
+      "</label></div>" +
+      '<div class="recognize-box is-compact">' +
+      '<div class="recognize-title">⚡ 一句话秒杀口诀</div>' +
+      '<div class="recognize-prompt"><div class="recognize-text">' + rt(task.oneLiner || "") + "</div></div>" +
+      "</div>" +
+      '<details class="sprint-inline-study" data-sprint-inline="' + esc(task.id) + '">' +
+      "<summary>📖 展开：秒杀步骤 + 全部 " + totalExCount + " 道原题（答案默认遮蔽）</summary>" +
+      '<div class="sprint-inline-body">' + renderEasyKpInlineBody(task, kp) + "</div>" +
+      "</details></article>"
+    );
+  }
+
   cfg.getQuizProgress = getQuizProgress;
   cfg.renderGaugeHtml = renderGaugeHtml;
   cfg.renderKpTaskCard = renderKpTaskCard;
+  cfg.renderEasyKpTaskCard = renderEasyKpTaskCard;
 })();
 
 // view_sprint50.js 第 5 段 — 阶段三极简实战卡、主渲染与事件绑定
@@ -696,6 +808,7 @@
       stage.tasks.forEach(function (task) {
         globalIdx++;
         if (task.kind === "kp") html.push(cfg.renderKpTaskCard(task, globalIdx));
+        else if (task.kind === "easy_kp") html.push(cfg.renderEasyKpTaskCard(task, globalIdx));
         else html.push(renderActionTaskCard(task, globalIdx));
       });
       html.push("</div></section>");
