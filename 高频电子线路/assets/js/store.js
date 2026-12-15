@@ -11,6 +11,7 @@
       theme: "light",
       masteredCards: {},
       roadmapChecks: {},
+      pass50Checks: {},
       quizProgress: {},
       wrongIds: [],
       favoriteIds: [],
@@ -182,6 +183,12 @@
     toggleRoadmap(key) {
       if (state.roadmapChecks[key]) delete state.roadmapChecks[key];
       else state.roadmapChecks[key] = true;
+      persist();
+    },
+    togglePass50Check(key) {
+      state.pass50Checks = state.pass50Checks || {};
+      if (state.pass50Checks[key]) delete state.pass50Checks[key];
+      else state.pass50Checks[key] = true;
       persist();
     },
     recordQuizAnswer(qid, selected, isCorrect) {

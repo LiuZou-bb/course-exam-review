@@ -33,7 +33,8 @@
               <span class="muted" style="font-size:13px;margin-left:8px;">${escHtml(plan.subtitle)}</span>
             </div>
             <div class="chip-list">
-              <a href="#/quiz" class="btn btn-primary btn-sm">✏️ 去刷题</a>
+              <a href="#/pass50" class="btn btn-primary btn-sm">🎯 进入 50+ 稳过模式</a>
+              <a href="#/quiz" class="btn btn-sm">✏️ 去刷题</a>
               <a href="#/big-problems" class="btn btn-sm">🧪 大题套路</a>
             </div>
           </div>

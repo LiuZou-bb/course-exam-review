@@ -131,6 +131,29 @@ html[data-theme="dark"] .badge-formula { background: rgba(167, 139, 250, 0.18); 
 .cluster-fold-body { padding: 12px 12px 2px; background: var(--bg-canvas); }
 .cluster-fold-body .card { margin-bottom: 12px; }
 
+/* 必得 50+ 模式进度条与极简通关卡片 */
+.p50-meter-wrap { margin: 10px 0 8px; }
+.p50-meter-track {
+  position: relative; height: 14px; border-radius: 999px; background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline); overflow: hidden;
+}
+.p50-meter-fill {
+  height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-rf), var(--accent-cyan));
+  transition: width 0.25s ease;
+}
+.p50-meter-fill.passed { background: linear-gradient(90deg, var(--signal-ok), var(--accent-cyan)); }
+.p50-meter-line50 {
+  position: absolute; top: 0; bottom: 0; left: 66.66%; width: 2px; background: var(--signal-danger);
+}
+.p50-mod-card {
+  background: var(--bg-surface); border: 1px solid var(--border-hairline); border-left: 4px solid var(--accent-rf);
+  border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
+  max-width: 100%; overflow-wrap: break-word;
+}
+.p50-mod-card.is-done { border-left-color: var(--signal-ok); }
+.p50-mini-list { margin: 6px 0; padding-left: 1.25rem; font-size: 13.5px; line-height: 1.6; }
+.p50-mini-list li { margin-bottom: 5px; }
+
 /* 警示横幅与 K1-K4 高危红警卡 */
 .banner-danger {
   background: var(--signal-danger-soft); border: 1px solid rgba(220, 38, 38, 0.35);

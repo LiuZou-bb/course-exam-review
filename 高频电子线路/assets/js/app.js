@@ -87,6 +87,7 @@
     closeSidebar();
 
     if (route.view === "chapter") views.chapter(viewEl, route.sub || "ch1");
+    else if (route.view === "pass50") views.pass50(viewEl, route.params);
     else if (route.view === "quiz") views.quiz(viewEl, route.params);
     else if (route.view === "drill") views.drill(viewEl, route.params);
     else if (route.view === "big-problems") views.bigProblems(viewEl, route.params);
