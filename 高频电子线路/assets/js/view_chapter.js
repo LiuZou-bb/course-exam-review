@@ -8,8 +8,9 @@
   }
 
   function renderChapter(container, chId) {
-    const chaps = (window.HF_DATA.chapters && window.HF_DATA.chapters.chapters) || [];
-    const curIdx = Math.max(0, chaps.findIndex((c) => c.id === chId));
+    const chaps = ((window.HF_DATA.chapters && window.HF_DATA.chapters.chapters) || []).filter((c) => c.id !== "ch5");
+    const safeId = chId === "ch5" ? "ch1" : chId;
+    const curIdx = Math.max(0, chaps.findIndex((c) => c.id === safeId));
     const ch = chaps[curIdx];
     if (!ch) { container.innerHTML = `<div class="card">未找到对应章节。</div>`; return; }
 
@@ -41,12 +42,6 @@
           ${nextCh ? `<a href="#/chapter/${escHtml(nextCh.id)}" class="btn btn-sm">${escHtml(nextCh.chapterCode)} →</a>` : ""}
         </div>
       </div>
-
-      ${ch.excludedNotice ? `
-        <div class="banner-amber" style="font-size:13.5px;">
-          <strong>✂️ 减负边界：</strong>${fmtRich(ch.excludedNotice)}
-        </div>
-      ` : ""}
 
       <div class="card" style="padding:12px 14px;">
         <div class="chip-list">
@@ -91,15 +86,6 @@
         }).join("")}
       </section>
 
-      ${ch.experimentIntuition && (ch.experimentIntuition.points || []).length ? `
-        <details class="fold-box" style="margin-bottom:14px;">
-          <summary>🧪 辅助实验直觉折叠区（${escHtml(ch.experimentIntuition.source || "实验辅助")} · 仅建波形直觉，不扩编为必考大题）</summary>
-          <ul style="margin-top:8px;margin-bottom:2px;">
-            ${ch.experimentIntuition.points.map((pt) => `<li>${fmtRich(pt)}</li>`).join("")}
-          </ul>
-        </details>
-      ` : ""}
-
       <section class="card">
         <div class="card-head">
           <h3 class="card-title">🔗 本章关联课后测验题（一键直达定位）</h3>
@@ -109,7 +95,7 @@
           <div class="chip-list">
             ${ch.relatedQuizIds.map((qid) => `<a href="#/quiz?q=${encodeURIComponent(qid)}" class="chip mono">${escHtml(qid)}</a>`).join("")}
           </div>
-        ` : `<div class="muted" style="font-size:13px;">本章暂无已入库课后测验题（第 6 章支持通过通道 B 本地 JSON 导入，第 5 章无课后测验）。</div>`}
+        ` : `<div class="muted" style="font-size:13px;">本章课后测验支持通过刷题库“导入章节 JSON”热接入。</div>`}
       </section>
     `;
 

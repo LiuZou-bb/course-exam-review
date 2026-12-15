@@ -2,14 +2,15 @@
 (function () {
   function renderOverview(container) {
     const meta = window.HF_DATA.meta;
-    const chaps = (window.HF_DATA.chapters && window.HF_DATA.chapters.chapters) || [];
+    const chaps = ((window.HF_DATA.chapters && window.HF_DATA.chapters.chapters) || []).filter((c) => c.id !== "ch5");
     const djf = window.HF_DATA.drillJudgeFill || {};
     const store = window.HF_APP.store;
     const st = store.getState();
-    const { escHtml, fmtRich, renderMath, pulseAnchor } = window.HF_APP.utils;
+    const { escHtml, fmtRich, renderMath } = window.HF_APP.utils;
 
-    const totalCards = chaps.reduce((acc, c) => acc + (c.knowledgeCards || []).length, 0);
-    const masteredCnt = Object.keys(st.masteredCards || {}).length;
+    const validCardIds = new Set(chaps.flatMap((c) => (c.knowledgeCards || []).map((kc) => kc.id)));
+    const totalCards = validCardIds.size;
+    const masteredCnt = Object.keys(st.masteredCards || {}).filter((id) => validCardIds.has(id)).length;
     const allQs = store.getAllQuestions();
     const doneQs = allQs.filter((q) => st.quizProgress[q.id]).length;
     const rightQs = allQs.filter((q) => st.quizProgress[q.id] && st.quizProgress[q.id].isCorrect).length;
@@ -19,10 +20,11 @@
     const fillPassed = Object.values(st.fillProgress || {}).filter((x) => x && x.passed).length;
     const bestExam = (st.examHistory || []).reduce((mx, r) => Math.max(mx, r.total || 0), 0);
 
-    const routeMap = { "part-choice": "#/quiz", "part-judge": "#/drill?tab=judge", "part-fill": "#/drill?tab=fill", "part-big": "#/big-problems" };
+    const routeMap = { "part-choice": "#/quiz", "part-judge": "#/pass50", "part-fill": "#/pass50", "part-big": "#/big-problems" };
     const calRouteMap = { K1: "#/big-problems?topic=bp-ch4", K2: "#/chapter/ch4", K3: "#/big-problems?topic=bp-ch6", K4: "#/big-problems?topic=bp-ch7" };
     const mods = store.getAllQuizModules();
     const plan = meta.minCostPlan;
+    const actionSteps = ((plan && plan.steps) || []).filter((s) => s.step <= 3 && String(s.targetRoute || "").startsWith("#/"));
 
     container.innerHTML = `
       ${plan ? `
@@ -38,12 +40,9 @@
               <a href="#/big-problems" class="btn btn-sm">🧪 大题套路</a>
             </div>
           </div>
-          <div class="grid-4">
-            ${(plan.steps || []).map((s) => {
-              const isAnchor = String(s.targetRoute || "").startsWith("#") && !String(s.targetRoute || "").startsWith("#/");
-              const actionBtn = isAnchor
-                ? `<button type="button" class="btn btn-sm btn-primary" data-scroll-id="${escHtml(s.targetRoute.slice(1))}">查看不考清单 ↓</button>`
-                : `<a href="${escHtml(s.targetRoute || "#/overview")}" class="btn btn-sm btn-primary">立即执行 →</a>`;
+          <div class="grid-3">
+            ${actionSteps.map((s) => {
+              const target = s.targetRoute === "#/drill" ? "#/pass50" : (s.targetRoute || "#/overview");
               return `
                 <div class="roi-step-card">
                   <div>
@@ -56,7 +55,7 @@
                   </div>
                   <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;">
                     <span class="badge badge-amber">${escHtml(s.cumulative)}</span>
-                    ${actionBtn}
+                    <a href="${escHtml(target)}" class="btn btn-sm btn-primary">立即执行 →</a>
                   </div>
                 </div>
               `;
@@ -89,9 +88,9 @@
           <div class="metric-sub">判断自测 / 填空小题达标</div>
         </div>
         <div class="metric-card">
-          <div class="metric-label">章节核心知识卡片</div>
+          <div class="metric-label">必考章节核心卡片</div>
           <div class="metric-value">${masteredCnt} / ${totalCards}</div>
-          <div class="metric-sub">已标记掌握（共 8 章）</div>
+          <div class="metric-sub">已标记掌握（共 ${chaps.length} 必考章）</div>
         </div>
         <div class="metric-card">
           <div class="metric-label">100 分禁计算器模考</div>
@@ -114,25 +113,6 @@
               <div style="font-weight:700;font-size:14.5px;margin-bottom:4px;">${fmtRich(c.title)}</div>
               <div class="formula-box" style="margin:6px 0;">${escHtml(c.standardFormula)}</div>
               <div style="font-size:13px;">${fmtRich(c.pitfall)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </section>
-
-      <section id="excluded-section" class="card">
-        <div class="card-head">
-          <h2 class="card-title">✂️ 明确不考 / 降难减负清单（立省 60%+ 时间）</h2>
-          <span class="badge badge-cyan">坚决不内耗</span>
-        </div>
-        <div class="grid-2">
-          ${meta.excludedOrReducedList.map((ex) => `
-            <div class="banner-info" style="margin:0;">
-              <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:4px;">
-                <span class="badge badge-cyan">${escHtml(ex.chapter)}</span>
-                <span class="badge badge-amber">${escHtml(ex.tag)}</span>
-                <strong>${escHtml(ex.title)}</strong>
-              </div>
-              <div style="font-size:13px;">${fmtRich(ex.detail)}</div>
             </div>
           `).join("")}
         </div>
@@ -185,9 +165,6 @@
 
     container.querySelectorAll("[data-rm-key]").forEach((cb) => {
       cb.addEventListener("change", () => store.toggleRoadmap(cb.dataset.rmKey));
-    });
-    container.querySelectorAll("[data-scroll-id]").forEach((btn) => {
-      btn.addEventListener("click", () => pulseAnchor(btn.dataset.scrollId));
     });
     renderMath(container);
   }

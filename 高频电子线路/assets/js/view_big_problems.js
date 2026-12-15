@@ -59,10 +59,6 @@
           <span class="badge badge-rf">${escHtml(topic.scoreWeight)}</span>
         </div>
 
-        ${topic.reducedScopeNotice ? `
-          <div class="banner-info" style="font-size:13.5px;"><strong>✂️ 考纲精准降难边界：</strong>${fmtRich(topic.reducedScopeNotice)}</div>
-        ` : ""}
-
         <div class="grid-2" style="margin-top:8px;">
           <div class="card" style="margin:0;background:var(--bg-elevated);">
             <h4 style="margin-bottom:6px;">📐 核心公式速记</h4>

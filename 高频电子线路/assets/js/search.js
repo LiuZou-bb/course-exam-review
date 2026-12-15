@@ -30,8 +30,8 @@
       });
     });
 
-    // 2. 第 1–8 章知识卡片
-    ((D.chapters && D.chapters.chapters) || []).forEach((ch) => {
+    // 2. 必考章节知识卡片（跳过不考的第 5 章）
+    ((D.chapters && D.chapters.chapters) || []).filter((ch) => ch.id !== "ch5").forEach((ch) => {
       (ch.knowledgeCards || []).forEach((kc) => {
         const fText = (kc.formulas || []).join(" ");
         docs.push({
@@ -46,7 +46,7 @@
       });
     });
 
-    // 2.5 12 个黄金考点/套路簇（特训页原地折叠背题）
+    // 2.5 纯选择题知识组（原地折叠记忆）
     ((D.quizClusters && D.quizClusters.clusters) || []).forEach((cl) => {
       docs.push({
         cat: "drill",
@@ -54,7 +54,7 @@
         title: `${cl.chapterTag || ""} · ${cl.title}`,
         snippet: `⚡ ${cl.memoryHook || cl.redline}`,
         haystack: normText(`${cl.id} ${cl.chapterTag} ${cl.subLabel} ${cl.title} ${cl.redline} ${(cl.keyPoints || []).join(" ")} ${cl.memoryHook}`),
-        route: `#/drill?tab=choice&cluster=${encodeURIComponent(cl.id)}`,
+        route: `#/drill?cluster=${encodeURIComponent(cl.id)}`,
         anchor: `cluster-card-${cl.id}`,
       });
     });
@@ -74,7 +74,7 @@
       });
     });
 
-    // 4. 判断与填空特训
+    // 4. 判断与填空特训（统一由 #/pass50 50+ 模式完整承接）
     const djf = D.drillJudgeFill || {};
     (djf.judgeTopics || []).forEach((t) => {
       docs.push({
@@ -83,8 +83,8 @@
         title: `${t.chapter} · ${t.title}`,
         snippet: t.redline,
         haystack: normText(`${t.id} ${t.chapter} ${t.title} ${t.redline}`),
-        route: "#/drill?tab=judge",
-        anchor: `jtopic-${t.id}`,
+        route: "#/pass50",
+        anchor: "p50-mod-judge",
       });
     });
     (djf.fillDrills || []).forEach((f) => {
@@ -97,8 +97,8 @@
         title: `${f.chapter} · ${f.title}`,
         snippet: f.warning,
         haystack: normText(`${f.id} ${f.chapter} ${f.title} ${f.warning} ${blanksTxt}`),
-        route: "#/drill?tab=fill",
-        anchor: `fdrill-${f.id}`,
+        route: "#/pass50",
+        anchor: "p50-mod-fill",
       });
     });
 

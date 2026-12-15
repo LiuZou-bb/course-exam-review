@@ -66,7 +66,7 @@
 
   function renderSidebarChapters() {
     const box = document.getElementById("sidebar-chapters");
-    const chaps = (window.HF_DATA && window.HF_DATA.chapters && window.HF_DATA.chapters.chapters) || [];
+    const chaps = ((window.HF_DATA && window.HF_DATA.chapters && window.HF_DATA.chapters.chapters) || []).filter((c) => c.id !== "ch5");
     if (!box) return;
     box.innerHTML = chaps.map((c) => {
       const dot = c.weightTag.includes("大题") || c.weightTag.includes("核心") ? "dot-core" : c.weightTag.includes("轻量") ? "dot-light" : "dot-mid";

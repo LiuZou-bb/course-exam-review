@@ -12,15 +12,17 @@
     { key: "m5", label: "⑤ 选择+混频闭环", score: 26, range: "26–28 / 30分", time: "主力保底" },
   ];
 
-  function pick10RepresentativeJudges(djf) {
-    const topics = (djf && djf.judgeTopics) || [];
-    const qs = (djf && djf.judgeQuestions) || [];
-    return topics.map((t) => qs.find((q) => q.topicId === t.id)).filter(Boolean);
+  function getAllJudges(djf) {
+    return (djf && djf.judgeQuestions) || [];
   }
 
-  function pick4RepresentativeFills(djf) {
+  function getAllFills(djf) {
     const drills = (djf && djf.fillDrills) || [];
-    return drills.map((g) => (g.items && g.items[0] ? Object.assign({ _group: g }, g.items[0]) : null)).filter(Boolean);
+    const list = [];
+    drills.forEach((g) => {
+      (g.items || []).forEach((it) => list.push(Object.assign({ _group: g }, it)));
+    });
+    return list;
   }
 
   function calcLockedScore(st, repJudges, repFills, allQs) {
@@ -52,7 +54,7 @@
     const okCnt = repJudges.filter((q) => st.judgeProgress[q.id] && st.judgeProgress[q.id].isCorrect).length;
 
     return `
-      <section class="p50-mod-card ${isDone ? "is-done" : ""}">
+      <section id="p50-mod-judge" class="p50-mod-card ${isDone ? "is-done" : ""}">
         <div class="card-head">
           <div class="chip-list">
             <span class="badge badge-origin">模块 1 · 非选择最简单</span>
@@ -69,7 +71,7 @@
         </ol>
         <details class="fold-box cluster-fold" data-p50="judge" ${isOpen ? "open" : ""}>
           <summary>
-            <span>📂 原地自测：10 道必考代表判断题（J1–J10 各 1 题 · 已答 ${doneCnt}/10 · 对 ${okCnt}）</span>
+            <span>📂 原地自测：全部 ${repJudges.length} 道必考判断题（J1–J10 全覆盖 · 已答 ${doneCnt}/${repJudges.length} · 对 ${okCnt}）</span>
             <span class="badge">${isOpen ? "点击收起 ▲" : "原地展开自测 ▼"}</span>
           </summary>
           <div class="cluster-fold-body">
@@ -99,9 +101,6 @@
                 </div>
               `;
             }).join("")}
-            <div style="padding:4px 0 10px;text-align:right;">
-              <a href="#/drill?tab=judge" class="btn btn-sm">去刷完整 20 道判断特训 →</a>
-            </div>
           </div>
         </details>
       </section>
@@ -114,7 +113,7 @@
     const okCnt = repFills.filter((it) => st.fillProgress[it.id] && st.fillProgress[it.id].passed).length;
 
     return `
-      <section class="p50-mod-card ${isDone ? "is-done" : ""}">
+      <section id="p50-mod-fill" class="p50-mod-card ${isDone ? "is-done" : ""}">
         <div class="card-head">
           <div class="chip-list">
             <span class="badge badge-origin">模块 2 · 非选择第二简单</span>
@@ -134,7 +133,7 @@
         </ol>
         <details class="fold-box cluster-fold" data-p50="fill" ${isOpen ? "open" : ""}>
           <summary>
-            <span>📂 原地默写：4 道核心填空自测（F1–F4 各 1 题 · 含错别字红警 · 已全对 ${okCnt}/4）</span>
+            <span>📂 原地默写：全部 4 组 ${repFills.length} 小题填空自测（含错别字红警 · 已全对 ${okCnt}/${repFills.length}）</span>
             <span class="badge">${isOpen ? "点击收起 ▲" : "原地展开默写 ▼"}</span>
           </summary>
           <div class="cluster-fold-body">
@@ -164,13 +163,11 @@
                       if (g.status === "typo") return `<div class="typo-alert">🚨 ${escHtml(b.label)}：${escHtml(g.message)}</div>`;
                       return `<div class="${g.status === "ok" ? "text-ok" : "text-amber"}" style="font-size:13px;">${g.status === "ok" ? "✓" : "△"} ${escHtml(b.label)}：${escHtml(g.message)}</div>`;
                     }).join("")}
+                    ${it.explanation ? `<div class="analysis-box" style="margin-top:6px;">${fmtRich(it.explanation)}</div>` : ""}
                   </div>` : ""}
                 </div>
               `;
             }).join("")}
-            <div style="padding:4px 0 10px;text-align:right;">
-              <a href="#/drill?tab=fill" class="btn btn-sm">去刷全部 7 题完整填空默写 →</a>
-            </div>
           </div>
         </details>
       </section>
@@ -237,7 +234,7 @@
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="chip-list" style="margin-bottom:6px;">
               <span class="badge badge-rf">大题 4 · 第 7 章 (10分)</span>
-              <span class="badge badge-ok">已降难：不考画矢量图</span>
+              <span class="badge badge-ok">4 块纯背诵高分模板</span>
             </div>
             <ol class="p50-mini-list" style="margin-bottom:4px;">
               <li><strong>特点+三处改动</strong>：抑制<strong>寄生调幅</strong> + <strong>自动限幅</strong>；并大电容 $C_0$、$D_2$ 反接、断开 $d,e$ 取 $u_o=\\frac{1}{2}(U_{C4}-U_{C3})$。</li>
@@ -313,7 +310,7 @@
           低中频（差频）$f_I = |f_L - f_s|$；高中频（和频）$f_I = f_L + f_s$；高本振（$f_L = f_s + f_I$）时镜像干扰 $f_n = f_s + 2f_I$。
         </div>
         <div class="chip-list">
-          <a href="#/drill?tab=choice" class="btn btn-primary btn-sm">📘 先去选择知识组背题（18组+3散题）</a>
+          <a href="#/drill" class="btn btn-primary btn-sm">📘 去选择知识组背 76 道选择题</a>
           <a href="#/quiz" class="btn btn-sm">✏️ 再去原刷题库双乱序抽检</a>
         </div>
       </section>
@@ -329,14 +326,12 @@
 
     const djf = D.drillJudgeFill || {};
     const bpTopics = (D.bigProblems && D.bigProblems.topics) || [];
-    const excludedList = (D.meta && D.meta.excludedOrReducedList) || [];
     const allQs = store.getAllQuestions();
-    const repJudges = pick10RepresentativeJudges(djf);
-    const repFills = pick4RepresentativeFills(djf);
+    const repJudges = getAllJudges(djf);
+    const repFills = getAllFills(djf);
     const scoreInfo = calcLockedScore(st, repJudges, repFills, allQs);
     const pct = Math.min(100, Math.round((scoreInfo.total / 75) * 100));
     const isSafe = scoreInfo.total >= 50;
-    const openExcl = openSections.has("excluded");
 
     container.innerHTML = `
       <div class="page-head" style="margin-bottom:12px;">
@@ -377,22 +372,6 @@
       ${renderMod3BigEasy(bpTopics, Boolean(checks.m3))}
       ${renderMod4BigPartial(Boolean(checks.m4))}
       ${renderMod5Choice(allQs, st, Boolean(checks.m5))}
-
-      <details class="fold-box card" data-p50="excluded" style="padding:12px 14px;" ${openExcl ? "open" : ""}>
-        <summary style="font-size:14.5px;">✂️ 50+ 模式坚决不看清单（直接省 60% 时间 · 共 ${excludedList.length} 项）</summary>
-        <div class="grid-2" style="margin-top:10px;">
-          ${excludedList.map((ex) => `
-            <div class="banner-info" style="margin:0;">
-              <div class="chip-list" style="margin-bottom:4px;">
-                <span class="badge badge-cyan">${escHtml(ex.chapter)}</span>
-                <span class="badge badge-amber">${escHtml(ex.tag)}</span>
-                <strong>${escHtml(ex.title)}</strong>
-              </div>
-              <div style="font-size:13px;">${fmtRich(ex.detail)}</div>
-            </div>
-          `).join("")}
-        </div>
-      </details>
     `;
 
     // 事件绑定：保持 <details> 展开态不合拢

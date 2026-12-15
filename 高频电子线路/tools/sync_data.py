@@ -154,13 +154,16 @@ def validate_core_modules(core_map, raw_map):
     qc = core_map["quiz_clusters"]
     clusters = qc.get("clusters", [])
     assert len(clusters) == qc.get("totalClusters"), f"考点簇数量与 totalClusters 不一致: {len(clusters)} vs {qc.get('totalClusters')}"
+    is_choice_only = bool(qc.get("choiceOnly"))
+    max_per_cluster = 7 if is_choice_only else 8
+    expected_total = qc.get("totalQuestions", 76 if is_choice_only else 102)
     c_ids = []
     for cl in clusters:
         assert cl.get("id") and cl.get("title") and cl.get("redline") and cl.get("memoryHook"), f"考点簇字段不全: {cl.get('id')}"
         qids = cl.get("questionIds", [])
-        assert 1 <= len(qids) <= 8, f"考点簇 {cl.get('id')} 题量应在 1~8 题内，实为 {len(qids)}"
+        assert 1 <= len(qids) <= max_per_cluster, f"考点簇 {cl.get('id')} 题量应在 1~{max_per_cluster} 题内，实为 {len(qids)}"
         c_ids.extend(qids)
-    assert len(c_ids) == len(set(c_ids)) == 102, f"考点簇必须零重复零遗漏覆盖 102 题，实为总数 {len(c_ids)} / 去重 {len(set(c_ids))}"
+    assert len(c_ids) == len(set(c_ids)) == expected_total, f"考点簇必须零重复零遗漏覆盖 {expected_total} 题，实为总数 {len(c_ids)} / 去重 {len(set(c_ids))}"
 
 
 def sync_quiz_images(img_records, mock_exam):
@@ -213,9 +216,13 @@ def main():
 
     validate_core_modules(core_map, raw_map)
     total_q, img_records = validate_quiz_modules(quiz_map)
-    all_quiz_ids = {q["id"] for m in quiz_map.values() for q in m.get("questions", [])}
+    is_choice_only = bool(core_map["quiz_clusters"].get("choiceOnly"))
+    all_quiz_by_id = {q["id"]: q for m in quiz_map.values() for q in m.get("questions", [])}
+    expected_ids = {qid for qid, q in all_quiz_by_id.items() if (not is_choice_only or q.get("type") in ("single", "multi"))}
     cluster_q_ids = {qid for cl in core_map["quiz_clusters"]["clusters"] for qid in cl.get("questionIds", [])}
-    assert cluster_q_ids == all_quiz_ids, f"quiz_clusters 题号集合与测验模块不完全一致: 差集 {cluster_q_ids ^ all_quiz_ids}"
+    assert cluster_q_ids == expected_ids, f"quiz_clusters 题号集合与目标题集不完全一致: 差集 {cluster_q_ids ^ expected_ids}"
+    if is_choice_only:
+        assert all(all_quiz_by_id[qid]["type"] in ("single", "multi") for qid in cluster_q_ids), "choiceOnly 模式下禁止包含判断题"
     img_total, img_copied = sync_quiz_images(img_records, core_map["mock_exam"])
 
     written = []
