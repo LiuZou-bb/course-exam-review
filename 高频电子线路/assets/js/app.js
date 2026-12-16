@@ -20,13 +20,27 @@
     if (icon) icon.textContent = theme === "dark" ? "☀️" : "🌙";
   }
 
+  function isMobileViewport() {
+    return window.matchMedia && window.matchMedia("(max-width: 960px)").matches;
+  }
+
+  function applySidebarCollapsed(collapsed) {
+    const isCollapsed = Boolean(collapsed);
+    document.body.classList.toggle("sidebar-collapsed", isCollapsed);
+    const btn = document.getElementById("btn-menu");
+    if (btn && !isMobileViewport()) {
+      btn.setAttribute("aria-expanded", String(!isCollapsed));
+      btn.setAttribute("title", isCollapsed ? "展开左侧导航栏" : "收起左侧导航栏");
+    }
+  }
+
   function closeSidebar() {
     const sb = document.getElementById("sidebar");
     const bd = document.getElementById("sidebar-backdrop");
     const btn = document.getElementById("btn-menu");
     if (sb) sb.classList.remove("open");
     if (bd) bd.classList.add("hidden");
-    if (btn) btn.setAttribute("aria-expanded", "false");
+    if (btn && isMobileViewport()) btn.setAttribute("aria-expanded", "false");
   }
 
   function syncChrome(route) {
@@ -189,6 +203,7 @@
   function bootstrap() {
     const store = window.HF_APP.store;
     applyTheme(store.getState().theme);
+    applySidebarCollapsed(store.getState().sidebarCollapsed);
     renderSidebarChapters();
     if (window.HF_APP.search) window.HF_APP.search.init();
 
@@ -211,12 +226,25 @@
     });
 
     document.getElementById("btn-menu").addEventListener("click", () => {
-      const sb = document.getElementById("sidebar");
-      const bd = document.getElementById("sidebar-backdrop");
-      const open = sb.classList.toggle("open");
-      bd.classList.toggle("hidden", !open);
-      document.getElementById("btn-menu").setAttribute("aria-expanded", String(open));
+      if (isMobileViewport()) {
+        const sb = document.getElementById("sidebar");
+        const bd = document.getElementById("sidebar-backdrop");
+        const open = sb.classList.toggle("open");
+        bd.classList.toggle("hidden", !open);
+        document.getElementById("btn-menu").setAttribute("aria-expanded", String(open));
+      } else {
+        const next = !store.getState().sidebarCollapsed;
+        store.setSidebarCollapsed(next);
+        applySidebarCollapsed(next);
+      }
     });
+    const collapseBtn = document.getElementById("btn-sidebar-collapse");
+    if (collapseBtn) {
+      collapseBtn.addEventListener("click", () => {
+        store.setSidebarCollapsed(true);
+        applySidebarCollapsed(true);
+      });
+    }
     document.getElementById("sidebar-backdrop").addEventListener("click", closeSidebar);
 
     document.addEventListener("click", (e) => {

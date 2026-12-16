@@ -9,6 +9,7 @@
     return {
       schemaVersion: "1.0",
       theme: "light",
+      sidebarCollapsed: false,
       masteredCards: {},
       roadmapChecks: {},
       pass50Checks: {},
@@ -175,6 +176,7 @@
     isMemoryOnly: () => memoryOnly,
     subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); },
     setTheme(theme) { state.theme = theme === "dark" ? "dark" : "light"; persist(); },
+    setSidebarCollapsed(collapsed) { state.sidebarCollapsed = Boolean(collapsed); persist(); },
     toggleMastered(cardId) {
       if (state.masteredCards[cardId]) delete state.masteredCards[cardId];
       else state.masteredCards[cardId] = true;
@@ -277,9 +279,11 @@
     },
     resetAllProgress() {
       const keepTheme = state.theme;
+      const keepSidebar = Boolean(state.sidebarCollapsed);
       const keepImports = state.importedQuizModules;
       state = defaultState();
       state.theme = keepTheme;
+      state.sidebarCollapsed = keepSidebar;
       state.importedQuizModules = keepImports;
       persist();
     },
