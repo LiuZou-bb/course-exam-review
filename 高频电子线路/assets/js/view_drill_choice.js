@@ -233,7 +233,7 @@
         const det = bodyEl.querySelector(`details.cluster-fold[data-cid="${cid}"]`);
         if (det) det.open = false;
         const card = bodyEl.querySelector(`#cluster-card-${cid}`);
-        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "instant", block: "start" });
       });
     });
 

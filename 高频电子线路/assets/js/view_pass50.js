@@ -402,7 +402,7 @@
         if (det) {
           det.open = false;
           const card = det.closest("section") || det;
-          if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "instant", block: "start" });
         }
       });
     });
