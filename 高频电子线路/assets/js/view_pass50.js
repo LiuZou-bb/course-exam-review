@@ -101,6 +101,9 @@
                 </div>
               `;
             }).join("")}
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
+              <button type="button" class="btn btn-sm" data-p50-collapse="judge">▲ 收起本组</button>
+            </div>
           </div>
         </details>
       </section>
@@ -168,6 +171,9 @@
                 </div>
               `;
             }).join("")}
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
+              <button type="button" class="btn btn-sm" data-p50-collapse="fill">▲ 收起本组</button>
+            </div>
           </div>
         </details>
       </section>
@@ -199,6 +205,9 @@
                 ${(ex.steps || []).map((s) => `<li><strong>思路：</strong>${fmtRich(s.hint)}<div class="formula-box" style="margin:4px 0;">${fmtRich(s.derivation)}</div></li>`).join("")}
               </ol>
               <div class="analysis-box"><strong>🏁 标准答案：</strong>${fmtRich(ex.finalAnswer)}</div>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
+              <button type="button" class="btn btn-sm" data-p50-collapse="${key}">▲ 收起本组</button>
             </div>
           </div>
         </details>
@@ -382,6 +391,19 @@
         else openSections.delete(k);
         const badge = det.querySelector("summary .badge");
         if (badge) badge.textContent = det.open ? "点击收起 ▲" : "原地展开 ▼";
+      });
+    });
+
+    container.querySelectorAll("[data-p50-collapse]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const k = b.dataset.p50Collapse;
+        openSections.delete(k);
+        const det = container.querySelector(`details[data-p50="${k}"]`);
+        if (det) {
+          det.open = false;
+          const card = det.closest("section") || det;
+          if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
     });
 

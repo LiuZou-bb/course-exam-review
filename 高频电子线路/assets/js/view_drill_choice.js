@@ -136,6 +136,10 @@
           </summary>
           <div class="cluster-fold-body">
             ${qs.map((q, i) => renderClusterQuestion(q, i, st)).join("")}
+            <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
+              <button type="button" class="btn btn-sm" data-dc-reset-group="${escHtml(cl.id)}">↺ 重做本组</button>
+              <button type="button" class="btn btn-sm" data-dc-collapse-group="${escHtml(cl.id)}">▲ 收起本组</button>
+            </div>
           </div>
         </details>
       </section>
@@ -219,6 +223,17 @@
         else openClusterIds.delete(cid);
         const badge = det.querySelector("summary .badge");
         if (badge) badge.textContent = det.open ? "点击收起 ▲" : "原地展开 ▼";
+      });
+    });
+
+    bodyEl.querySelectorAll("[data-dc-collapse-group]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const cid = b.dataset.dcCollapseGroup;
+        openClusterIds.delete(cid);
+        const det = bodyEl.querySelector(`details.cluster-fold[data-cid="${cid}"]`);
+        if (det) det.open = false;
+        const card = bodyEl.querySelector(`#cluster-card-${cid}`);
+        if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
 
