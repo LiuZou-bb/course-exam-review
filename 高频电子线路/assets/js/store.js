@@ -197,6 +197,20 @@
       if (!isCorrect && !state.wrongIds.includes(qid)) state.wrongIds.push(qid);
       persist();
     },
+    clearQuizProgress(qids) {
+      const idSet = new Set(Array.isArray(qids) ? qids : []);
+      if (!idSet.size) return 0;
+      let cleared = 0;
+      idSet.forEach((qid) => {
+        if (Object.prototype.hasOwnProperty.call(state.quizProgress, qid)) {
+          delete state.quizProgress[qid];
+          cleared += 1;
+        }
+      });
+      state.wrongIds = (state.wrongIds || []).filter((id) => !idSet.has(id));
+      persist();
+      return cleared;
+    },
     removeWrong(qid) {
       state.wrongIds = state.wrongIds.filter((id) => id !== qid);
       persist();

@@ -91,6 +91,7 @@
     const { escHtml, fmtRich } = window.HF_APP.utils;
     const isOpen = openClusterIds.has(cl.id);
     const total = qs.length;
+    const answered = qs.filter((q) => st.quizProgress[q.id]).length;
     const passed = qs.filter((q) => st.quizProgress[q.id] && st.quizProgress[q.id].isCorrect).length;
     const cleared = total > 0 && passed === total;
     const isSolo = cl.groupType === "solo";
@@ -111,9 +112,12 @@
             <span class="badge">${escHtml(cl.chapterTag || "")}</span>
             <span class="badge ${bm.bCls}">${escHtml(bm.text)}</span>
           </div>
-          <span class="badge ${cleared ? "badge-ok" : "badge-rf"} mono">
-            ${cleared ? `✓ 已通关 ${passed}/${total}` : `已过 ${passed}/${total}`}
-          </span>
+          <div class="chip-list">
+            <span class="badge ${cleared ? "badge-ok" : "badge-rf"} mono">
+              ${cleared ? `✓ 已通关 ${passed}/${total}` : `已过 ${passed}/${total}`}
+            </span>
+            <button type="button" class="btn btn-sm" data-dc-reset-group="${escHtml(cl.id)}" title="清空本组全部作答记录并展开重做"${answered === 0 ? ' style="opacity:.7;"' : ""}>↺ 重做本组</button>
+          </div>
         </div>
         ${isSolo ? `<div class="banner-amber" style="padding:7px 10px;margin-bottom:8px;font-size:13px;"><strong>🧩 独立单点题（不强行凑组，各自单独记 1 句）</strong></div>` : ""}
         <h3 style="font-size:16px;margin-bottom:6px;">${fmtRich(cl.title)}</h3>
@@ -240,6 +244,20 @@
     });
 
     bodyEl.querySelectorAll("[data-dc-redo]").forEach((b) => b.addEventListener("click", () => { multiDraft[b.dataset.dcRedo] = []; rerender(); }));
+    bodyEl.querySelectorAll("[data-dc-reset-group]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const cid = b.dataset.dcResetGroup;
+        const cl = allClusters.find((c) => c.id === cid);
+        if (!cl) return;
+        const qids = (cl.questionIds || []).filter((id) => qById.has(id));
+        qids.forEach((id) => { delete multiDraft[id]; });
+        const clearedCnt = store.clearQuizProgress(qids);
+        openClusterIds.add(cid);
+        if (showAnswers) showAnswers = false;
+        showToast(clearedCnt > 0 ? `已清空 ${cid} 本组 ${clearedCnt} 题记录，已展开可重做` : `${cid} 暂无已做记录，已展开本组`, "ok");
+        rerender();
+      });
+    });
     bodyEl.querySelectorAll("[data-dc-cancel]").forEach((b) => b.addEventListener("click", () => { delete multiDraft[b.dataset.dcCancel]; rerender(); }));
     bodyEl.querySelectorAll("[data-dc-submit]").forEach((b) => {
       b.addEventListener("click", () => {
