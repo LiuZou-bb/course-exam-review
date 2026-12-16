@@ -401,16 +401,7 @@
           "sourceQuizId": "Q-CH7-02",
           "chapterCode": "CH7",
           "stemText": "变容二极管直接调频电路中，变容二极管应工作在（ ）偏置状态。",
-          "stemImages": [
-            {
-              "origSrc": "./第七章_files/b228ca8a84f9227d326b08ccf9fbc944.png",
-              "relPath": "第七章_files/b228ca8a84f9227d326b08ccf9fbc944.png",
-              "suggestedFileName": "ch7_02_stem_1.png",
-              "sizeBytes": 25570,
-              "assetPath": "assets/quiz_images/ch7/ch7_02_stem_1.png",
-              "dataUri": ""
-            }
-          ],
+          "stemImages": [],
           "options": [
             {
               "key": "A",
@@ -444,16 +435,7 @@
           "sourceQuizId": "Q-CH7-03",
           "chapterCode": "CH7",
           "stemText": "间接调频是利用调相来实现调频的，但它应先对调制信号进行（ ）。",
-          "stemImages": [
-            {
-              "origSrc": "./第七章_files/c47677c7e8bd8fddeb853ea62a3dbedf.png",
-              "relPath": "第七章_files/c47677c7e8bd8fddeb853ea62a3dbedf.png",
-              "suggestedFileName": "ch7_03_stem_1.png",
-              "sizeBytes": 27677,
-              "assetPath": "assets/quiz_images/ch7/ch7_03_stem_1.png",
-              "dataUri": ""
-            }
-          ],
+          "stemImages": [],
           "options": [
             {
               "key": "A",

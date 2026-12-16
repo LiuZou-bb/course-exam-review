@@ -11,7 +11,7 @@
   "sourceFile": "第4章.html",
   "datasetVersion": "v1.0",
   "questionCount": 24,
-  "imageCount": 1,
+  "imageCount": 0,
   "questions": [
     {
       "id": "Q-CH4-01",
@@ -407,17 +407,8 @@
       "sourceFile": "第4章.html",
       "sourceIndex": 10,
       "type": "single",
-      "stemText": "虚拟静态点Q和斜率 是描述谐振高频功放动态线的重要参数,下列表述正确的是",
-      "stemImages": [
-        {
-          "origSrc": "./第4章_files/332014",
-          "relPath": "第4章_files/332014",
-          "suggestedFileName": "ch4_10_stem_1.png",
-          "sizeBytes": 223,
-          "assetPath": "assets/quiz_images/ch4/ch4_10_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemText": "虚拟静态点Q和斜率 $g_d$ 是描述谐振高频功放动态线的重要参数,下列表述正确的是",
+      "stemImages": [],
       "options": [
         {
           "key": "A",

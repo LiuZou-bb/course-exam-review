@@ -11,7 +11,7 @@
   "sourceFile": "第七章.html",
   "datasetVersion": "v1.0",
   "questionCount": 20,
-  "imageCount": 8,
+  "imageCount": 1,
   "questions": [
     {
       "id": "Q-CH7-01",
@@ -21,16 +21,7 @@
       "sourceIndex": 1,
       "type": "single",
       "stemText": "低频调制信号为 $u_\\Omega(t)=U_{\\Omega m}\\cos(\\Omega t)$，载波输出信号 $u_c(t)=U_m\\cos(\\omega_c t)$，下列表达式中为调相信号的是",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/4b1497695660e4a091dd85447f2a0354.png",
-          "relPath": "第七章_files/4b1497695660e4a091dd85447f2a0354.png",
-          "suggestedFileName": "ch7_01_stem_1.png",
-          "sizeBytes": 38504,
-          "assetPath": "assets/quiz_images/ch7/ch7_01_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "A",
@@ -73,16 +64,7 @@
       "sourceIndex": 2,
       "type": "single",
       "stemText": "变容二极管直接调频电路中，变容二极管应工作在（ ）偏置状态。",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/b228ca8a84f9227d326b08ccf9fbc944.png",
-          "relPath": "第七章_files/b228ca8a84f9227d326b08ccf9fbc944.png",
-          "suggestedFileName": "ch7_02_stem_1.png",
-          "sizeBytes": 25570,
-          "assetPath": "assets/quiz_images/ch7/ch7_02_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "A",
@@ -125,16 +107,7 @@
       "sourceIndex": 3,
       "type": "single",
       "stemText": "间接调频是利用调相来实现调频的，但它应先对调制信号进行（ ）。",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/c47677c7e8bd8fddeb853ea62a3dbedf.png",
-          "relPath": "第七章_files/c47677c7e8bd8fddeb853ea62a3dbedf.png",
-          "suggestedFileName": "ch7_03_stem_1.png",
-          "sizeBytes": 27677,
-          "assetPath": "assets/quiz_images/ch7/ch7_03_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "A",
@@ -177,16 +150,7 @@
       "sourceIndex": 4,
       "type": "single",
       "stemText": "采用频率-相位变换网络和相位检波器的鉴频器称为（ ）鉴频器。",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/a2cd966e7f1fb0008611b9ea9ca9c4bc.png",
-          "relPath": "第七章_files/a2cd966e7f1fb0008611b9ea9ca9c4bc.png",
-          "suggestedFileName": "ch7_04_stem_1.png",
-          "sizeBytes": 27982,
-          "assetPath": "assets/quiz_images/ch7/ch7_04_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "A",
@@ -229,16 +193,7 @@
       "sourceIndex": 5,
       "type": "single",
       "stemText": "如载波信号为 $u_c(t)=\\sin(2\\pi\\times 10^6 t)$，已调制波数学表达式为 $u(t)=\\sin(2\\pi\\times 10^6 t + 3\\sin 2\\pi\\times 10^3 t)$，则该已调波为",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/ea2bea9400f4bfa1dda555e66ee93136.png",
-          "relPath": "第七章_files/ea2bea9400f4bfa1dda555e66ee93136.png",
-          "suggestedFileName": "ch7_05_stem_1.png",
-          "sizeBytes": 15262,
-          "assetPath": "assets/quiz_images/ch7/ch7_05_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "A",
@@ -677,16 +632,7 @@
       "sourceIndex": 15,
       "type": "judge",
       "stemText": "调角信号的频谱包含无限对边频分量，它的频谱带宽趋于无穷大。",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/45e13935b2c08247978a83a28b483a20.png",
-          "relPath": "第七章_files/45e13935b2c08247978a83a28b483a20.png",
-          "suggestedFileName": "ch7_15_stem_1.png",
-          "sizeBytes": 27313,
-          "assetPath": "assets/quiz_images/ch7/ch7_15_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "对",
@@ -719,16 +665,7 @@
       "sourceIndex": 16,
       "type": "judge",
       "stemText": "调频波的特点是振幅不变，频率相位都同时随时间发生变化。",
-      "stemImages": [
-        {
-          "origSrc": "./第七章_files/b7febd65408094dfe65519f3823d9c89.png",
-          "relPath": "第七章_files/b7febd65408094dfe65519f3823d9c89.png",
-          "suggestedFileName": "ch7_16_stem_1.png",
-          "sizeBytes": 25458,
-          "assetPath": "assets/quiz_images/ch7/ch7_16_stem_1.png",
-          "dataUri": ""
-        }
-      ],
+      "stemImages": [],
       "options": [
         {
           "key": "对",
