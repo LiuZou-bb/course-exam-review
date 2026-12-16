@@ -197,9 +197,10 @@
       if (!isCorrect && !state.wrongIds.includes(qid)) state.wrongIds.push(qid);
       persist();
     },
-    clearQuizProgress(qids) {
+    clearQuizProgress(qids, opts) {
       const idSet = new Set(Array.isArray(qids) ? qids : []);
       if (!idSet.size) return 0;
+      const keepWrong = Boolean(opts && opts.keepWrong);
       let cleared = 0;
       idSet.forEach((qid) => {
         if (Object.prototype.hasOwnProperty.call(state.quizProgress, qid)) {
@@ -207,7 +208,9 @@
           cleared += 1;
         }
       });
-      state.wrongIds = (state.wrongIds || []).filter((id) => !idSet.has(id));
+      if (!keepWrong) {
+        state.wrongIds = (state.wrongIds || []).filter((id) => !idSet.has(id));
+      }
       persist();
       return cleared;
     },

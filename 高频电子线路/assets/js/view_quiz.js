@@ -188,6 +188,9 @@
     const wrongChoiceCount = st.wrongIds.filter((id) => validIds.has(id)).length;
     const favChoiceCount = st.favoriteIds.filter((id) => validIds.has(id)).length;
     const totalJudgeInReal = rawRealQs.filter((q) => q.type === "judge").length;
+    const answeredInList = list.filter((q) => st.quizProgress[q.id]).length;
+    const answeredInAll = allQs.filter((q) => st.quizProgress[q.id]).length;
+    const isFiltered = list.length !== allQs.length || filterState.mod !== "all" || filterState.type !== "all" || filterState.mode !== "all" || filterState.cat !== "all";
 
     container.innerHTML = `
       <div class="page-head" style="margin-bottom:12px;">
@@ -249,6 +252,8 @@
           <button type="button" class="btn btn-sm ${filterState.shuffleQuestions ? "active" : ""}" id="btn-toggle-shuf-q">🔀 题目乱序：${filterState.shuffleQuestions ? "开" : "关"}</button>
           <button type="button" class="btn btn-sm ${filterState.shuffleOptions ? "active" : ""}" id="btn-toggle-shuf-opt">🎲 选项乱序：${filterState.shuffleOptions ? "开" : "关"}</button>
           <button type="button" class="btn btn-sm" id="btn-reshuffle" title="对题目与选项生成全新随机顺序">🔄 重新洗牌</button>
+          <button type="button" class="btn btn-sm" id="btn-redo-list" title="${filterState.mode === "wrong" ? "清空当前错题作答记录（保留在错题本中原地重刷）" : "清空当前列表全部已做题记录，立即重新作答"}"${answeredInList === 0 ? ' style="opacity:.7;"' : ""}>↺ ${isFiltered ? "重做当前列表" : "重做全部"} (${answeredInList}/${list.length})</button>
+          ${isFiltered ? `<button type="button" class="btn btn-sm" id="btn-redo-all" title="清空课后测验刷题库全部已做题记录"${answeredInAll === 0 ? ' style="opacity:.7;"' : ""}>↺ 重做全库 (${answeredInAll}/${allQs.length})</button>` : ""}
           ${filterState.shuffleOptions ? `<span class="badge badge-cyan">单/多选自动映射原答案</span>` : ""}
         </div>
       </div>
@@ -354,7 +359,7 @@
             ${q._source === "imported" ? `<span class="badge badge-ok">本地导入</span>` : ""}
           </div>
           <div class="chip-list">
-            ${!isRecite && q.type === "multi" && prog && !isMultiEditing ? `<button type="button" class="btn btn-sm" data-redo-multi="${escHtml(q.id)}">↺ 重做</button>` : ""}
+            ${!isRecite && prog && !isMultiEditing ? `<button type="button" class="btn btn-sm" data-redo-q="${escHtml(q.id)}" data-redo-type="${q.type}">↺ 重做</button>` : ""}
             ${isWrong ? `<button type="button" class="btn btn-sm btn-ok" data-rm-wrong="${escHtml(q.id)}">移出错题</button>` : ""}
             <button type="button" class="btn btn-sm ${isFav ? "active" : ""}" data-fav-q="${escHtml(q.id)}">${isFav ? "★ 已藏" : "☆ 收藏"}</button>
           </div>
@@ -460,6 +465,50 @@
       renderQuiz(container);
     });
 
+    const redoListBtn = container.querySelector("#btn-redo-list");
+    if (redoListBtn) {
+      redoListBtn.addEventListener("click", () => {
+        const curSt = store.getState();
+        const doneIds = list.filter((q) => curSt.quizProgress[q.id]).map((q) => q.id);
+        if (doneIds.length === 0) {
+          showToast("当前列表暂无已做记录，可直接作答", "ok");
+          return;
+        }
+        const isAllList = list.length === allQs.length && filterState.mod === "all" && filterState.mode === "all";
+        if (isAllList && doneIds.length > 10 && !window.confirm(`确定清空全部 ${doneIds.length} 道已做题的作答记录并重做吗？`)) {
+          return;
+        }
+        doneIds.forEach((id) => { delete multiDraft[id]; });
+        const keepWrong = filterState.mode === "wrong";
+        const cleared = store.clearQuizProgress(doneIds, { keepWrong });
+        if (filterState.reciteMode) filterState.reciteMode = false;
+        showToast(keepWrong
+          ? `已清空本页 ${cleared} 道错题的作答状态，保留在错题本中供原地重刷`
+          : `已清空当前列表 ${cleared} 道题的作答记录，可重新刷题！`, "ok");
+        renderQuiz(container);
+      });
+    }
+
+    const redoAllBtn = container.querySelector("#btn-redo-all");
+    if (redoAllBtn) {
+      redoAllBtn.addEventListener("click", () => {
+        const curSt = store.getState();
+        const doneIds = allQs.filter((q) => curSt.quizProgress[q.id]).map((q) => q.id);
+        if (doneIds.length === 0) {
+          showToast("课后测验题库暂无已做记录，可直接作答", "ok");
+          return;
+        }
+        if (doneIds.length > 5 && !window.confirm(`确定清空课后测验全库 ${doneIds.length} 道已做题记录（并清空对应错题标记）重新刷题吗？`)) {
+          return;
+        }
+        doneIds.forEach((id) => { delete multiDraft[id]; });
+        const cleared = store.clearQuizProgress(doneIds);
+        if (filterState.reciteMode) filterState.reciteMode = false;
+        showToast(`已清空全库 ${cleared} 道题记录，开始新一轮刷题！`, "ok");
+        renderQuiz(container);
+      });
+    }
+
     const resetBtn = container.querySelector("#btn-reset-qfilter");
     if (resetBtn) resetBtn.addEventListener("click", () => {
       filterState.mod = "all"; filterState.type = "all"; filterState.mode = "all"; filterState.cat = "all"; filterState.subCat = "all";
@@ -487,7 +536,18 @@
       });
     });
 
-    container.querySelectorAll("[data-redo-multi]").forEach((b) => b.addEventListener("click", () => { multiDraft[b.dataset.redoMulti] = []; renderQuiz(container); }));
+    container.querySelectorAll("[data-redo-q]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.redoQ;
+        const type = b.dataset.redoType;
+        if (type === "multi") {
+          multiDraft[qid] = [];
+        } else {
+          store.clearQuizProgress([qid], { keepWrong: filterState.mode === "wrong" });
+        }
+        renderQuiz(container);
+      });
+    });
     container.querySelectorAll("[data-cancel-multi]").forEach((b) => b.addEventListener("click", () => { delete multiDraft[b.dataset.cancelMulti]; renderQuiz(container); }));
     container.querySelectorAll("[data-submit-multi]").forEach((b) => {
       b.addEventListener("click", () => {
