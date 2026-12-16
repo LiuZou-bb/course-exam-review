@@ -189,7 +189,7 @@
     }
   ],
   "quizCoverage": {
-    "verifiedTotal": 92,
+    "verifiedTotal": 117,
     "extraTotal": 10,
     "validImagesTotal": 67,
     "modules": [
@@ -223,11 +223,11 @@
       {
         "moduleId": "quiz_ch6",
         "chapterCode": "CH6",
-        "label": "第 6 章测验（待开放）",
+        "label": "第6章 振幅调制与解调",
         "file": "data/quiz_ch6.json",
-        "count": 0,
-        "images": 0,
-        "status": "pending_release"
+        "count": 25,
+        "images": 3,
+        "status": "ready"
       },
       {
         "moduleId": "quiz_ch7",

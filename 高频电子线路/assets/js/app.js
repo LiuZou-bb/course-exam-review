@@ -32,8 +32,10 @@
   function syncChrome(route) {
     const store = window.HF_APP.store;
     const st = store.getState();
-    const allQs = store.getAllQuestions();
+    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
     const doneQs = allQs.filter((q) => st.quizProgress[q.id]).length;
+    const validIds = new Set(allQs.map((q) => q.id));
+    const wrongCnt = st.wrongIds.filter((id) => validIds.has(id)).length;
     const mods = store.getAllQuizModules();
     const ch6Ready = mods.quiz_ch6 && (mods.quiz_ch6.questions || []).length > 0;
 
@@ -42,15 +44,15 @@
 
     const wrongBadge = document.getElementById("nav-wrong-badge");
     if (wrongBadge) {
-      wrongBadge.textContent = `${st.wrongIds.length} 错`;
-      wrongBadge.classList.toggle("hidden", st.wrongIds.length === 0);
+      wrongBadge.textContent = `${wrongCnt} 错`;
+      wrongBadge.classList.toggle("hidden", wrongCnt === 0);
     }
 
     const statusBtn = document.getElementById("sidebar-quiz-status");
     if (statusBtn) {
       statusBtn.textContent = ch6Ready
-        ? `已载入 ${allQs.length} 题 · CH6 已热接入 ✓`
-        : `已载入 ${allQs.length} 题 · CH6 待接入（点此导入）`;
+        ? `已载入 ${allQs.length} 道选择题 · CH6 已入库 ✓`
+        : `已载入 ${allQs.length} 道选择题 · CH6 待接入`;
     }
 
     const storageNotice = document.getElementById("storage-notice");

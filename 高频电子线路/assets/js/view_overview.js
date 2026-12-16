@@ -11,7 +11,7 @@
     const validCardIds = new Set(chaps.flatMap((c) => (c.knowledgeCards || []).map((kc) => kc.id)));
     const totalCards = validCardIds.size;
     const masteredCnt = Object.keys(st.masteredCards || {}).filter((id) => validCardIds.has(id)).length;
-    const allQs = store.getAllQuestions();
+    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
     const doneQs = allQs.filter((q) => st.quizProgress[q.id]).length;
     const rightQs = allQs.filter((q) => st.quizProgress[q.id] && st.quizProgress[q.id].isCorrect).length;
     const judgeTotal = (djf.judgeQuestions || []).length || 20;

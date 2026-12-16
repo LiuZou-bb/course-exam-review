@@ -4,12 +4,12 @@
   window.HF_DATA.quizModules = window.HF_DATA.quizModules || {};
   window.HF_DATA.quizClusters = {
   "schemaVersion": "1.0",
-  "version": "v3.0-choice-only",
+  "version": "v3.1-choice-only-with-ch6",
   "choiceOnly": true,
-  "totalClusters": 16,
-  "regularClusters": 15,
+  "totalClusters": 21,
+  "regularClusters": 20,
   "soloClusters": 1,
-  "totalQuestions": 76,
+  "totalQuestions": 101,
   "clusters": [
     {
       "id": "CL-01",
@@ -250,8 +250,128 @@
       ]
     },
     {
-      "id": "CL-11",
+      "id": "CL-16",
       "order": 11,
+      "groupType": "concept",
+      "category": "concept",
+      "subCategory": "concept",
+      "subLabel": "概念记忆组",
+      "chapterTag": "第6章",
+      "title": "AM / DSB / SSB 频谱、带宽与数学表达式",
+      "redline": "AM 带宽 $BW_{AM}=2F_{\\max}$、信息全在上下边频 $f_c\\pm F$（幅值 $\\frac{m_a U_{cm}}{2}$）；DSB 抑载波只剩上下两边频。",
+      "keyPoints": [
+        "普通 AM 表达式：$u_{AM}(t)=U_{cm}(1+m_a\\cos\\Omega t)\\cos\\omega_c t$（括号内低频 $\\Omega$，括号外高频 $\\omega_c$）；包络 $U_{AM}(t)=U_{cm}+k_a u_\\Omega(t)$。",
+        "边频最大幅值 $\\frac{m_a U_{cm}}{2}$，载频 $f_c$ 不带信息，信息全在 $f_c+F$ 与 $f_c-F$；带宽 $BW_{AM}=2F_{\\max}$。",
+        "DSB 去掉载波为 $k_a U_{\\Omega m}U_{cm}\\cos\\Omega t\\cos\\omega_c t$ 或 $m_a U_{cm}\\cos\\Omega t\\cos\\omega_c t$（绝不是 $m_a U_{\\Omega m}$）。"
+      ],
+      "memoryHook": "带宽2F、边频maUcm/2、信息全在fc±F、括号内Ω外ωc！",
+      "questionIds": [
+        "Q-CH6-01",
+        "Q-CH6-02",
+        "Q-CH6-12",
+        "Q-CH6-13",
+        "Q-CH6-14",
+        "Q-CH6-15",
+        "Q-CH6-19"
+      ]
+    },
+    {
+      "id": "CL-17",
+      "order": 12,
+      "groupType": "concept",
+      "category": "concept",
+      "subCategory": "concept",
+      "subLabel": "概念记忆组",
+      "chapterTag": "第6章",
+      "title": "高/低电平调幅、平衡调幅器与 SSB 产生方法",
+      "redline": "高电平（丙类功放、调制功放合二为一）只产 AM，低电平全能产 AM/DSB/SSB；平衡调幅抵消载波；SSB 用滤波法或移相法。",
+      "keyPoints": [
+        "高电平调幅：在丙类功放中合二为一，仅产 AM；集电极调幅=过压区控 $V_{CC}$；基极调幅=欠压区且 $u_c,u_\\Omega$ 同加基极。",
+        "低电平调幅可产 AM/DSB/SSB；二极管平衡调幅器核心作用是抵消载波。",
+        "产生 SSB 的两大经典法：滤波法、移相法（中和/失配属第 3 章稳态措施）。"
+      ],
+      "memoryHook": "高电平只产AM（集电极过压/基极欠压），平衡抵消载波，SSB滤波或移相！",
+      "questionIds": [
+        "Q-CH6-03",
+        "Q-CH6-04",
+        "Q-CH6-05",
+        "Q-CH6-20",
+        "Q-CH6-21",
+        "Q-CH6-22"
+      ]
+    },
+    {
+      "id": "CL-18",
+      "order": 13,
+      "groupType": "practice",
+      "category": "non_concept",
+      "subCategory": "diagram",
+      "subLabel": "公式与波形",
+      "chapterTag": "第6章",
+      "title": "包络检波器原理、$K_d/\\theta/R_i$ 公式与 b/c 点波形",
+      "redline": "包络检波只解 AM；$U_{BZ}=0$ 时 $\\theta\\approx\\sqrt[3]{3\\pi r_d/R_L}$、$K_d=\\cos\\theta$（理想为 1）、$R_i\\approx R_L/2$；隔直电容 $C_c$ 前带直流、后纯正弦。",
+      "keyPoints": [
+        "大信号峰值包络检波只能解调普通 AM（不能解 DSB/SSB）。",
+        "核心公式（口径 K3）：$K_d=\\cos\\theta$（理想 $r_d=0 \\Rightarrow K_d=1$，绝非 0）、$\\theta\\approx\\sqrt[3]{3\\pi r_d/R_L}$、输入电阻 $R_i\\approx R_L/2$。",
+        "看隔直电容 $C_c$：$b$ 点在 $C_c$ 前=带正直流偏置的平滑低频正弦；$c$ 点在 $C_c$ 后=正负对称纯低频正弦。"
+      ],
+      "memoryHook": "包络只解AM、理想Kd=1、Cc前带直流、Cc后纯正弦！",
+      "questionIds": [
+        "Q-CH6-06",
+        "Q-CH6-16",
+        "Q-CH6-17",
+        "Q-CH6-18"
+      ]
+    },
+    {
+      "id": "CL-19",
+      "order": 14,
+      "groupType": "practice",
+      "category": "non_concept",
+      "subCategory": "formula",
+      "subLabel": "失真与交直流负载",
+      "chapterTag": "第6章",
+      "title": "包络检波惰性失真、底部切割失真与交直流负载",
+      "redline": "不惰性：$R_L C_L \\le \\frac{\\sqrt{1-m_a^2}}{m_a\\Omega}$（$F$ 增易惰性）；不割底：$m_a \\le \\frac{R_\\Omega}{R_L}$（交直流电阻差越大越易割底）。",
+      "keyPoints": [
+        "惰性失真：调制频率 $F$ 增大、放电太慢跟不上包络下降；公式分母必含 $m_a\\Omega$。",
+        "底部切割失真：交流负载 $R_\\Omega < R_L$ 引起，相差越大越易割底；条件 $m_a \\le R_\\Omega / R_L$（交除直）。",
+        "电位器 $R_2$ 居中：直流 $C_c$ 开路 $R_L=R_1+R_2$；交流 $C_c$ 短路 $R_\\Omega=R_1+R_2/2+(R_2/2)\\parallel R_{i2}$。"
+      ],
+      "memoryHook": "F增易惰性(分母maΩ)，交直差大易割底(交除直)，直流全串交流中点并Ri2！",
+      "questionIds": [
+        "Q-CH6-08",
+        "Q-CH6-09",
+        "Q-CH6-23",
+        "Q-CH6-24"
+      ]
+    },
+    {
+      "id": "CL-20",
+      "order": 15,
+      "groupType": "concept",
+      "category": "concept",
+      "subCategory": "concept",
+      "subLabel": "概念记忆组",
+      "chapterTag": "第6章",
+      "title": "检波线性频谱搬移本质与同步检波器组成",
+      "redline": "检波是把边带线性搬回低频；同步检波万能通吃 AM/DSB/SSB，本地载波须与输入载波同频同相。",
+      "keyPoints": [
+        "检波本质：线性频谱搬移（把载波附近的边带不失真搬到低频段）。",
+        "同步检波通吃 AM/DSB/SSB；“同步”指本地载波与输入信号载波严格同频、同相。",
+        "组成：相乘型=乘法器+低通滤波器；相加型=相加器+包络检波器（加恢复载波）。"
+      ],
+      "memoryHook": "检波线性搬边带、同步通吃三调幅、同频同相、相乘配低通相加配包络！",
+      "questionIds": [
+        "Q-CH6-07",
+        "Q-CH6-10",
+        "Q-CH6-11",
+        "Q-CH6-25"
+      ]
+    },
+    {
+      "id": "CL-11",
+      "order": 16,
       "groupType": "concept",
       "category": "concept",
       "subCategory": "formula",
@@ -271,7 +391,7 @@
     },
     {
       "id": "CL-12",
-      "order": 12,
+      "order": 17,
       "groupType": "concept",
       "category": "concept",
       "subCategory": "concept",
@@ -295,7 +415,7 @@
     },
     {
       "id": "CL-13",
-      "order": 13,
+      "order": 18,
       "groupType": "practice",
       "category": "non_concept",
       "subCategory": "diagram",
@@ -321,7 +441,7 @@
     },
     {
       "id": "CL-14",
-      "order": 14,
+      "order": 19,
       "groupType": "concept",
       "category": "concept",
       "subCategory": "concept",
@@ -341,7 +461,7 @@
     },
     {
       "id": "CL-15",
-      "order": 15,
+      "order": 20,
       "groupType": "practice",
       "category": "non_concept",
       "subCategory": "calc",
@@ -365,7 +485,7 @@
     },
     {
       "id": "CL-SOLO",
-      "order": 16,
+      "order": 21,
       "groupType": "solo",
       "category": "solo",
       "subCategory": "solo",

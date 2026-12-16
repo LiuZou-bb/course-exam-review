@@ -133,7 +133,9 @@
 
     const mods = store.getAllQuizModules();
     const st = store.getState();
-    const allQs = store.getAllQuestions();
+    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
+    const validIds = new Set(allQs.map((q) => q.id));
+    if (filterState.type === "judge") filterState.type = "all";
     if (filterState.shuffleQuestions && qRankMap.size < allQs.length) reshuffleQuestions(allQs);
 
     const modOrder = ["quiz_ch1_2", "quiz_ch3", "quiz_ch4", "quiz_ch6", "quiz_ch7", "quiz_ch8_extra"];
@@ -175,9 +177,12 @@
 
     const hasImported = store.hasImportedModules();
 
+    const wrongChoiceCount = st.wrongIds.filter((id) => validIds.has(id)).length;
+    const favChoiceCount = st.favoriteIds.filter((id) => validIds.has(id)).length;
+
     container.innerHTML = `
       <div class="page-head" style="margin-bottom:12px;">
-        <h1 class="page-title">✏️ 课后测验刷题库（${allQs.length} 题）</h1>
+        <h1 class="page-title">✏️ 课后测验选择题库（${allQs.length} 题 · 纯选择题）</h1>
         <div class="chip-list">
           <button type="button" class="btn btn-primary btn-sm" id="btn-open-import">📥 导入章节 JSON</button>
           ${hasImported ? `<button type="button" class="btn btn-danger btn-sm" id="btn-restore-baseline">↺ 还原基线</button>` : ""}
@@ -189,7 +194,7 @@
           <strong style="font-size:13px;">章节：</strong>
           <button type="button" class="btn btn-sm ${filterState.mod === "all" ? "active" : ""}" data-qmod="all">全部 (${allQs.length})</button>
           ${modList.map((m) => {
-            const cnt = (m.questions || []).length;
+            const cnt = (m.questions || []).filter((q) => q.type === "single" || q.type === "multi").length;
             const label = m.status === "pending_release" && cnt === 0
               ? `${m.chapterCode} 待开放`
               : `${m.chapterCode} (${cnt})${m._source === "imported" ? "★" : ""}`;
@@ -198,15 +203,15 @@
         </div>
         <div class="toolbar" style="margin-bottom:8px;">
           <strong style="font-size:13px;">题型：</strong>
-          ${[["all", "全部"], ["single", "单选"], ["judge", "判断"], ["multi", "多选"]].map(([k, l]) =>
+          ${[["all", "全部"], ["single", "单选"], ["multi", "多选"]].map(([k, l]) =>
             `<button type="button" class="btn btn-sm ${filterState.type === k ? "active" : ""}" data-qtype="${k}">${l}</button>`
           ).join("")}
           <strong style="font-size:13px;margin-left:6px;">模式：</strong>
           ${[
             ["all", "全部"],
             ["unanswered", "未做"],
-            ["wrong", `错题本 (${st.wrongIds.length})`],
-            ["fav", `收藏 (${st.favoriteIds.length})`],
+            ["wrong", `错题本 (${wrongChoiceCount})`],
+            ["fav", `收藏 (${favChoiceCount})`],
           ].map(([k, l]) =>
             `<button type="button" class="btn btn-sm ${filterState.mode === k ? "active" : ""}" data-qmode="${k}">${l}</button>`
           ).join("")}
