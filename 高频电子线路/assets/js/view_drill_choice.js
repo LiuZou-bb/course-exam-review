@@ -150,7 +150,7 @@
     const st = store.getState();
     const { showToast, renderMath, pulseAnchor } = window.HF_APP.utils;
     const allClusters = (window.HF_DATA && window.HF_DATA.quizClusters && window.HF_DATA.quizClusters.clusters) || [];
-    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
+    const allQs = store.getAllQuestions().filter((q) => q._moduleId !== "quiz_ch8_extra" && (q.type === "single" || q.type === "multi"));
     const qById = new Map(allQs.map((q) => [q.id, q]));
 
     if (params && params.cluster) {

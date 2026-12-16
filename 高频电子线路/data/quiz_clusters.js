@@ -4,12 +4,12 @@
   window.HF_DATA.quizModules = window.HF_DATA.quizModules || {};
   window.HF_DATA.quizClusters = {
   "schemaVersion": "1.0",
-  "version": "v3.1-choice-only-with-ch6",
+  "version": "v3.2-real-quiz-choice-only",
   "choiceOnly": true,
-  "totalClusters": 21,
-  "regularClusters": 20,
+  "totalClusters": 19,
+  "regularClusters": 18,
   "soloClusters": 1,
-  "totalQuestions": 101,
+  "totalQuestions": 94,
   "clusters": [
     {
       "id": "CL-01",
@@ -440,52 +440,8 @@
       ]
     },
     {
-      "id": "CL-14",
-      "order": 19,
-      "groupType": "concept",
-      "category": "concept",
-      "subCategory": "concept",
-      "subLabel": "概念知识组",
-      "chapterTag": "第8章",
-      "title": "变频核心功能、组成与带通滤波器",
-      "redline": "变频只把已调波【载频】变固定中频（调制规律不变）；变频器 = 混频器 + 【本地振荡器】，输出必用【带通】滤波器。",
-      "keyPoints": [
-        "核心功能：将已调波的【载频（中心频率）】变换成固定的中频频率 $f_I$，调制规律保持不变。",
-        "电路组成：变频器由混频器和【本地振荡器】组成；混频器输出端必须采用【带通】滤波器取出中频（严防误选低通）。"
-      ],
-      "memoryHook": "变频只搬载频定中频，混频配本振，输出必接【带通】滤波器！",
-      "questionIds": [
-        "Q-CH8-01",
-        "Q-CH8-02"
-      ]
-    },
-    {
-      "id": "CL-15",
-      "order": 20,
-      "groupType": "practice",
-      "category": "non_concept",
-      "subCategory": "calc",
-      "subLabel": "定量速算",
-      "chapterTag": "第8章",
-      "title": "混频高低中频、镜像干扰与 P323 哨声免计算器速算",
-      "redline": "全组只背 3 个加减算式：高低中频 $f_L\\pm f_s$、高本振镜像 $f_s+2f_I$、P323 哨声 $2f_s-f_L$（三次项只出 $p+q\\le 3$）。",
-      "keyPoints": [
-        "低中频（差频）$|f_L-f_s|$，高中频（和频）$f_L+f_s$（如 $8.8\\mp 6.3 = 2.5 / 15.1\\text{ MHz}$）。",
-        "高本振 $f_L=f_s+f_I$，镜像频率 $f_n=f_s+2f_I$：AM 中波加 $930\\text{ kHz}$（$640\\to 1570$），FM 广播加 $21.4\\text{ MHz}$（$98.0\\to 119.4$）。",
-        "组合频率 $|p f_L\\pm q f_s|$：P323 干扰哨声源自三次项 $2f_s-f_L$（$p=1,q=2$）；三次方项只能产生 $p+q\\le 3$ 的分量。"
-      ],
-      "memoryHook": "差和频 $|f_L\\pm f_s|$，AM 镜像加 930、FM 加 21.4，哨声记 $2f_s-f_L$、三次项不超 3 阶。",
-      "questionIds": [
-        "Q-CH8-03",
-        "Q-CH8-04",
-        "Q-CH8-05",
-        "Q-CH8-06",
-        "Q-CH8-07"
-      ]
-    },
-    {
       "id": "CL-SOLO",
-      "order": 21,
+      "order": 19,
       "groupType": "solo",
       "category": "solo",
       "subCategory": "solo",
@@ -508,6 +464,7 @@
         "Q-CH4-16"
       ]
     }
-  ]
+  ],
+  "excludeCh8Extra": true
 };
 })();

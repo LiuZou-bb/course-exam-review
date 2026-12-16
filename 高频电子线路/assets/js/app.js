@@ -32,7 +32,7 @@
   function syncChrome(route) {
     const store = window.HF_APP.store;
     const st = store.getState();
-    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
+    const allQs = store.getAllQuestions().filter((q) => q._moduleId !== "quiz_ch8_extra" && (q.type === "single" || q.type === "multi"));
     const doneQs = allQs.filter((q) => st.quizProgress[q.id]).length;
     const validIds = new Set(allQs.map((q) => q.id));
     const wrongCnt = st.wrongIds.filter((id) => validIds.has(id)).length;

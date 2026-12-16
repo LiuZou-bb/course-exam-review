@@ -319,8 +319,9 @@
           低中频（差频）$f_I = |f_L - f_s|$；高中频（和频）$f_I = f_L + f_s$；高本振（$f_L = f_s + f_I$）时镜像干扰 $f_n = f_s + 2f_I$。
         </div>
         <div class="chip-list">
-          <a href="#/drill" class="btn btn-primary btn-sm">📘 去选择知识组背 ${allQs.length} 道选择题</a>
-          <a href="#/quiz" class="btn btn-sm">✏️ 再去原刷题库双乱序抽检</a>
+          <a href="#/drill" class="btn btn-primary btn-sm">📘 去选择知识组背 ${allQs.length} 道课后选择题</a>
+          <a href="#/quiz" class="btn btn-sm">✏️ 去课后测验库双乱序抽检</a>
+          <a href="#/chapter/ch8" class="btn btn-sm">⚡ 去第 8 章精讲练混频 2 分题</a>
         </div>
       </section>
     `;
@@ -335,7 +336,7 @@
 
     const djf = D.drillJudgeFill || {};
     const bpTopics = (D.bigProblems && D.bigProblems.topics) || [];
-    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
+    const allQs = store.getAllQuestions().filter((q) => q._moduleId !== "quiz_ch8_extra" && (q.type === "single" || q.type === "multi"));
     const repJudges = getAllJudges(djf);
     const repFills = getAllFills(djf);
     const scoreInfo = calcLockedScore(st, repJudges, repFills, allQs);

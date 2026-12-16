@@ -218,7 +218,13 @@ def main():
     validate_core_modules(core_map, raw_map)
     total_q, img_records = validate_quiz_modules(quiz_map)
     is_choice_only = bool(core_map["quiz_clusters"].get("choiceOnly"))
-    all_quiz_by_id = {q["id"]: q for m in quiz_map.values() for q in m.get("questions", [])}
+    exclude_ch8 = bool(core_map["quiz_clusters"].get("excludeCh8Extra"))
+    all_quiz_by_id = {
+        q["id"]: q
+        for mname, m in quiz_map.items()
+        if not (exclude_ch8 and mname == "quiz_ch8_extra")
+        for q in m.get("questions", [])
+    }
     expected_ids = {qid for qid, q in all_quiz_by_id.items() if (not is_choice_only or q.get("type") in ("single", "multi"))}
     cluster_q_ids = {qid for cl in core_map["quiz_clusters"]["clusters"] for qid in cl.get("questionIds", [])}
     assert cluster_q_ids == expected_ids, f"quiz_clusters 题号集合与目标题集不完全一致: 差集 {cluster_q_ids ^ expected_ids}"

@@ -6,6 +6,7 @@
     mode: "all",
     cat: "all",       // all | concept | non_concept
     subCat: "all",    // all | formula | calc | diagram
+    excludeJudge: true,
     reciteMode: false,
     focusQid: "",
     shuffleQuestions: false,
@@ -133,14 +134,21 @@
 
     const mods = store.getAllQuizModules();
     const st = store.getState();
-    const allQs = store.getAllQuestions().filter((q) => q.type === "single" || q.type === "multi");
+    const rawRealQs = store.getAllQuestions().filter((q) => q._moduleId !== "quiz_ch8_extra");
+    if (params && params.q) {
+      const targetQ = rawRealQs.find((x) => x.id === params.q);
+      if (targetQ && targetQ.type === "judge") filterState.excludeJudge = false;
+    }
+    const allQs = filterState.excludeJudge
+      ? rawRealQs.filter((q) => q.type !== "judge")
+      : rawRealQs;
     const validIds = new Set(allQs.map((q) => q.id));
-    if (filterState.type === "judge") filterState.type = "all";
+    if (filterState.excludeJudge && filterState.type === "judge") filterState.type = "all";
     if (filterState.shuffleQuestions && qRankMap.size < allQs.length) reshuffleQuestions(allQs);
 
-    const modOrder = ["quiz_ch1_2", "quiz_ch3", "quiz_ch4", "quiz_ch6", "quiz_ch7", "quiz_ch8_extra"];
+    const modOrder = ["quiz_ch1_2", "quiz_ch3", "quiz_ch4", "quiz_ch6", "quiz_ch7"];
     const modList = modOrder
-      .concat(Object.keys(mods).filter((k) => !modOrder.includes(k)))
+      .concat(Object.keys(mods).filter((k) => !modOrder.includes(k) && k !== "quiz_ch8_extra"))
       .map((k) => mods[k])
       .filter(Boolean);
 
@@ -179,11 +187,13 @@
 
     const wrongChoiceCount = st.wrongIds.filter((id) => validIds.has(id)).length;
     const favChoiceCount = st.favoriteIds.filter((id) => validIds.has(id)).length;
+    const totalJudgeInReal = rawRealQs.filter((q) => q.type === "judge").length;
 
     container.innerHTML = `
       <div class="page-head" style="margin-bottom:12px;">
-        <h1 class="page-title">✏️ 课后测验选择题库（${allQs.length} 题 · 纯选择题）</h1>
+        <h1 class="page-title">✏️ 课后测验刷题库（${allQs.length} 题${filterState.excludeJudge ? " · 已排除判断" : " · 含原版判断"}）</h1>
         <div class="chip-list">
+          <a href="#/chapter/ch8" class="btn btn-sm">⚡ 第8章混频2分题 →</a>
           <button type="button" class="btn btn-primary btn-sm" id="btn-open-import">📥 导入章节 JSON</button>
           ${hasImported ? `<button type="button" class="btn btn-danger btn-sm" id="btn-restore-baseline">↺ 还原基线</button>` : ""}
         </div>
@@ -194,7 +204,7 @@
           <strong style="font-size:13px;">章节：</strong>
           <button type="button" class="btn btn-sm ${filterState.mod === "all" ? "active" : ""}" data-qmod="all">全部 (${allQs.length})</button>
           ${modList.map((m) => {
-            const cnt = (m.questions || []).filter((q) => q.type === "single" || q.type === "multi").length;
+            const cnt = (m.questions || []).filter((q) => !filterState.excludeJudge || q.type !== "judge").length;
             const label = m.status === "pending_release" && cnt === 0
               ? `${m.chapterCode} 待开放`
               : `${m.chapterCode} (${cnt})${m._source === "imported" ? "★" : ""}`;
@@ -203,9 +213,13 @@
         </div>
         <div class="toolbar" style="margin-bottom:8px;">
           <strong style="font-size:13px;">题型：</strong>
-          ${[["all", "全部"], ["single", "单选"], ["multi", "多选"]].map(([k, l]) =>
+          ${(filterState.excludeJudge
+            ? [["all", "全部"], ["single", "单选"], ["multi", "多选"]]
+            : [["all", "全部"], ["single", "单选"], ["multi", "多选"], ["judge", `判断 (${totalJudgeInReal})`]]
+          ).map(([k, l]) =>
             `<button type="button" class="btn btn-sm ${filterState.type === k ? "active" : ""}" data-qtype="${k}">${l}</button>`
           ).join("")}
+          <button type="button" class="btn btn-sm ${filterState.excludeJudge ? "btn-ok active" : ""}" id="btn-toggle-exclude-judge" title="学习通课后测验含 ${totalJudgeInReal} 道判断题，开启此项仅刷纯选择题">🚫 排除判断：${filterState.excludeJudge ? "开" : "关"}</button>
           <strong style="font-size:13px;margin-left:6px;">模式：</strong>
           ${[
             ["all", "全部"],
@@ -399,6 +413,12 @@
     }));
     container.querySelectorAll("[data-jump-q]").forEach((b) => b.addEventListener("click", () => pulseAnchor(b.dataset.jumpQ)));
 
+    container.querySelector("#btn-toggle-exclude-judge").addEventListener("click", () => {
+      filterState.excludeJudge = !filterState.excludeJudge;
+      if (filterState.excludeJudge && filterState.type === "judge") filterState.type = "all";
+      showToast(filterState.excludeJudge ? "已排除课后测验判断题，仅刷 94 道纯选择题" : "已显示课后测验原版判断题（含 23 道判断）", "ok");
+      renderQuiz(container);
+    });
     container.querySelector("#btn-toggle-recite").addEventListener("click", () => {
       filterState.reciteMode = !filterState.reciteMode;
       showToast(filterState.reciteMode ? "已开启背题记忆模式（直接高亮答案与秒记口诀）" : "已切回刷题自测模式（隐藏答案）", "ok");
