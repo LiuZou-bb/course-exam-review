@@ -95,7 +95,7 @@
           ${ch.id === "ch6" ? `
             <div class="chip-list">
               <a href="#/quiz?mod=quiz_ch6" class="btn btn-primary btn-sm">✏️ 直接刷第 6 章全部 25 道课后选择题</a>
-              <a href="#/drill" class="btn btn-sm">📘 去选择知识组背第 6 章（CL-16~20）</a>
+              <a href="#/drill" class="btn btn-sm">📘 去选择知识组背第 6 章（概念 CL-16~19 / 公式识图 CL-20~22）</a>
             </div>
           ` : (ch.relatedQuizIds || []).length ? `
             <div class="chip-list">

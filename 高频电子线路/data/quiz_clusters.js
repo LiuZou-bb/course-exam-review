@@ -6,8 +6,8 @@
   "schemaVersion": "1.0",
   "version": "v3.2-real-quiz-choice-only",
   "choiceOnly": true,
-  "totalClusters": 19,
-  "regularClusters": 18,
+  "totalClusters": 21,
+  "regularClusters": 20,
   "soloClusters": 1,
   "totalQuestions": 94,
   "clusters": [
@@ -257,21 +257,15 @@
       "subCategory": "concept",
       "subLabel": "概念记忆组",
       "chapterTag": "第6章",
-      "title": "AM / DSB / SSB 频谱、带宽与数学表达式",
-      "redline": "AM 带宽 $BW_{AM}=2F_{\\max}$、信息全在上下边频 $f_c\\pm F$（幅值 $\\frac{m_a U_{cm}}{2}$）；DSB 抑载波只剩上下两边频。",
+      "title": "AM / DSB 频谱结构与信息载体",
+      "redline": "AM 载频 $f_c$ 不带信息，信息全在上、下边频 $f_c\\pm F$；DSB 抑制载波，单音仅剩上、下两个边频。",
       "keyPoints": [
-        "普通 AM 表达式：$u_{AM}(t)=U_{cm}(1+m_a\\cos\\Omega t)\\cos\\omega_c t$（括号内低频 $\\Omega$，括号外高频 $\\omega_c$）；包络 $U_{AM}(t)=U_{cm}+k_a u_\\Omega(t)$。",
-        "边频最大幅值 $\\frac{m_a U_{cm}}{2}$，载频 $f_c$ 不带信息，信息全在 $f_c+F$ 与 $f_c-F$；带宽 $BW_{AM}=2F_{\\max}$。",
-        "DSB 去掉载波为 $k_a U_{\\Omega m}U_{cm}\\cos\\Omega t\\cos\\omega_c t$ 或 $m_a U_{cm}\\cos\\Omega t\\cos\\omega_c t$（绝不是 $m_a U_{\\Omega m}$）。"
+        "单音 DSB 抑载波，频谱仅含上、下两个边频（$f_c+F$ 与 $f_c-F$）。",
+        "普通 AM 频谱由 $f_c$ 与 $f_c\\pm F$ 组成，调制信息完全包含在 $f_c+F$ 和 $f_c-F$ 中。"
       ],
-      "memoryHook": "带宽2F、边频maUcm/2、信息全在fc±F、括号内Ω外ωc！",
+      "memoryHook": "DSB只剩上下两边频，AM信息全在fc±F！",
       "questionIds": [
-        "Q-CH6-01",
         "Q-CH6-02",
-        "Q-CH6-12",
-        "Q-CH6-13",
-        "Q-CH6-14",
-        "Q-CH6-15",
         "Q-CH6-19"
       ]
     },
@@ -284,9 +278,9 @@
       "subLabel": "概念记忆组",
       "chapterTag": "第6章",
       "title": "高/低电平调幅、平衡调幅器与 SSB 产生方法",
-      "redline": "高电平（丙类功放、调制功放合二为一）只产 AM，低电平全能产 AM/DSB/SSB；平衡调幅抵消载波；SSB 用滤波法或移相法。",
+      "redline": "高电平（丙类功放合二为一）只产 AM，低电平全产 AM/DSB/SSB；平衡调幅抵消载波；SSB 用滤波法或移相法。",
       "keyPoints": [
-        "高电平调幅：在丙类功放中合二为一，仅产 AM；集电极调幅=过压区控 $V_{CC}$；基极调幅=欠压区且 $u_c,u_\\Omega$ 同加基极。",
+        "高电平调幅在丙类功放中合二为一，仅产 AM；集电极调幅=过压区控 $V_{CC}$，基极调幅=欠压区且 $u_c,u_\\Omega$ 同加基极。",
         "低电平调幅可产 AM/DSB/SSB；二极管平衡调幅器核心作用是抵消载波。",
         "产生 SSB 的两大经典法：滤波法、移相法（中和/失配属第 3 章稳态措施）。"
       ],
@@ -303,66 +297,21 @@
     {
       "id": "CL-18",
       "order": 13,
-      "groupType": "practice",
-      "category": "non_concept",
-      "subCategory": "diagram",
-      "subLabel": "公式与波形",
-      "chapterTag": "第6章",
-      "title": "包络检波器原理、$K_d/\\theta/R_i$ 公式与 b/c 点波形",
-      "redline": "包络检波只解 AM；$U_{BZ}=0$ 时 $\\theta\\approx\\sqrt[3]{3\\pi r_d/R_L}$、$K_d=\\cos\\theta$（理想为 1）、$R_i\\approx R_L/2$；隔直电容 $C_c$ 前带直流、后纯正弦。",
-      "keyPoints": [
-        "大信号峰值包络检波只能解调普通 AM（不能解 DSB/SSB）。",
-        "核心公式（口径 K3）：$K_d=\\cos\\theta$（理想 $r_d=0 \\Rightarrow K_d=1$，绝非 0）、$\\theta\\approx\\sqrt[3]{3\\pi r_d/R_L}$、输入电阻 $R_i\\approx R_L/2$。",
-        "看隔直电容 $C_c$：$b$ 点在 $C_c$ 前=带正直流偏置的平滑低频正弦；$c$ 点在 $C_c$ 后=正负对称纯低频正弦。"
-      ],
-      "memoryHook": "包络只解AM、理想Kd=1、Cc前带直流、Cc后纯正弦！",
-      "questionIds": [
-        "Q-CH6-06",
-        "Q-CH6-16",
-        "Q-CH6-17",
-        "Q-CH6-18"
-      ]
-    },
-    {
-      "id": "CL-19",
-      "order": 14,
-      "groupType": "practice",
-      "category": "non_concept",
-      "subCategory": "formula",
-      "subLabel": "失真与交直流负载",
-      "chapterTag": "第6章",
-      "title": "包络检波惰性失真、底部切割失真与交直流负载",
-      "redline": "不惰性：$R_L C_L \\le \\frac{\\sqrt{1-m_a^2}}{m_a\\Omega}$（$F$ 增易惰性）；不割底：$m_a \\le \\frac{R_\\Omega}{R_L}$（交直流电阻差越大越易割底）。",
-      "keyPoints": [
-        "惰性失真：调制频率 $F$ 增大、放电太慢跟不上包络下降；公式分母必含 $m_a\\Omega$。",
-        "底部切割失真：交流负载 $R_\\Omega < R_L$ 引起，相差越大越易割底；条件 $m_a \\le R_\\Omega / R_L$（交除直）。",
-        "电位器 $R_2$ 居中：直流 $C_c$ 开路 $R_L=R_1+R_2$；交流 $C_c$ 短路 $R_\\Omega=R_1+R_2/2+(R_2/2)\\parallel R_{i2}$。"
-      ],
-      "memoryHook": "F增易惰性(分母maΩ)，交直差大易割底(交除直)，直流全串交流中点并Ri2！",
-      "questionIds": [
-        "Q-CH6-08",
-        "Q-CH6-09",
-        "Q-CH6-23",
-        "Q-CH6-24"
-      ]
-    },
-    {
-      "id": "CL-20",
-      "order": 15,
       "groupType": "concept",
       "category": "concept",
       "subCategory": "concept",
       "subLabel": "概念记忆组",
       "chapterTag": "第6章",
-      "title": "检波线性频谱搬移本质与同步检波器组成",
-      "redline": "检波是把边带线性搬回低频；同步检波万能通吃 AM/DSB/SSB，本地载波须与输入载波同频同相。",
+      "title": "包络检波 vs 同步检波概念、线性搬移与组成",
+      "redline": "检波是把边带线性搬回低频；包络检波只解 AM，同步检波通吃 AM/DSB/SSB 且本地载波须与输入载波同频同相。",
       "keyPoints": [
-        "检波本质：线性频谱搬移（把载波附近的边带不失真搬到低频段）。",
-        "同步检波通吃 AM/DSB/SSB；“同步”指本地载波与输入信号载波严格同频、同相。",
-        "组成：相乘型=乘法器+低通滤波器；相加型=相加器+包络检波器（加恢复载波）。"
+        "大信号峰值包络检波器只能解调普通 AM；同步检波器万能通吃 AM、DSB、SSB。",
+        "检波本质是线性频谱搬移：把高频边带不失真地从载波附近搬回低频段。",
+        "同步=本地载波与输入载波同频同相；相乘型=乘法器+低通滤波器，相加型=相加器+包络检波器。"
       ],
-      "memoryHook": "检波线性搬边带、同步通吃三调幅、同频同相、相乘配低通相加配包络！",
+      "memoryHook": "包络只解AM、同步通吃同频同相、相乘配低通相加配包络！",
       "questionIds": [
+        "Q-CH6-06",
         "Q-CH6-07",
         "Q-CH6-10",
         "Q-CH6-11",
@@ -370,8 +319,94 @@
       ]
     },
     {
-      "id": "CL-11",
+      "id": "CL-19",
+      "order": 14,
+      "groupType": "concept",
+      "category": "concept",
+      "subCategory": "concept",
+      "subLabel": "概念记忆组",
+      "chapterTag": "第6章",
+      "title": "包络检波两类失真定性规律（惰性 vs 割底）",
+      "redline": "调制频率 $F$ 增大、放电跟不上 → 易惰性失真；交直流负载电阻相差越大 → 易底部切割失真。",
+      "keyPoints": [
+        "惰性失真（对角线切割）：调制频率 $F$ 增大或 $R_L C_L$ 过大，电容放电慢于包络下降。",
+        "底部切割失真（割底）：因交流负载 $R_\\Omega < R_L$ 引起，二者相差越大越容易割底。"
+      ],
+      "memoryHook": "频率F增大易惰性，交直负载差大易割底！",
+      "questionIds": [
+        "Q-CH6-08",
+        "Q-CH6-09"
+      ]
+    },
+    {
+      "id": "CL-20",
+      "order": 15,
+      "groupType": "practice",
+      "category": "non_concept",
+      "subCategory": "formula",
+      "subLabel": "公式判别",
+      "chapterTag": "第6章",
+      "title": "调幅（AM/DSB/SSB）带宽与数学表达式公式",
+      "redline": "$BW_{AM}=2F_{\\max}$、包络 $U_{AM}(t)=U_{cm}+k_a u_\\Omega(t)$、AM 式括号内 $\\Omega$ 外 $\\omega_c$、边频最大幅值 $\\frac{m_a U_{cm}}{2}$。",
+      "keyPoints": [
+        "带宽速算：$BW_{AM}=2F_{\\max} \\Rightarrow 8\\text{ kHz}$ 对应 $F_{\\max}=4\\text{ kHz}$。",
+        "普通 AM 表达式：$u_{AM}(t)=U_{cm}(1+m_a\\cos\\Omega t)\\cos\\omega_c t$（写反 $\\omega_c/\\Omega$ 必错），包络 $U_{cm}+k_a u_\\Omega(t)$，边频幅值 $\\frac{m_a U_{cm}}{2}$。",
+        "DSB 表达式：$k_a U_{\\Omega m}U_{cm}\\cos\\Omega t\\cos\\omega_c t$ 或 $m_a U_{cm}\\cos\\Omega t\\cos\\omega_c t$（绝不能写成 $m_a U_{\\Omega m}$）。"
+      ],
+      "memoryHook": "带宽2F、边频maUcm/2、括号内Ω外ωc、ma后必跟Ucm！",
+      "questionIds": [
+        "Q-CH6-01",
+        "Q-CH6-12",
+        "Q-CH6-13",
+        "Q-CH6-14",
+        "Q-CH6-15"
+      ]
+    },
+    {
+      "id": "CL-21",
       "order": 16,
+      "groupType": "practice",
+      "category": "non_concept",
+      "subCategory": "formula",
+      "subLabel": "公式判别",
+      "chapterTag": "第6章",
+      "title": "包络检波核心公式（$K_d/\\theta/R_i$、不失真条件与交直流电阻）",
+      "redline": "$K_d=\\cos\\theta$（理想为 1）、$\\theta\\approx\\sqrt[3]{3\\pi r_d/R_L}$、不惰性分母含 $m_a\\Omega$、不割底 $m_a\\le R_\\Omega/R_L$。",
+      "keyPoints": [
+        "口径 K3：$U_{BZ}=0$ 下 $\\theta\\approx\\sqrt[3]{3\\pi r_d/R_L}$、$K_d=\\cos\\theta$（理想 $r_d=0 \\Rightarrow K_d=1$，写 0 必错）、$R_i\\approx R_L/2$。",
+        "不失真条件：惰性 $R_L C_L \\le \\frac{\\sqrt{1-m_a^2}}{m_a\\Omega}$（漏 $m_a$ 错）；割底 $m_a \\le \\frac{R_\\Omega}{R_L}$（交除直，颠倒错）。",
+        "电位器 $R_2$ 居中：直流 $C_c$ 开路 $R_L=R_1+R_2$；交流 $C_c$ 短路 $R_\\Omega=R_1+R_2/2+(R_2/2)\\parallel R_{i2}$。"
+      ],
+      "memoryHook": "理想Kd=1、惰性分母带maΩ、割底交除直、直流全串交流中点并Ri2！",
+      "questionIds": [
+        "Q-CH6-16",
+        "Q-CH6-23",
+        "Q-CH6-24"
+      ]
+    },
+    {
+      "id": "CL-22",
+      "order": 17,
+      "groupType": "practice",
+      "category": "non_concept",
+      "subCategory": "diagram",
+      "subLabel": "识图看波",
+      "chapterTag": "第6章",
+      "title": "二极管包络检波器 b 点与 c 点波形识图",
+      "redline": "看隔直电容 $C_c$：$b$ 点在 $C_c$ 前=带正直流偏置的平滑低频正弦；$c$ 点在 $C_c$ 后=正负对称纯低频正弦。",
+      "keyPoints": [
+        "$b$ 点经二级高频滤波后已滤除高频载波，但在 $C_c$ 之前仍含正直流偏置。",
+        "$c$ 点经隔直电容 $C_c$ 滤掉直流分量，输出无偏置、正负对称的纯低频调制正弦波。"
+      ],
+      "memoryHook": "Cc前(b点)平滑低频带直流，Cc后(c点)纯正负对称正弦！",
+      "questionIds": [
+        "Q-CH6-17",
+        "Q-CH6-18"
+      ]
+    },
+    {
+      "id": "CL-11",
+      "order": 18,
       "groupType": "concept",
       "category": "concept",
       "subCategory": "formula",
@@ -391,7 +426,7 @@
     },
     {
       "id": "CL-12",
-      "order": 17,
+      "order": 19,
       "groupType": "concept",
       "category": "concept",
       "subCategory": "concept",
@@ -415,7 +450,7 @@
     },
     {
       "id": "CL-13",
-      "order": 18,
+      "order": 20,
       "groupType": "practice",
       "category": "non_concept",
       "subCategory": "diagram",
@@ -441,7 +476,7 @@
     },
     {
       "id": "CL-SOLO",
-      "order": 19,
+      "order": 21,
       "groupType": "solo",
       "category": "solo",
       "subCategory": "solo",
