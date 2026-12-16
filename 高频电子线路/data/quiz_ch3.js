@@ -11,7 +11,7 @@
   "sourceFile": "第三章.html",
   "datasetVersion": "v1.0",
   "questionCount": 28,
-  "imageCount": 4,
+  "imageCount": 0,
   "questions": [
     {
       "id": "Q-CH3-01",
@@ -111,59 +111,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第三章_files/849217bec6517a6a7e4088abe65fc427.png",
-              "relPath": "第三章_files/849217bec6517a6a7e4088abe65fc427.png",
-              "suggestedFileName": "ch3_03_optA_1.png",
-              "sizeBytes": 2350,
-              "assetPath": "assets/quiz_images/ch3/ch3_03_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$g_\\Sigma = p_1^2 g_{oe} + g_0 + p_2^2 g_{ie}$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第三章_files/221a6bd6eaec42307a676b034e7569b2.png",
-              "relPath": "第三章_files/221a6bd6eaec42307a676b034e7569b2.png",
-              "suggestedFileName": "ch3_03_optB_1.png",
-              "sizeBytes": 1575,
-              "assetPath": "assets/quiz_images/ch3/ch3_03_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\dot{A}_{u0} = \\frac{p_1 p_2 Y_{fe}}{g_\\Sigma}$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第三章_files/7b2efbe73fdd8a3690ea4e2a2d6253e0.png",
-              "relPath": "第三章_files/7b2efbe73fdd8a3690ea4e2a2d6253e0.png",
-              "suggestedFileName": "ch3_03_optC_1.png",
-              "sizeBytes": 1348,
-              "assetPath": "assets/quiz_images/ch3/ch3_03_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$C_\\Sigma = p_1^2 C_{oe} + C + p_2^2 C_L$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第三章_files/fbb683169db6d6ec67dc959da8b4975e.png",
-              "relPath": "第三章_files/fbb683169db6d6ec67dc959da8b4975e.png",
-              "suggestedFileName": "ch3_03_optD_1.png",
-              "sizeBytes": 3870,
-              "assetPath": "assets/quiz_images/ch3/ch3_03_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$A_{p0} = A_{u0}^2$",
+          "images": []
         }
       ],
       "answer": "B",

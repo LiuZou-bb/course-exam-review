@@ -52,7 +52,6 @@
                 <span class="opt-key">${escHtml(o.key)}</span>
                 <div style="flex:1;min-width:0;">
                   ${o.text ? `<div>${fmtRich(o.text)}</div>` : ""}
-                  ${renderImagesHtml(o.images, `${q.id} 选项 ${o.key}`)}
                 </div>
               </button>
             `;

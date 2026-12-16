@@ -18,7 +18,7 @@
 .brand-title { font-size: 15px; }
 .discipline-pill {
   display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 999px;
-  background: var(--signal-danger-soft); color: var(--signal-danger); border: 1px solid rgba(220, 38, 38, 0.28);
+  background: var(--signal-danger-soft); color: var(--signal-danger); border: 1px solid var(--border-danger);
   font-size: 12px; font-weight: 600; white-space: nowrap;
 }
 
@@ -88,7 +88,7 @@
 .app-view { max-width: 1140px; width: 100%; margin: 0 auto; outline: none; min-width: 0; }
 .storage-notice {
   max-width: 1140px; margin: 0 auto 14px; padding: 9px 14px; border-radius: 8px; font-size: 13px;
-  background: var(--signal-amber-soft); color: var(--signal-amber); border: 1px solid rgba(217, 119, 6, 0.3);
+  background: var(--signal-amber-soft); color: var(--signal-amber); border: 1px solid var(--border-amber);
 }
 .loading-state { padding: 48px 16px; text-align: center; color: var(--text-secondary); }
 
@@ -111,7 +111,7 @@
 .modal-title { margin: 0; font-size: 16px; }
 .modal-body { padding: 16px 18px; overflow-y: auto; }
 .lightbox-body { padding: 18px; overflow: auto; display: flex; flex-direction: column; align-items: center; gap: 12px; background: var(--bg-subtle); }
-.lightbox-body img { max-width: 100%; height: auto; border-radius: 8px; background: #fff; padding: 8px; }
+.lightbox-body img { max-width: 100%; height: auto; border-radius: 8px; background: #f3efe6; padding: 8px; }
 
 .search-input-wrap { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border-hairline); }
 .search-input { flex: 1; border: none; background: transparent; outline: none; font-size: 15px; }

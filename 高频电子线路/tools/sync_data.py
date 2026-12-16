@@ -104,7 +104,8 @@ def validate_quiz_modules(quiz_map):
                 otxt = (o.get("text") or "").strip()
                 oimgs = o.get("images") or []
                 assert "<mjx-container" not in otxt, f"{qid}: 选项残留未解析公式标签"
-                assert otxt or oimgs, f"{qid}: 存在文字与图片均为空的选项 {o.get('key')}"
+                assert not oimgs, f"{qid}: 选择题选项不允许包含图片 ({o.get('key')})"
+                assert otxt, f"{qid}: 存在文字为空的选项 {o.get('key')}"
 
             for img in iter_question_images(q):
                 asset_path = img.get("assetPath", "")

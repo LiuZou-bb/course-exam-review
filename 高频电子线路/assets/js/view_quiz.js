@@ -360,7 +360,6 @@
                 <span class="opt-key">${escHtml(o.displayKey)}</span>
                 <div style="flex:1;min-width:0;">
                   ${o.text ? `<div>${fmtRich(o.text)}</div>` : ""}
-                  ${renderImagesHtml(o.images, `${q.id} 选项 ${o.displayKey}`)}
                 </div>
               </button>
             `;

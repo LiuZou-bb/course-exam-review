@@ -11,7 +11,7 @@
   "sourceFile": "第一二章.html",
   "datasetVersion": "v1.0",
   "questionCount": 20,
-  "imageCount": 9,
+  "imageCount": 1,
   "questions": [
     {
       "id": "Q-CH12-01",
@@ -326,59 +326,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/f998c86bb2081810a0f36e1005e9b144.png",
-              "relPath": "第一二章_files/f998c86bb2081810a0f36e1005e9b144.png",
-              "suggestedFileName": "ch12_08_optA_1.png",
-              "sizeBytes": 1494,
-              "assetPath": "assets/quiz_images/ch12/ch12_08_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$2\\Delta f_{0.7} = \\frac{f_0}{Q_0}$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/e7305760c9731d8f01d50f4f39b34307.png",
-              "relPath": "第一二章_files/e7305760c9731d8f01d50f4f39b34307.png",
-              "suggestedFileName": "ch12_08_optB_1.png",
-              "sizeBytes": 1268,
-              "assetPath": "assets/quiz_images/ch12/ch12_08_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\xi = \\frac{2\\Delta f}{f_0}$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/985f5ba3fea5f00c79d7c636ce55aecd.png",
-              "relPath": "第一二章_files/985f5ba3fea5f00c79d7c636ce55aecd.png",
-              "suggestedFileName": "ch12_08_optC_1.png",
-              "sizeBytes": 1642,
-              "assetPath": "assets/quiz_images/ch12/ch12_08_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$K_{0.1} = \\frac{2\\Delta f_{0.1}}{2\\Delta f_{0.7}}$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/4906f20d577af314f3c30ad475b0ce31.png",
-              "relPath": "第一二章_files/4906f20d577af314f3c30ad475b0ce31.png",
-              "suggestedFileName": "ch12_08_optD_1.png",
-              "sizeBytes": 1320,
-              "assetPath": "assets/quiz_images/ch12/ch12_08_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$Q_0 = \\frac{\\omega_0 L}{r}$",
+          "images": []
         }
       ],
       "answer": "B",
@@ -500,59 +464,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/8db938819a2f194043a0cab919bf56f1.png",
-              "relPath": "第一二章_files/8db938819a2f194043a0cab919bf56f1.png",
-              "suggestedFileName": "ch12_11_optA_1.png",
-              "sizeBytes": 1151,
-              "assetPath": "assets/quiz_images/ch12/ch12_11_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\omega_1$ 等于 $\\omega_2$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/a1f6f04675bb7868310206801c410edd.png",
-              "relPath": "第一二章_files/a1f6f04675bb7868310206801c410edd.png",
-              "suggestedFileName": "ch12_11_optB_1.png",
-              "sizeBytes": 998,
-              "assetPath": "assets/quiz_images/ch12/ch12_11_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\omega_1$ 大于 $\\omega_2$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/c2773c4cb18153029c4cdb20bef74b37.png",
-              "relPath": "第一二章_files/c2773c4cb18153029c4cdb20bef74b37.png",
-              "suggestedFileName": "ch12_11_optC_1.png",
-              "sizeBytes": 1020,
-              "assetPath": "assets/quiz_images/ch12/ch12_11_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\omega_1$ 小于 $\\omega_2$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第一二章_files/db6ebc092538858b18b16f97934024f2.png",
-              "relPath": "第一二章_files/db6ebc092538858b18b16f97934024f2.png",
-              "suggestedFileName": "ch12_11_optD_1.png",
-              "sizeBytes": 1595,
-              "assetPath": "assets/quiz_images/ch12/ch12_11_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "无法判断",
+          "images": []
         }
       ],
       "answer": "B",

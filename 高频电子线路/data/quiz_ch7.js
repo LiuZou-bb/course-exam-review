@@ -11,7 +11,7 @@
   "sourceFile": "第七章.html",
   "datasetVersion": "v1.0",
   "questionCount": 20,
-  "imageCount": 28,
+  "imageCount": 8,
   "questions": [
     {
       "id": "Q-CH7-01",
@@ -34,59 +34,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/50ca5eb8fecbd34d30274ad960036ff1.png",
-              "relPath": "第七章_files/50ca5eb8fecbd34d30274ad960036ff1.png",
-              "suggestedFileName": "ch7_01_optA_1.png",
-              "sizeBytes": 10886,
-              "assetPath": "assets/quiz_images/ch7/ch7_01_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$u(t) = U_m[1 + m\\cos(\\Omega t)]\\cos(\\omega_c t)$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/636159dfc1b170e9b693d7739d422452.png",
-              "relPath": "第七章_files/636159dfc1b170e9b693d7739d422452.png",
-              "suggestedFileName": "ch7_01_optB_1.png",
-              "sizeBytes": 8527,
-              "assetPath": "assets/quiz_images/ch7/ch7_01_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$u(t) = U_m\\cos(\\Omega t)\\cos(\\omega_c t)$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/71e4a5c8c75b94f250e4539dfac1715c.png",
-              "relPath": "第七章_files/71e4a5c8c75b94f250e4539dfac1715c.png",
-              "suggestedFileName": "ch7_01_optC_1.png",
-              "sizeBytes": 10106,
-              "assetPath": "assets/quiz_images/ch7/ch7_01_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$u(t) = U_m\\cos[\\omega_c t + m\\cos(\\Omega t)]$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/c407de4fc1ef327d4cced3108ec99f8e.png",
-              "relPath": "第七章_files/c407de4fc1ef327d4cced3108ec99f8e.png",
-              "suggestedFileName": "ch7_01_optD_1.png",
-              "sizeBytes": 8868,
-              "assetPath": "assets/quiz_images/ch7/ch7_01_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$u(t) = U_m\\cos[\\omega_c t + m\\sin(\\Omega t)]$",
+          "images": []
         }
       ],
       "answer": "C",
@@ -407,31 +371,13 @@
       "options": [
         {
           "key": "A",
-          "text": "初级回路",
-          "images": [
-            {
-              "origSrc": "./第七章_files/73770bf2d0df6e4c0a3d51195a6f45e3.png",
-              "relPath": "第七章_files/73770bf2d0df6e4c0a3d51195a6f45e3.png",
-              "suggestedFileName": "ch7_08_optA_1.png",
-              "sizeBytes": 3332,
-              "assetPath": "assets/quiz_images/ch7/ch7_08_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "初级回路 $L_1C_1$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "次级回路",
-          "images": [
-            {
-              "origSrc": "./第七章_files/952097e98893f45fff50cb2db67c88a6.png",
-              "relPath": "第七章_files/952097e98893f45fff50cb2db67c88a6.png",
-              "suggestedFileName": "ch7_08_optB_1.png",
-              "sizeBytes": 3516,
-              "assetPath": "assets/quiz_images/ch7/ch7_08_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "次级回路 $L_2C_2$",
+          "images": []
         },
         {
           "key": "C",
@@ -473,31 +419,13 @@
         },
         {
           "key": "B",
-          "text": "回路幅频曲线",
-          "images": [
-            {
-              "origSrc": "./第七章_files/73770bf2d0df6e4c0a3d51195a6f45e3.png",
-              "relPath": "第七章_files/73770bf2d0df6e4c0a3d51195a6f45e3.png",
-              "suggestedFileName": "ch7_09_optB_1.png",
-              "sizeBytes": 3332,
-              "assetPath": "assets/quiz_images/ch7/ch7_09_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$L_1C_1$ 回路幅频曲线",
+          "images": []
         },
         {
           "key": "C",
-          "text": "回路幅频曲线",
-          "images": [
-            {
-              "origSrc": "./第七章_files/952097e98893f45fff50cb2db67c88a6.png",
-              "relPath": "第七章_files/952097e98893f45fff50cb2db67c88a6.png",
-              "suggestedFileName": "ch7_09_optC_1.png",
-              "sizeBytes": 3516,
-              "assetPath": "assets/quiz_images/ch7/ch7_09_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$L_2C_2$ 回路幅频曲线",
+          "images": []
         },
         {
           "key": "D",
@@ -581,59 +509,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/1c3569ac9fcb40914b9079604ae844c9.png",
-              "relPath": "第七章_files/1c3569ac9fcb40914b9079604ae844c9.png",
-              "suggestedFileName": "ch7_11_optA_1.png",
-              "sizeBytes": 14648,
-              "assetPath": "assets/quiz_images/ch7/ch7_11_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "调幅调频波（AM-FM）：双向对称高频振荡，包络幅度与疏密均随调制信号正弦变化",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/879a53e1acb4ebdf83f6ccd9ccff4a78.png",
-              "relPath": "第七章_files/879a53e1acb4ebdf83f6ccd9ccff4a78.png",
-              "suggestedFileName": "ch7_11_optB_1.png",
-              "sizeBytes": 2019,
-              "assetPath": "assets/quiz_images/ch7/ch7_11_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "低频正弦调制信号波（无高频载波、正负对称的平滑低频正弦波）",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/63931899a0c5da18ec8f360b8655f5b6.png",
-              "relPath": "第七章_files/63931899a0c5da18ec8f360b8655f5b6.png",
-              "suggestedFileName": "ch7_11_optC_1.png",
-              "sizeBytes": 8248,
-              "assetPath": "assets/quiz_images/ch7/ch7_11_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "单向半波脉动高频波（仅保留正半周高频调幅调频脉冲，负半周被截去）",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/b07e1b4b88352db401b720b03eda9177.png",
-              "relPath": "第七章_files/b07e1b4b88352db401b720b03eda9177.png",
-              "suggestedFileName": "ch7_11_optD_1.png",
-              "sizeBytes": 2191,
-              "assetPath": "assets/quiz_images/ch7/ch7_11_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "带正直流偏置的平滑低频正弦波（已滤除高频载波的检波输出波形）",
+          "images": []
         }
       ],
       "answer": "A",
@@ -703,59 +595,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/ae9c9033ce0b5c3ffbf155f775ebbfbc.png",
-              "relPath": "第七章_files/ae9c9033ce0b5c3ffbf155f775ebbfbc.png",
-              "suggestedFileName": "ch7_13_optA_1.png",
-              "sizeBytes": 4766,
-              "assetPath": "assets/quiz_images/ch7/ch7_13_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$C_j$ 为回路总电容，且 $\\gamma=2$ 时为线性调制",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/2686491ff7a2bc921426a6fcb64684d1.png",
-              "relPath": "第七章_files/2686491ff7a2bc921426a6fcb64684d1.png",
-              "suggestedFileName": "ch7_13_optB_1.png",
-              "sizeBytes": 6089,
-              "assetPath": "assets/quiz_images/ch7/ch7_13_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$C_j$ 为回路总电容一部分时，且接近 $\\gamma=2$ 时频偏增大",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/f6eab342914153fd227e7e26a09f71e5.png",
-              "relPath": "第七章_files/f6eab342914153fd227e7e26a09f71e5.png",
-              "suggestedFileName": "ch7_13_optC_1.png",
-              "sizeBytes": 6352,
-              "assetPath": "assets/quiz_images/ch7/ch7_13_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$C_j$ 为回路总电容，且 $\\gamma\\ne 2$ 时中心频率稳定度较差",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/f63b5c138e7809db4f0877ecb99e0e8d.png",
-              "relPath": "第七章_files/f63b5c138e7809db4f0877ecb99e0e8d.png",
-              "suggestedFileName": "ch7_13_optD_1.png",
-              "sizeBytes": 6354,
-              "assetPath": "assets/quiz_images/ch7/ch7_13_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$C_j$ 为回路总电容一部分时，提高了中心频率稳定度",
+          "images": []
         }
       ],
       "answer": "B",
@@ -782,59 +638,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/f7341021e9d3c96064cec22260272756.png",
-              "relPath": "第七章_files/f7341021e9d3c96064cec22260272756.png",
-              "suggestedFileName": "ch7_14_optA_1.png",
-              "sizeBytes": 1969,
-              "assetPath": "assets/quiz_images/ch7/ch7_14_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$C_j = C_{jQ}(1 + m\\cos\\Omega t)^{-\\gamma}$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/d9dc5de65956119202f3d821bfc33b44.png",
-              "relPath": "第七章_files/d9dc5de65956119202f3d821bfc33b44.png",
-              "suggestedFileName": "ch7_14_optB_1.png",
-              "sizeBytes": 1554,
-              "assetPath": "assets/quiz_images/ch7/ch7_14_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\Delta f_m = \\frac{\\gamma}{2p} m f_c$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/b7eaebcc0d7611814f4ec505639da4c7.png",
-              "relPath": "第七章_files/b7eaebcc0d7611814f4ec505639da4c7.png",
-              "suggestedFileName": "ch7_14_optC_1.png",
-              "sizeBytes": 1407,
-              "assetPath": "assets/quiz_images/ch7/ch7_14_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$m = \\frac{U_{\\Omega m}}{U_B + U_R}$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第七章_files/8cc75f21a6a8b368adbe9b1b40b34c9d.png",
-              "relPath": "第七章_files/8cc75f21a6a8b368adbe9b1b40b34c9d.png",
-              "suggestedFileName": "ch7_14_optD_1.png",
-              "sizeBytes": 1447,
-              "assetPath": "assets/quiz_images/ch7/ch7_14_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$S_F = \\frac{U_{\\Omega m}}{\\Delta f_m}$",
+          "images": []
         }
       ],
       "answer": "D",

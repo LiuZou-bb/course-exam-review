@@ -11,7 +11,7 @@
   "sourceFile": "第4章.html",
   "datasetVersion": "v1.0",
   "questionCount": 24,
-  "imageCount": 26,
+  "imageCount": 1,
   "questions": [
     {
       "id": "Q-CH4-01",
@@ -154,59 +154,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/dba5821176472621635592e33a6a110f.png",
-              "relPath": "第4章_files/dba5821176472621635592e33a6a110f.png",
-              "suggestedFileName": "ch4_04_optA_1.png",
-              "sizeBytes": 2034,
-              "assetPath": "assets/quiz_images/ch4/ch4_04_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$i_{C\\max} = g_c U_{im}(1 - \\cos\\theta_c)$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/6f199c7d3d74ee37259a6220f523226e.png",
-              "relPath": "第4章_files/6f199c7d3d74ee37259a6220f523226e.png",
-              "suggestedFileName": "ch4_04_optB_1.png",
-              "sizeBytes": 5362,
-              "assetPath": "assets/quiz_images/ch4/ch4_04_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\cos\\theta_c = \\frac{U_{BZ} - V_{BB}}{U_{bm}}$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/2837bcd88e9dc584904e31cdb1aa2c45.png",
-              "relPath": "第4章_files/2837bcd88e9dc584904e31cdb1aa2c45.png",
-              "suggestedFileName": "ch4_04_optC_1.png",
-              "sizeBytes": 1642,
-              "assetPath": "assets/quiz_images/ch4/ch4_04_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$i_{C\\max} = g_c U_{im}(1 + \\cos\\theta_c)$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/674e81af0d2ed9eb2a1191a7ec1219b2.png",
-              "relPath": "第4章_files/674e81af0d2ed9eb2a1191a7ec1219b2.png",
-              "suggestedFileName": "ch4_04_optD_1.png",
-              "sizeBytes": 1593,
-              "assetPath": "assets/quiz_images/ch4/ch4_04_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\cos\\theta_c = \\frac{U_{\\text{on}} - V_{BB}}{U_{im}}$",
+          "images": []
         }
       ],
       "answer": "C",
@@ -233,59 +197,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/c223941b61a55a7b42a04fc9df1a7097.png",
-              "relPath": "第4章_files/c223941b61a55a7b42a04fc9df1a7097.png",
-              "suggestedFileName": "ch4_05_optA_1.png",
-              "sizeBytes": 1135,
-              "assetPath": "assets/quiz_images/ch4/ch4_05_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$I_{C0} = i_{c0}\\alpha_0(\\theta_c)$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/a30addac353fa7ec06ab9a53a25cccba.png",
-              "relPath": "第4章_files/a30addac353fa7ec06ab9a53a25cccba.png",
-              "suggestedFileName": "ch4_05_optB_1.png",
-              "sizeBytes": 1272,
-              "assetPath": "assets/quiz_images/ch4/ch4_05_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$I_{C0} = i_{C\\max}\\alpha_0(\\theta_c)$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/16bfad4fd50fec7d91015a86a7fa2a19.png",
-              "relPath": "第4章_files/16bfad4fd50fec7d91015a86a7fa2a19.png",
-              "suggestedFileName": "ch4_05_optC_1.png",
-              "sizeBytes": 1221,
-              "assetPath": "assets/quiz_images/ch4/ch4_05_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$I_{c1m} = i_{C\\max}\\alpha_1(\\theta_c)$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/47c565070ad6e9ec8179295750b36448.png",
-              "relPath": "第4章_files/47c565070ad6e9ec8179295750b36448.png",
-              "suggestedFileName": "ch4_05_optD_1.png",
-              "sizeBytes": 4959,
-              "assetPath": "assets/quiz_images/ch4/ch4_05_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\alpha_0(\\theta_c) = \\frac{\\sin\\theta_c - \\theta_c\\cos\\theta_c}{\\pi(1 - \\cos\\theta_c)}$",
+          "images": []
         }
       ],
       "answer": "A",
@@ -312,59 +240,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/54751",
-              "relPath": "第4章_files/54751",
-              "suggestedFileName": "ch4_06_optA_1.png",
-              "sizeBytes": 351,
-              "assetPath": "assets/quiz_images/ch4/ch4_06_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$120^\\circ$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/66251",
-              "relPath": "第4章_files/66251",
-              "suggestedFileName": "ch4_06_optB_1.png",
-              "sizeBytes": 325,
-              "assetPath": "assets/quiz_images/ch4/ch4_06_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$90^\\circ$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/237630",
-              "relPath": "第4章_files/237630",
-              "suggestedFileName": "ch4_06_optC_1.png",
-              "sizeBytes": 281,
-              "assetPath": "assets/quiz_images/ch4/ch4_06_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$70^\\circ$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/136958",
-              "relPath": "第4章_files/136958",
-              "suggestedFileName": "ch4_06_optD_1.png",
-              "sizeBytes": 240,
-              "assetPath": "assets/quiz_images/ch4/ch4_06_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$0^\\circ$",
+          "images": []
         }
       ],
       "answer": "C",
@@ -434,59 +326,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/797721b2e4a152dc4c804fccb27bcd1d.png",
-              "relPath": "第4章_files/797721b2e4a152dc4c804fccb27bcd1d.png",
-              "suggestedFileName": "ch4_08_optA_1.png",
-              "sizeBytes": 900,
-              "assetPath": "assets/quiz_images/ch4/ch4_08_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$P_{VCC} = V_{CC} I_{C0}$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/566d740598ecd7f7e30d1b0f4c2d5e90.png",
-              "relPath": "第4章_files/566d740598ecd7f7e30d1b0f4c2d5e90.png",
-              "suggestedFileName": "ch4_08_optB_1.png",
-              "sizeBytes": 1036,
-              "assetPath": "assets/quiz_images/ch4/ch4_08_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$P_o = \\frac{U_{cm} I_{c1m}}{2}$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/816edbdc0f8b028b07694b4d48049dd5.png",
-              "relPath": "第4章_files/816edbdc0f8b028b07694b4d48049dd5.png",
-              "suggestedFileName": "ch4_08_optC_1.png",
-              "sizeBytes": 1078,
-              "assetPath": "assets/quiz_images/ch4/ch4_08_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$\\eta_c = \\frac{P_o}{P_{VCC}}$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/70250d4531b023fc7c591f5293d25320.png",
-              "relPath": "第4章_files/70250d4531b023fc7c591f5293d25320.png",
-              "suggestedFileName": "ch4_08_optD_1.png",
-              "sizeBytes": 802,
-              "assetPath": "assets/quiz_images/ch4/ch4_08_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$P_{VCC} = P_o - P_c$",
+          "images": []
         }
       ],
       "answer": "D",
@@ -513,59 +369,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/6bd9f05bb5e58db0a1f0bb14125db4a4.png",
-              "relPath": "第4章_files/6bd9f05bb5e58db0a1f0bb14125db4a4.png",
-              "suggestedFileName": "ch4_09_optA_1.png",
-              "sizeBytes": 1337,
-              "assetPath": "assets/quiz_images/ch4/ch4_09_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$u_{BE} = V_{BB} + U_{im}\\cos\\omega t$",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/2750f903b6215b42925c7a5373d21852.png",
-              "relPath": "第4章_files/2750f903b6215b42925c7a5373d21852.png",
-              "suggestedFileName": "ch4_09_optB_1.png",
-              "sizeBytes": 1356,
-              "assetPath": "assets/quiz_images/ch4/ch4_09_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$u_{CE} = V_{CC} - U_{cm}\\cos\\omega t$",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/d393d244fafe19019997ec35b7a0fcc8.png",
-              "relPath": "第4章_files/d393d244fafe19019997ec35b7a0fcc8.png",
-              "suggestedFileName": "ch4_09_optC_1.png",
-              "sizeBytes": 1323,
-              "assetPath": "assets/quiz_images/ch4/ch4_09_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$i_C = g_{cr}(V_{CC} - U_{cm})$",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/8d54b368bcc5a6beb82ad2ba1657105c.png",
-              "relPath": "第4章_files/8d54b368bcc5a6beb82ad2ba1657105c.png",
-              "suggestedFileName": "ch4_09_optD_1.png",
-              "sizeBytes": 1332,
-              "assetPath": "assets/quiz_images/ch4/ch4_09_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "$i_C = g_c(u_{BE} - U_{\\text{on}})$",
+          "images": []
         }
       ],
       "answer": "D",
@@ -601,17 +421,8 @@
       "options": [
         {
           "key": "A",
-          "text": "Q点横坐标是",
-          "images": [
-            {
-              "origSrc": "./第4章_files/5755",
-              "relPath": "第4章_files/5755",
-              "suggestedFileName": "ch4_10_optA_1.png",
-              "sizeBytes": 277,
-              "assetPath": "assets/quiz_images/ch4/ch4_10_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "Q点横坐标是 $V_{BB}$",
+          "images": []
         },
         {
           "key": "B",
@@ -868,59 +679,23 @@
       "options": [
         {
           "key": "A",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/54046de48cfe1cab482c619d13cff4ec.png",
-              "relPath": "第4章_files/54046de48cfe1cab482c619d13cff4ec.png",
-              "suggestedFileName": "ch4_16_optA_1.png",
-              "sizeBytes": 7032,
-              "assetPath": "assets/quiz_images/ch4/ch4_16_optA_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "串馈电路：NPN 管集电极串接 LC 回路与高频扼流圈 $L_c$，但电源接成负电源 $-V_{CC}$（极性反接）",
+          "images": []
         },
         {
           "key": "B",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/b28c59ad3a32714da1bf61dccc0df46b.png",
-              "relPath": "第4章_files/b28c59ad3a32714da1bf61dccc0df46b.png",
-              "suggestedFileName": "ch4_16_optB_1.png",
-              "sizeBytes": 191649,
-              "assetPath": "assets/quiz_images/ch4/ch4_16_optB_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "串馈电路：NPN 管集电极串接 LC 并联回路，经高频扼流圈 $L_c$ 接正电源 $+V_{CC}$，旁路电容 $C_c$ 将回路下端交流接地",
+          "images": []
         },
         {
           "key": "C",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/f71c22059efddfcfe81405fed7bc1220.png",
-              "relPath": "第4章_files/f71c22059efddfcfe81405fed7bc1220.png",
-              "suggestedFileName": "ch4_16_optC_1.png",
-              "sizeBytes": 236996,
-              "assetPath": "assets/quiz_images/ch4/ch4_16_optC_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "并馈电路：虽经 $L_c$ 供电并加隔直电容 $C_1$，但集电极对地并接大电容 $C_c$ 将高频输出短路",
+          "images": []
         },
         {
           "key": "D",
-          "text": "",
-          "images": [
-            {
-              "origSrc": "./第4章_files/24b4b7cb7442d2a8e82b2f90d3512168.png",
-              "relPath": "第4章_files/24b4b7cb7442d2a8e82b2f90d3512168.png",
-              "suggestedFileName": "ch4_16_optD_1.png",
-              "sizeBytes": 239690,
-              "assetPath": "assets/quiz_images/ch4/ch4_16_optD_1.png",
-              "dataUri": ""
-            }
-          ]
+          "text": "并馈电路：经 $L_c$ 供电，但缺少隔直电容 $C_1$（直流经电感 $L$ 直接接地短路）且 $C_c$ 接法错误",
+          "images": []
         }
       ],
       "answer": "B",
