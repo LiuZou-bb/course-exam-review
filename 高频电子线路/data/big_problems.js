@@ -101,18 +101,18 @@
           "steps": [
             {
               "step": 1,
-              "hint": "算感抗 $\\omega_0 L$ 与谐振电容 $C$",
-              "derivation": "$$\\omega_0 L = 2\\pi\\times 15\\times 10^6 \\times 2\\times 10^{-6} = 60\\pi \\approx 188.5\\;\\Omega,\\quad C = \\frac{1}{(2\\pi\\times 15\\times 10^6)^2 \\times 2\\times 10^{-6}} \\approx 56.29\\text{ pF}$$"
+              "hint": "先算感抗 $\\omega_0 L = 2\\pi f_0 L$ 与谐振电容 $C = \\frac{1}{(2\\pi f_0)^2 L}$",
+              "derivation": "$$\\omega_0 L = 2\\pi f_0 L = 2\\pi\\times 15\\times 10^6 \\times 2\\times 10^{-6} = 60\\pi \\approx 188.5\\;\\Omega$$ $$C = \\frac{1}{\\omega_0^2 L} = \\frac{1}{(2\\pi\\times 15\\times 10^6)^2 \\times 2\\times 10^{-6}} \\approx 56.29\\text{ pF}$$"
             },
             {
               "step": 2,
-              "hint": "由内阻 $r$ 求 $Q_0 = \\omega_0 L / r$ 与空载谐振电阻 $R_0 = (\\omega_0 L)^2 / r$",
-              "derivation": "$$Q_0 = \\frac{188.5}{2} \\approx 94.25,\\quad R_0 = \\frac{188.5^2}{2} = Q_0\\omega_0 L \\approx 17.765\\text{ k}\\Omega$$"
+              "hint": "由线圈内阻 $r$ 求空载品质因数 $Q_0 = \\frac{\\omega_0 L}{r}$ 与空载谐振电阻 $R_0 = Q_0\\omega_0 L = \\frac{(\\omega_0 L)^2}{r}$",
+              "derivation": "$$Q_0 = \\frac{\\omega_0 L}{r} = \\frac{188.5}{2} \\approx 94.25,\\quad R_0 = Q_0\\omega_0 L = \\frac{(\\omega_0 L)^2}{r} = \\frac{188.5^2}{2} \\approx 17.765\\text{ k}\\Omega$$"
             },
             {
               "step": 3,
-              "hint": "并联外接负载 $R_L$ 求 $R_p$、$Q_L$ 与 $B_{0.7}$",
-              "derivation": "$$R_p = \\frac{17.765\\times 12}{17.765 + 12} \\approx 7.162\\text{ k}\\Omega,\\quad Q_L = \\frac{7162}{188.5} \\approx 38.00,\\quad B_{0.7} = \\frac{15\\text{ MHz}}{38.00} \\approx 394.7\\text{ kHz}$$"
+              "hint": "并联外接负载 $R_L$ 求有载谐振电阻 $R_p = R_0 \\parallel R_L = \\frac{R_0 R_L}{R_0 + R_L}$、$Q_L = \\frac{R_p}{\\omega_0 L}$ 与通频带 $B_{0.7} = \\frac{f_0}{Q_L}$",
+              "derivation": "$$R_p = R_0 \\parallel R_L = \\frac{R_0 R_L}{R_0 + R_L} = \\frac{17.765\\times 12}{17.765 + 12} \\approx 7.162\\text{ k}\\Omega$$ $$Q_L = \\frac{R_p}{\\omega_0 L} = \\frac{7162}{188.5} \\approx 38.00,\\quad B_{0.7} = \\frac{f_0}{Q_L} = \\frac{15\\text{ MHz}}{38.00} \\approx 394.8\\text{ kHz}$$"
             }
           ],
           "finalAnswer": "$C \\approx 56.29\\text{ pF},\\; Q_0 \\approx 94.25,\\; R_0 \\approx 17.765\\text{ k}\\Omega,\\; R_p \\approx 7.162\\text{ k}\\Omega,\\; Q_L \\approx 38.00,\\; B_{0.7} \\approx 394.8\\text{ kHz}$",
@@ -120,6 +120,74 @@
             "识别出由内阻 $r$ 先算 $Q_0$ 或 $R_0 = (\\omega_0 L)^2/r$（3分）",
             "正确算出 $C \\approx 56.29\\text{ pF}$ 与 $R_0 \\approx 17.765\\text{ k}\\Omega$（3分）",
             "正确并联求得 $R_p \\approx 7.162\\text{ k}\\Omega$ 与 $Q_L \\approx 38.00$（4分）"
+          ]
+        },
+        {
+          "id": "BP-CH2-EX3",
+          "isTextbookOriginal": false,
+          "originBadge": "🎯 强化训练 1（已知 C 反求电感 L）",
+          "tag": "换数训练（已知 C 与 Q0 反求 L）",
+          "title": "已知 $f_0, C, Q_0$ 与并联电阻 $R_L$ 反求电感 $L$ 及回路参数",
+          "problem": "某 LC 并联谐振回路（电路同图 2.2.6）工作在谐振频率 $f_0 = 20\\text{ MHz}$，已知谐振电容 $C = 50\\text{ pF}$，电感线圈空载品质因数 $Q_0 = 80$，外接并联负载电阻 $R_L = 15\\text{ k}\\Omega$。试求谐振电感 $L$、空载谐振电阻 $R_0$、有载谐振电阻 $R_p$、有载品质因数 $Q_L$ 及通频带 $B_{0.7}$。",
+          "steps": [
+            {
+              "step": 1,
+              "hint": "谐振时 $\\omega_0 L = \\frac{1}{\\omega_0 C}$，先求电抗 $\\omega_0 L$ 与电感 $L = \\frac{1}{(2\\pi f_0)^2 C}$",
+              "derivation": "$$\\omega_0 L = \\frac{1}{\\omega_0 C} = \\frac{1}{2\\pi\\times 20\\times 10^6 \\times 50\\times 10^{-12}} = \\frac{500}{\\pi} \\approx 159.15\\;\\Omega$$ $$L = \\frac{1}{\\omega_0^2 C} = \\frac{1}{(2\\pi\\times 20\\times 10^6)^2 \\times 50\\times 10^{-12}} \\approx 1.267\\;\\mu\\text{H}$$"
+            },
+            {
+              "step": 2,
+              "hint": "由空载品质因数求空载谐振电阻 $R_0 = Q_0 \\omega_0 L = \\frac{Q_0}{\\omega_0 C}$",
+              "derivation": "$$R_0 = Q_0 \\omega_0 L = 80 \\times 159.15 \\approx 12.732\\text{ k}\\Omega$$"
+            },
+            {
+              "step": 3,
+              "hint": "并联外接负载 $R_L$ 求 $R_p = R_0 \\parallel R_L = \\frac{R_0 R_L}{R_0 + R_L}$、$Q_L = \\frac{R_p}{\\omega_0 L}$ 与 $B_{0.7} = \\frac{f_0}{Q_L}$",
+              "derivation": "$$R_p = R_0 \\parallel R_L = \\frac{R_0 R_L}{R_0 + R_L} = \\frac{12.732 \\times 15}{12.732 + 15} \\approx 6.887\\text{ k}\\Omega$$ $$Q_L = \\frac{R_p}{\\omega_0 L} = \\frac{6887}{159.15} \\approx 43.27,\\quad B_{0.7} = \\frac{f_0}{Q_L} = \\frac{20\\text{ MHz}}{43.27} \\approx 462.2\\text{ kHz}$$"
+            }
+          ],
+          "finalAnswer": "$L \\approx 1.267\\;\\mu\\text{H},\\; R_0 \\approx 12.732\\text{ k}\\Omega,\\; R_p \\approx 6.887\\text{ k}\\Omega,\\; Q_L \\approx 43.27,\\; B_{0.7} \\approx 462.2\\text{ kHz}$",
+          "scoringPoints": [
+            "利用谐振条件写出 $L = 1/(\\omega_0^2 C)$ 并算对 $1.267\\;\\mu\\text{H}$（3分）",
+            "算对空载谐振电阻 $R_0 = 12.732\\text{ k}\\Omega$（2分）",
+            "并联求对 $R_p = 6.887\\text{ k}\\Omega$（3分）",
+            "算对 $Q_L = 43.27$ 与 $B_{0.7} = 462.2\\text{ kHz}$（2分）"
+          ]
+        },
+        {
+          "id": "BP-CH2-EX4",
+          "isTextbookOriginal": false,
+          "originBadge": "🎯 强化训练 2（含信号源内阻 Rs + 负载 RL + 线圈内阻 r0）",
+          "tag": "换图训练（三阻并联：R0 // Rs // RL）",
+          "title": "同时接信号源内阻 $R_s$ 与负载 $R_L$ 的非理想电感并联谐振计算",
+          "problem": "某 LC 并联谐振回路接入信号源（内阻 $R_s = 20\\text{ k}\\Omega$）和负载电阻 $R_L = 20\\text{ k}\\Omega$（三者并联）。已知谐振频率 $f_0 = 10\\text{ MHz}$，电感 $L = 2\\;\\mu\\text{H}$，线圈串联损耗内阻 $r_0 = 1\\;\\Omega$。试求谐振电容 $C$、空载品质因数 $Q_0$、空载谐振电阻 $R_0$、有载总谐振电阻 $R_p$、有载品质因数 $Q_L$ 及通频带 $B_{0.7}$。",
+          "steps": [
+            {
+              "step": 1,
+              "hint": "求感抗 $\\omega_0 L = 2\\pi f_0 L$ 与谐振电容 $C = \\frac{1}{(2\\pi f_0)^2 L}$",
+              "derivation": "$$\\omega_0 L = 2\\pi f_0 L = 2\\pi\\times 10\\times 10^6 \\times 2\\times 10^{-6} = 40\\pi \\approx 125.66\\;\\Omega$$ $$C = \\frac{1}{\\omega_0^2 L} = \\frac{1}{(2\\pi\\times 10^7)^2 \\times 2\\times 10^{-6}} \\approx 126.65\\text{ pF}$$"
+            },
+            {
+              "step": 2,
+              "hint": "由线圈内阻 $r_0$ 算 $Q_0 = \\frac{\\omega_0 L}{r_0}$ 与空载谐振电阻 $R_0 = Q_0\\omega_0 L = \\frac{(\\omega_0 L)^2}{r_0}$",
+              "derivation": "$$Q_0 = \\frac{\\omega_0 L}{r_0} = \\frac{125.66}{1} \\approx 125.66,\\quad R_0 = \\frac{(\\omega_0 L)^2}{r_0} = \\frac{125.66^2}{1} \\approx 15.791\\text{ k}\\Omega$$"
+            },
+            {
+              "step": 3,
+              "hint": "先合并外接两并联电阻 $R_{\\text{外}} = R_s \\parallel R_L = \\frac{R_s R_L}{R_s + R_L}$，再与 $R_0$ 并联求 $R_p = R_0 \\parallel R_s \\parallel R_L$",
+              "derivation": "$$R_{\\text{外}} = R_s \\parallel R_L = \\frac{20 \\times 20}{20 + 20} = 10\\text{ k}\\Omega$$ $$R_p = R_0 \\parallel R_{\\text{外}} = \\frac{R_0 R_{\\text{外}}}{R_0 + R_{\\text{外}}} = \\frac{15.791 \\times 10}{15.791 + 10} \\approx 6.123\\text{ k}\\Omega$$"
+            },
+            {
+              "step": 4,
+              "hint": "由 $Q_L = \\frac{R_p}{\\omega_0 L}$ 与 $B_{0.7} = \\frac{f_0}{Q_L}$ 求有载品质因数与通频带",
+              "derivation": "$$Q_L = \\frac{R_p}{\\omega_0 L} = \\frac{6123}{125.66} \\approx 48.72,\\quad B_{0.7} = \\frac{f_0}{Q_L} = \\frac{10\\text{ MHz}}{48.72} \\approx 205.2\\text{ kHz}$$"
+            }
+          ],
+          "finalAnswer": "$C \\approx 126.65\\text{ pF},\\; Q_0 \\approx 125.66,\\; R_0 \\approx 15.791\\text{ k}\\Omega,\\; R_p \\approx 6.123\\text{ k}\\Omega,\\; Q_L \\approx 48.72,\\; B_{0.7} \\approx 205.2\\text{ kHz}$",
+          "scoringPoints": [
+            "正确求得 $C = 126.65\\text{ pF}$ 与 $R_0 = 15.791\\text{ k}\\Omega$（4分）",
+            "不漏接信号源内阻 $R_s$，正确算出 $R_p = R_0 \\parallel R_s \\parallel R_L = 6.123\\text{ k}\\Omega$（3分）",
+            "算对 $Q_L = 48.72$ 与 $B_{0.7} = 205.2\\text{ kHz}$（3分）"
           ]
         }
       ]

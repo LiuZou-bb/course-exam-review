@@ -271,7 +271,7 @@
             <ol class="p50-mini-list" style="margin-bottom:4px;">
               ${((bp2 && bp2.fixedRoutine && bp2.fixedRoutine.steps) || []).map((s) => `<li>${fmtRich(s)}</li>`).join("")}
             </ol>
-            ${renderExampleListFold(bp2 && bp2.examples, "bp2", "大题 1 例题：P47 习题 2-3 原题 + 给内阻 r 换数变式")}
+            ${renderExampleListFold(bp2 && bp2.examples, "bp2", "大题 1 例题与训练：原题 + 内阻r变式 + 反求L + 含Rs三阻并联")}
           </div>
 
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
