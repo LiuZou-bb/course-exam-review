@@ -3,6 +3,7 @@
   const openSections = new Set();
   const fillDrafts = {};
   const fillResults = {};
+  const p50CbrtPicked = {};
 
   const MODULES = [
     { key: "m1", label: "① 判断 10 红线", score: 9, range: "8–10 / 10分", time: "10分钟" },
@@ -180,41 +181,67 @@
     `;
   }
 
-  function renderMod3BigEasy(bpTopics, isDone) {
+  function renderExampleListFold(examples, key, summaryTitle, extraTopHtml) {
     const { escHtml, fmtRich } = window.HF_APP.utils;
+    const list = (examples || []).filter(Boolean);
+    if (!list.length) return "";
+    const isOpen = openSections.has(key);
+    return `
+      <details class="fold-box cluster-fold" data-p50="${key}" ${isOpen ? "open" : ""}>
+        <summary>
+          <span>📂 ${escHtml(summaryTitle)}（共 ${list.length} 题）</span>
+          <span class="badge">${isOpen ? "点击收起 ▲" : "原地展开例题与答案 ▼"}</span>
+        </summary>
+        <div class="cluster-fold-body">
+          ${extraTopHtml || ""}
+          ${list.map((ex, i) => {
+            const pickedKey = p50CbrtPicked[ex.id] || "";
+            const badgeText = ex.originBadge || ex.tag || (ex.isTextbookOriginal ? "教材原题" : "同考法例题");
+            return `
+              <div class="card" style="padding:12px 14px;">
+                <div class="chip-list" style="margin-bottom:6px;">
+                  <span class="badge badge-rf mono">例 ${i + 1} · ${escHtml(ex.id)}</span>
+                  <span class="badge ${ex.isTextbookOriginal ? "badge-origin" : "badge-variant"}">${escHtml(badgeText)}</span>
+                </div>
+                <div class="kc-block kc-def" style="margin-top:0;"><strong>【题目】</strong>${fmtRich(ex.problem)}</div>
+                ${Array.isArray(ex.cbrtOptions) && ex.cbrtOptions.length ? `
+                  <div class="banner-info" style="margin:8px 0;padding:8px 10px;">
+                    <strong style="font-size:12.5px;">🧮 模拟考场立方根参考选项（先手算 $3\\pi r_d/R$，点击自检）：</strong>
+                    <div class="cbrt-grid" style="margin-top:6px;">
+                      ${ex.cbrtOptions.map((opt) => {
+                        let cls = "";
+                        if (pickedKey) {
+                          if (opt.isCorrect) cls = "correct";
+                          else if (pickedKey === opt.key) cls = "wrong";
+                        }
+                        return `<button type="button" class="cbrt-btn ${cls}" data-p50-cbrt-ex="${escHtml(ex.id)}" data-p50-cbrt-key="${escHtml(opt.key)}">
+                          <span class="badge badge-rf mono">${escHtml(opt.key)}</span>
+                          <span class="mono">$\\sqrt[3]{${escHtml(opt.radicand)}} \\approx ${opt.thetaRad}\\text{ rad}\\;(${opt.thetaDeg}^\\circ),\\; \\cos\\theta \\approx ${opt.cosTheta}$</span>
+                        </button>`;
+                      }).join("")}
+                    </div>
+                  </div>
+                ` : ""}
+                <ol class="p50-mini-list" style="margin-top:8px;">
+                  ${(ex.steps || []).map((s) => `<li><strong>思路：</strong>${fmtRich(s.hint)}<div class="formula-box" style="margin:4px 0;">${fmtRich(s.derivation)}</div></li>`).join("")}
+                </ol>
+                <div class="analysis-box"><strong>🏁 标准答案：</strong>${fmtRich(ex.finalAnswer)}</div>
+              </div>
+            `;
+          }).join("")}
+          <div style="display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
+            <button type="button" class="btn btn-sm" data-p50-collapse="${key}">▲ 收起本组</button>
+          </div>
+        </div>
+      </details>
+    `;
+  }
+
+  function renderMod3BigEasy(bpTopics, isDone) {
+    const { fmtRich } = window.HF_APP.utils;
     const bp2 = bpTopics.find((t) => t.id === "bp-ch2");
     const bp7 = bpTopics.find((t) => t.id === "bp-ch7");
-    const ex2 = bp2 && (bp2.examples || []).find((e) => e.isTextbookOriginal) || (bp2 && bp2.examples && bp2.examples[0]);
-    const ex7 = bp7 && (bp7.examples || []).find((e) => e.isTextbookOriginal) || (bp7 && bp7.examples && bp7.examples[0]);
-    const open2 = openSections.has("bp2");
-    const open7 = openSections.has("bp7");
-
-    function renderOrigExampleFold(ex, key, titlePrefix, stemLabel) {
-      if (!ex) return "";
-      const isOpen = openSections.has(key);
-      const boxLabel = stemLabel || (ex.isTextbookOriginal ? "【教材原题 · 考场换数+画图】" : "【正文/PPT 考点拆解模板 · 考场按点设问】");
-      const openHint = ex.isTextbookOriginal ? "原地看母题原题与答案 ▼" : "原地看考点模板与答案 ▼";
-      return `
-        <details class="fold-box cluster-fold" data-p50="${key}" ${isOpen ? "open" : ""}>
-          <summary>
-            <span>📂 ${escHtml(titlePrefix)}：${escHtml(ex.originBadge || ex.title)}</span>
-            <span class="badge">${isOpen ? "点击收起 ▲" : openHint}</span>
-          </summary>
-          <div class="cluster-fold-body">
-            <div class="card" style="padding:12px 14px;">
-              <div class="kc-block kc-def" style="margin-top:0;"><strong>${escHtml(boxLabel)}</strong>${fmtRich(ex.problem)}</div>
-              <ol class="p50-mini-list" style="margin-top:8px;">
-                ${(ex.steps || []).map((s) => `<li><strong>思路：</strong>${fmtRich(s.hint)}<div class="formula-box" style="margin:4px 0;">${fmtRich(s.derivation)}</div></li>`).join("")}
-              </ol>
-              <div class="analysis-box"><strong>🏁 标准答案：</strong>${fmtRich(ex.finalAnswer)}</div>
-            </div>
-            <div style="display:flex;justify-content:flex-end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border-hairline);">
-              <button type="button" class="btn btn-sm" data-p50-collapse="${key}">▲ 收起本组</button>
-            </div>
-          </div>
-        </details>
-      `;
-    }
+    const circ = window.HF_APP.svgCircuits || {};
 
     return `
       <section class="p50-mod-card ${isDone ? "is-done" : ""}">
@@ -237,10 +264,14 @@
               <span class="badge badge-cyan">🔁 同考法换数+画图</span>
               <span class="badge badge-danger">非理想电感绝不漏 $R_0$</span>
             </div>
+            <div class="banner-info" style="font-size:12.5px;padding:7px 10px;margin-bottom:8px;">
+              <strong>🎯 录音建议掌握程度（18:01–20:17）：建议全拿 8–10/10 分。</strong>老师原话“肯定给你画个图，问题不是很大；没给理想电感说明有内阻，要会算 $R_0$ 再并 $R_L$ 得 $R_p$”。看懂下图串并等效 + 4 步公式即可稳吃满分。
+            </div>
+            ${circ.lcParallelDiagramHtml ? circ.lcParallelDiagramHtml() : ""}
             <ol class="p50-mini-list" style="margin-bottom:4px;">
               ${((bp2 && bp2.fixedRoutine && bp2.fixedRoutine.steps) || []).map((s) => `<li>${fmtRich(s)}</li>`).join("")}
             </ol>
-            ${renderOrigExampleFold(ex2, "bp2", "母题演练", "【教材 P47 习题 2-3 原题 · 考场换数+画图】")}
+            ${renderExampleListFold(bp2 && bp2.examples, "bp2", "大题 1 例题：P47 习题 2-3 原题 + 给内阻 r 换数变式")}
           </div>
 
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
@@ -248,19 +279,41 @@
               <span class="badge badge-rf">大题 4 · 第 7 章 (10分)</span>
               <span class="badge badge-ok">📋 正文/PPT 拆解·无原题</span>
             </div>
+            <div class="banner-info" style="font-size:12.5px;padding:7px 10px;margin-bottom:8px;">
+              <strong>🎯 录音建议掌握程度（41:50–47:19）：建议背熟拿 8–10/10 分。</strong>老师明确降难“不考画矢量图、不考繁琐推导，把问题拆开了”。零复杂计算，背熟以下 4 块结论 + 会套 $u_o=\\frac{1}{2}K_d(|\\dot{U}_{D2}|-|\\dot{U}_{D1}|)$ 即可拿高分。
+            </div>
             <ol class="p50-mini-list" style="margin-bottom:4px;">
               <li><strong>特点+三处改动</strong>：抑制<strong>寄生调幅</strong> + <strong>自动限幅</strong>；并大电容 $C_0$、$D_2$ 反接、断开 $d,e$ 取 $u_o=\\frac{1}{2}(U_{C4}-U_{C3})$。</li>
               <li><strong>三态极性（纠偏 P277）</strong>：$f&gt;f_c \\Rightarrow |\\dot{U}_{D1}|\\downarrow, |\\dot{U}_{D2}|\\uparrow, u_o&gt;0$；$f&lt;f_c \\Rightarrow u_o&lt;0$（与相位鉴频 S 曲线<strong>反相</strong>）。</li>
               <li><strong>四级信号链路</strong>：$\\text{FM} \\to \\text{PM-FM} \\to \\text{AM-FM} \\to u_\\Omega(t)$。</li>
             </ol>
-            ${renderOrigExampleFold(ex7, "bp7", "背诵模板", "【正文/PPT 原话拆解模板 · 考场按点设问】")}
+            ${renderExampleListFold(bp7 && bp7.examples, "bp7", "大题 4 模板：正文/PPT 问答模板 + 定量限幅证明")}
           </div>
         </div>
       </section>
     `;
   }
 
-  function renderMod4BigPartial(isDone) {
+  function renderMod4BigPartial(bpTopics, isDone) {
+    const bp4 = (bpTopics || []).find((t) => t.id === "bp-ch4");
+    const bp6 = (bpTopics || []).find((t) => t.id === "bp-ch6");
+    const circ = window.HF_APP.svgCircuits || {};
+    const ch4MiniTable = `
+      <div class="card" style="padding:8px 10px;margin-bottom:8px;background:var(--bg-surface);">
+        <div style="font-size:12px;font-weight:700;margin-bottom:4px;">📊 模拟考场摘录《余弦脉冲分解系数表》（节选，供下面两题直接查表）</div>
+        <div class="table-wrap">
+          <table class="data-table" style="font-size:12px;">
+            <thead><tr><th>导通角 $\\theta_c$</th><th>$\\cos\\theta_c$</th><th>$\\alpha_0$</th><th>$\\alpha_1$</th><th>$g_1=\\alpha_1/\\alpha_0$</th></tr></thead>
+            <tbody>
+              <tr><td>$70^\\circ$</td><td>0.342</td><td>0.253</td><td>0.436</td><td>1.73</td></tr>
+              <tr><td><strong>$75^\\circ$</strong></td><td>0.259</td><td><strong>0.269</strong></td><td><strong>0.455</strong></td><td>1.69</td></tr>
+              <tr><td>$80^\\circ$</td><td>0.174</td><td>0.286</td><td>0.472</td><td>1.65</td></tr>
+              <tr><td><strong>$90^\\circ$</strong></td><td>0.000</td><td><strong>0.319</strong></td><td><strong>0.500</strong></td><td>1.57</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
     return `
       <section class="p50-mod-card ${isDone ? "is-done" : ""}">
         <div class="card-head">
@@ -272,7 +325,7 @@
             <input type="checkbox" data-p50-ck="m4" ${isDone ? "checked" : ""} /><span>公式已记牢打卡 (+10分)</span>
           </label>
         </div>
-        <h2 class="card-title" style="margin-bottom:6px;">🛡️ 大题 2 & 大题 3 写公式保底步骤分（不求算完四位小数，照写公式稳拿一半+）</h2>
+        <h2 class="card-title" style="margin-bottom:6px;">🛡️ 大题 2 & 大题 3：先保底步骤分，再刷 2 道同考法例题冲高分</h2>
         <div class="grid-2">
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="card-head" style="margin-bottom:6px;">
@@ -280,13 +333,17 @@
                 <span class="badge badge-rf">大题 2 · 第 4 章功放 (12分)</span>
                 <span class="badge badge-amber">🆕 今年新考法·无原题</span>
               </div>
-              <a href="#/big-problems?topic=bp-ch4" class="btn btn-sm">看同考法例题 →</a>
+              <a href="#/cosine-table" class="btn btn-sm">📊 完整查表器</a>
             </div>
-            <ol class="p50-mini-list" style="margin-bottom:0;">
+            <div class="banner-amber" style="font-size:12.5px;padding:7px 10px;margin-bottom:8px;">
+              <strong>🎯 录音建议掌握程度（20:17–29:10）：至少保底 6–10/12 分。</strong>老师原话“前边导通角算错后边就全错；实在不会把公式写一写，别空着”。务必会算 $\\alpha_0=I_{C0}/I_{cM}$ 查表，后两步哪怕小数算不完，把公式列全代入数即稳吃步骤分。
+            </div>
+            <ol class="p50-mini-list" style="margin-bottom:4px;">
               <li>算 $\\alpha_0 = I_{C0}/I_{cM}$，在试卷摘录表反查 $\\theta_c$ 并读取 $\\alpha_1$；</li>
               <li>写 $I_{c1m}=I_{cM}\\alpha_1$、<strong>严格写 $P_o = \\frac{1}{2} I_{c1m}^2 R_p$（绝不漏 $\\frac{1}{2}$！）</strong>；</li>
               <li>写 $P_= = V_{CC}I_{C0}$、$\\eta_c = \\frac{P_o}{P_=}\\times 100\\%$（必有 $\\eta_c &lt; 100\\%$）及 $P_c = P_= - P_o$。</li>
             </ol>
+            ${renderExampleListFold(bp4 && bp4.examples, "bp4", "大题 2 例题：今年新考法反查 θc + 教材习题 4-5 反证", ch4MiniTable)}
           </div>
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="card-head" style="margin-bottom:6px;">
@@ -294,13 +351,18 @@
                 <span class="badge badge-rf">大题 3 · 第 6 章包络检波 (12分)</span>
                 <span class="badge badge-cyan">🎯 固定4问换数·无原题</span>
               </div>
-              <a href="#/big-problems?topic=bp-ch6" class="btn btn-sm">看同考法例题 →</a>
+              <a href="#/big-problems?topic=bp-ch6" class="btn btn-sm">大题实验室 →</a>
             </div>
-            <ol class="p50-mini-list" style="margin-bottom:0;">
+            <div class="banner-amber" style="font-size:12.5px;padding:7px 10px;margin-bottom:8px;">
+              <strong>🎯 录音建议掌握程度（29:10–41:50）：前 2 问必拿满分，全题稳拿 7–10/12 分。</strong>老师原话明说前 2 问求 $f_c, F, m_a$ 是“白给分的题”；第 3 问算 $3\\pi r_d/R$ 去对卷面立方根选项（对不上说明算错），再套 $K_d=\\cos\\theta$ 和 $u_o(t)$ 即可拿高分。
+            </div>
+            ${circ.envelopeDetectorDiagramHtml ? circ.envelopeDetectorDiagramHtml() : ""}
+            <ol class="p50-mini-list" style="margin-bottom:4px;">
               <li><strong>前 2 问纯送分</strong>：$f_c=\\frac{\\omega_c}{2\\pi},\\; F=\\frac{\\Omega}{2\\pi}$；$m_a=\\frac{U_{m\\max}-U_{m\\min}}{U_{m\\max}+U_{m\\min}}$（不用开方直接拿分）；</li>
               <li><strong>后 2 问抄公式+对选项</strong>：$U_{BZ}=0$ 下写 $\\theta \\approx \\sqrt[3]{\\frac{3\\pi r_d}{R}}\\;(\\text{rad})$ 对照卷面立方根参考选项，$K_d=\\cos\\theta$；</li>
               <li>代回写输出式：$u_o(t) = K_d U_{cm}(1 + m_a\\cos\\Omega t)$。</li>
             </ol>
+            ${renderExampleListFold(bp6 && bp6.examples, "bp6", "大题 3 例题：AM 表达式型 + 示波器最值反推型")}
           </div>
         </div>
       </section>
@@ -389,7 +451,7 @@
       ${renderMod1Judge(djf, repJudges, st, Boolean(checks.m1))}
       ${renderMod2Fill(repFills, st, Boolean(checks.m2))}
       ${renderMod3BigEasy(bpTopics, Boolean(checks.m3))}
-      ${renderMod4BigPartial(Boolean(checks.m4))}
+      ${renderMod4BigPartial(bpTopics, Boolean(checks.m4))}
       ${renderMod5Choice(allQs, st, Boolean(checks.m5))}
     `;
 
@@ -414,6 +476,22 @@
           const card = det.closest("section") || det;
           if (card && card.scrollIntoView) card.scrollIntoView({ behavior: "instant", block: "start" });
         }
+      });
+    });
+
+    container.querySelectorAll("[data-p50-cbrt-ex]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const exId = btn.dataset.p50CbrtEx;
+        const key = btn.dataset.p50CbrtKey;
+        p50CbrtPicked[exId] = key;
+        openSections.add("bp6");
+        const bp6 = bpTopics.find((t) => t.id === "bp-ch6");
+        const ex = bp6 && (bp6.examples || []).find((e) => e.id === exId);
+        const opt = ex && (ex.cbrtOptions || []).find((o) => o.key === key);
+        if (opt) {
+          showToast(opt.isCorrect ? `✓ 匹配正确！θ≈${opt.thetaRad} rad，K_d≈${opt.cosTheta}` : `✕ 未命中：被开方数应再核对 3πr_d/R`, opt.isCorrect ? "ok" : "danger");
+        }
+        renderPass50(container);
       });
     });
 

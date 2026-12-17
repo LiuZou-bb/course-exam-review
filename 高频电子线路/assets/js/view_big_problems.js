@@ -59,6 +59,9 @@
           <span class="badge badge-rf">${escHtml(topic.scoreWeight)}</span>
         </div>
 
+        ${topic.id === "bp-ch2" && window.HF_APP.svgCircuits ? window.HF_APP.svgCircuits.lcParallelDiagramHtml() : ""}
+        ${topic.id === "bp-ch6" && window.HF_APP.svgCircuits ? window.HF_APP.svgCircuits.envelopeDetectorDiagramHtml() : ""}
+
         <div class="grid-2" style="margin-top:8px;">
           <div class="card" style="margin:0;background:var(--bg-elevated);">
             <h4 style="margin-bottom:6px;">📐 核心公式速记</h4>
