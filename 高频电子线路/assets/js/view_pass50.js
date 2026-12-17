@@ -280,14 +280,16 @@
               <span class="badge badge-ok">📋 正文/PPT 拆解·无原题</span>
             </div>
             <div class="banner-info" style="font-size:12.5px;padding:7px 10px;margin-bottom:8px;">
-              <strong>🎯 录音建议掌握程度（41:50–47:19）：建议背熟拿 8–10/10 分。</strong>老师明确降难“不考画矢量图、不考繁琐推导，把问题拆开了”。零复杂计算，背熟以下 4 块结论 + 会套 $u_o=\\frac{1}{2}K_d(|\\dot{U}_{D2}|-|\\dot{U}_{D1}|)$ 即可拿高分。
+              <strong>🎯 录音建议掌握程度（41:50–47:19）：建议背熟拿 8–10/10 分。</strong>老师明确降难“不考画矢量图、不考繁琐推导，把问题拆开考查”。看懂下图三处红框改动，按以下 4 步口诀直接默写即稳拿高分。
             </div>
-            <ol class="p50-mini-list" style="margin-bottom:4px;">
-              <li><strong>特点+三处改动</strong>：抑制<strong>寄生调幅</strong> + <strong>自动限幅</strong>；并大电容 $C_0$、$D_2$ 反接、断开 $d,e$ 取 $u_o=\\frac{1}{2}(U_{C4}-U_{C3})$。</li>
-              <li><strong>三态极性（纠偏 P277）</strong>：$f&gt;f_c \\Rightarrow |\\dot{U}_{D1}|\\downarrow, |\\dot{U}_{D2}|\\uparrow, u_o&gt;0$；$f&lt;f_c \\Rightarrow u_o&lt;0$（与相位鉴频 S 曲线<strong>反相</strong>）。</li>
-              <li><strong>四级信号链路</strong>：$\\text{FM} \\to \\text{PM-FM} \\to \\text{AM-FM} \\to u_\\Omega(t)$。</li>
+            ${circ.ratioDiscriminatorDiagramHtml ? circ.ratioDiscriminatorDiagramHtml() : ""}
+            <ol class="p50-mini-list" style="margin-bottom:6px;">
+              <li><strong>① 特点 + 三处改动（口诀：一并 $C_0$、二反 $D_2$、三断 $de$）</strong>：两大特点 = 抑制<strong>寄生调幅</strong> + <strong>自动限幅</strong>；三处改动见图红框（$a'b'$ 并大电容 $C_0$ 稳住 $U_{DC}$、$D_2$ 反接使 $U_{DC}=U_{C3}+U_{C4}$、断开 $d,e$ 取出 $u_o$）。</li>
+              <li><strong>② 两二极管输入/输出电压（录音点名 2 遍必会！）</strong>：$\\dot{U}_{D1}=\\dot{U}_1+\\frac{\\dot{U}_{ab}}{2}$，$\\dot{U}_{D2}=-\\dot{U}_1+\\frac{\\dot{U}_{ab}}{2}$；$U_{C3}=K_d|\\dot{U}_{D1}|$，$U_{C4}=K_d|\\dot{U}_{D2}|$；输出 $u_o=U_{C4}-\\frac{U_{DC}}{2}=\\frac{1}{2}K_d(|\\dot{U}_{D2}|-|\\dot{U}_{D1}|)$（式 7.6.11），比值式 $u_o=\\frac{1}{2}U_{DC}\\left(\\frac{2}{1+|\\dot{U}_{D1}|/|\\dot{U}_{D2}|}-1\\right)$（式 7.6.12，解释自动限幅）。</li>
+              <li><strong>③ 频偏极性与 S 曲线（口诀：$D_1$ 随频减、$D_2$ 随频增，比例跟 $D_2$ 走）</strong>：$f=f_c \\Rightarrow u_o=0$；$f&gt;f_c \\Rightarrow |\\dot{U}_{D1}|\\downarrow, |\\dot{U}_{D2}|\\uparrow, u_o&gt;0$；$f&lt;f_c \\Rightarrow |\\dot{U}_{D1}|\\uparrow, |\\dot{U}_{D2}|\\downarrow, u_o&lt;0$（一、三象限正 S 形，与相位鉴频<strong>反相且半幅</strong>，严防教材 P277 笔误！）。</li>
+              <li><strong>④ 四级信号变形链路（口诀：先变相 → 再变幅 → 包络检出来）</strong>：$\\text{调频波 (FM)} \\to \\text{调相调频波 (PM-FM)} \\to \\text{调幅调频波 (AM-FM)} \\to \\text{原调制信号 } u_\\Omega(t)$。</li>
             </ol>
-            ${renderExampleListFold(bp7 && bp7.examples, "bp7", "大题 4 模板：正文/PPT 问答模板 + 定量限幅证明")}
+            ${renderExampleListFold(bp7 && bp7.examples, "bp7", "大题 4 演练：问答背诵模板 + 定量限幅证明 + 二极管电压三态专项")}
           </div>
         </div>
       </section>

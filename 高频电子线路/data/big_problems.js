@@ -634,8 +634,8 @@
             },
             {
               "step": 2,
-              "hint": "默写四级信号形态变换链路",
-              "derivation": "$$\\text{调频波 (FM)} \\xrightarrow{\\text{耦合双回路频-相变换}} \\text{调相调频波 (PM-FM)} \\xrightarrow{\\text{矢量叠加}} \\text{调幅调频波 (AM-FM)} \\xrightarrow{\\text{包络检波}} \\text{原调制信号 } u_\\Omega(t)$$"
+              "hint": "默写四级信号形态变换链路（口诀：先变相，再变幅，最后包络检出来）",
+              "derivation": "$$\\text{调频波 (FM)} \\xrightarrow{\\text{双回路频-相变换}} \\text{调相调频波 (PM-FM)}$$ $$\\xrightarrow{\\text{与 }\\dot{U}_1\\text{ 矢量叠加}} \\text{调幅调频波 (AM-FM)} \\xrightarrow{\\text{包络检波}} \\text{原调制信号 } u_\\Omega(t)$$"
             },
             {
               "step": 3,
@@ -675,6 +675,32 @@
             "算对 $U_{C3}, U_{C4}, U_{DC}$（3分）",
             "算对 $u_o=+0.45\\text{ V}$ 并指出与相位鉴频器 $-0.90\\text{ V}$ 反相半幅（3分）",
             "写出式(7.6.12)并利用比值不变与 $C_0$ 稳压完成自动限幅证明（4分）"
+          ]
+        },
+        {
+          "id": "BP-CH7-EX3",
+          "isTextbookOriginal": false,
+          "originBadge": "🎯 录音高频点名：二极管输入电压与三态极性",
+          "tag": "录音点名专项（U_D1/U_D2 公式 + 三态判别）",
+          "title": "写出两检波二极管输入/输出电压公式，并判断 $f$ 偏离 $f_c$ 时各量变化",
+          "problem": "对照比例鉴频器基本电路（图 7.6.11），不要求画完整矢量图，回答：(1) 写出加在两检波二极管上的高频输入电压 $\\dot{U}_{D1}, \\dot{U}_{D2}$ 及各自检波直流输出电压 $U_{C3}, U_{C4}$ 与总输出 $u_o$ 的表达式；(2) 当输入 FM 波瞬时频率 $f$ 从 $f_c$ 向增大方向偏离（$f > f_c$）与向减小方向偏离（$f < f_c$）时，$|\\dot{U}_{D1}|$、$|\\dot{U}_{D2}|$ 与比例鉴频输出 $u_o$ 分别如何变化？其鉴频特性 S 曲线位于哪两个象限？",
+          "steps": [
+            {
+              "step": 1,
+              "hint": "写出两二极管输入电压与检波输出电压（教材 P281 核心式）",
+              "derivation": "$$\\dot{U}_{D1} = \\dot{U}_1 + \\frac{\\dot{U}_{ab}}{2},\\quad \\dot{U}_{D2} = -\\dot{U}_1 + \\frac{\\dot{U}_{ab}}{2} = -\\left(\\dot{U}_1 - \\frac{\\dot{U}_{ab}}{2}\\right)$$ $$U_{C3} = K_d|\\dot{U}_{D1}|,\\quad U_{C4} = K_d|\\dot{U}_{D2}|,\\quad U_{DC} = U_{C3} + U_{C4}$$ $$u_o = U_{C4} - \\frac{U_{DC}}{2} = \\frac{1}{2}(U_{C4} - U_{C3}) = \\frac{1}{2}K_d(|\\dot{U}_{D2}| - |\\dot{U}_{D1}|)$$"
+            },
+            {
+              "step": 2,
+              "hint": "判断 $f = f_c$、$f > f_c$、$f < f_c$ 三态变化与 S 曲线象限（严防教材 P277 印刷笔误！）",
+              "derivation": "① $f = f_c$（谐振）：$|\\dot{U}_{D1}| = |\\dot{U}_{D2}| \\implies U_{C3} = U_{C4} \\implies u_o = 0$（过原点）。\n② $f > f_c$（频率增大）：$|\\dot{U}_{D1}|$ 减小、$|\\dot{U}_{D2}|$ 增大（$|\\dot{U}_{D2}| > |\\dot{U}_{D1}|$）$\\implies u_o > 0$（第一象限）。\n③ $f < f_c$（频率减小）：$|\\dot{U}_{D1}|$ 增大、$|\\dot{U}_{D2}|$ 减小（$|\\dot{U}_{D1}| > |\\dot{U}_{D2}|$）$\\implies u_o < 0$（第三象限）。\n结论：比例鉴频器 S 曲线位于**一、三象限**（正斜率，与相位鉴频器反相且幅值为其一半）。"
+            }
+          ],
+          "finalAnswer": "见以上两步标准公式与三态结论（口诀：$D_1$ 随频减、$D_2$ 随频增，比例 $u_o$ 跟 $D_2$ 走，一三象限正 S 曲线）。",
+          "scoringPoints": [
+            "准确写出 $\\dot{U}_{D1}, \\dot{U}_{D2}$ 表达式（3分）",
+            "写出 $U_{C3}, U_{C4}, U_{DC}$ 与式(7.6.11) $u_o$ 表达式（3分）",
+            "正确判断 $f>f_c$ 与 $f<f_c$ 的大小变化及一、三象限 S 曲线（4分）"
           ]
         }
       ]

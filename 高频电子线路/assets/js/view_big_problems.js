@@ -61,6 +61,7 @@
 
         ${topic.id === "bp-ch2" && window.HF_APP.svgCircuits ? window.HF_APP.svgCircuits.lcParallelDiagramHtml() : ""}
         ${topic.id === "bp-ch6" && window.HF_APP.svgCircuits ? window.HF_APP.svgCircuits.envelopeDetectorDiagramHtml() : ""}
+        ${topic.id === "bp-ch7" && window.HF_APP.svgCircuits ? window.HF_APP.svgCircuits.ratioDiscriminatorDiagramHtml() : ""}
 
         <div class="grid-2" style="margin-top:8px;">
           <div class="card" style="margin:0;background:var(--bg-elevated);">
