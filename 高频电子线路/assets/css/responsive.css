@@ -1,7 +1,7 @@
 /* 桌面 -> 平板 -> 移动端响应式适配 */
 @media (max-width: 1120px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .exam-layout { grid-template-columns: 1fr; }
+  .exam-layout { grid-template-columns: minmax(0, 1fr); }
   .exam-sheet { position: static; order: -1; }
 }
 
@@ -29,7 +29,7 @@
   }
 
   .svg-dual, .grid-3, .cosine-lookup-grid, .chain-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .mobile-bottom-nav {
@@ -60,14 +60,19 @@
   .topbar { padding: 0 8px; gap: 6px; }
   .topbar-left, .topbar-right { gap: 6px; }
   .icon-btn { width: 34px; height: 34px; flex-shrink: 0; }
-  .card, .roi-hero, .routine-card, .lab-panel, .cluster-card, .p50-mod-card { padding: 13px 12px; max-width: 100%; }
+  .main-wrap { padding: 12px 10px 78px; }
+  .card, .roi-hero, .routine-card, .lab-panel, .cluster-card, .p50-mod-card { padding: 12px 11px; min-width: 0; max-width: 100%; }
   .cluster-fold-body { padding: 10px 8px 2px; }
-  .grid-2, .grid-4, .cbrt-grid { grid-template-columns: 1fr; }
+  .grid-2, .grid-4, .cbrt-grid { grid-template-columns: minmax(0, 1fr); }
   .badge, .chip { white-space: normal; text-align: left; word-break: break-word; max-width: 100%; }
   .btn { white-space: normal; text-align: center; }
   .formula-box, .kc-block, .banner-danger, .banner-info, .banner-amber, .analysis-box, .memory-aid-card, .cluster-redline {
-    max-width: 100%; overflow-x: auto; word-break: break-word;
+    max-width: 100%; overflow-x: auto; word-break: break-word; -webkit-overflow-scrolling: touch;
   }
+  .p50-mini-list, .routine-steps { padding-left: 1.1rem; }
+  .p50-mini-list li, .routine-steps li { overflow-x: auto; max-width: 100%; }
+  .katex { font-size: 0.94em; }
+  .cbrt-btn { max-width: 100%; overflow-x: auto; word-break: break-word; }
   .lab-slider-group { min-width: 0; width: 100%; flex-wrap: wrap; }
   .btn, .opt-btn, .fill-input { min-height: 40px; }
   .fill-input { width: 100%; }

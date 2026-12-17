@@ -5,7 +5,7 @@
 
 .card {
   background: var(--bg-surface); border: 1px solid var(--border-hairline); border-radius: var(--radius-md);
-  padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px; max-width: 100%; overflow-wrap: break-word;
+  padding: 16px 18px; box-shadow: var(--shadow-sm); margin-bottom: 14px; min-width: 0; max-width: 100%; overflow-wrap: break-word;
 }
 .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
 .card-title { font-size: 16px; margin: 0; }
@@ -45,6 +45,9 @@
 .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.grid-2 > *, .grid-3 > *, .grid-4 > *, .kc-grid > *, .cbrt-grid > *, .svg-dual > *, .cosine-lookup-grid > *, .chain-grid > *, .exam-layout > * {
+  min-width: 0; max-width: 100%;
+}
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
@@ -118,17 +121,18 @@ html[data-theme="dark"] .badge-formula { background: var(--accent-purple-soft); 
 .cluster-kp-list li { margin-bottom: 4px; }
 .cluster-fold {
   margin-top: 10px; border: 1px solid var(--border-strong); border-radius: 9px;
-  background: var(--bg-subtle); overflow: hidden;
+  background: var(--bg-subtle); overflow: hidden; min-width: 0; max-width: 100%;
 }
 .cluster-fold > summary {
   cursor: pointer; list-style: none; padding: 10px 13px; font-weight: 700; font-size: 13.5px;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
-  user-select: none; min-height: 42px;
+  user-select: none; min-height: 42px; min-width: 0; max-width: 100%;
 }
+.cluster-fold > summary > span { min-width: 0; overflow-wrap: anywhere; }
 .cluster-fold > summary::-webkit-details-marker { display: none; }
 .cluster-fold > summary:hover { background: var(--bg-elevated); }
 .cluster-fold[open] > summary { border-bottom: 1px solid var(--border-hairline); background: var(--bg-elevated); }
-.cluster-fold-body { padding: 12px 12px 2px; background: var(--bg-canvas); }
+.cluster-fold-body { padding: 12px 12px 2px; background: var(--bg-canvas); min-width: 0; max-width: 100%; }
 .cluster-fold-body .card { margin-bottom: 12px; }
 
 /* 必得 50+ 模式进度条与极简通关卡片 */
@@ -148,11 +152,11 @@ html[data-theme="dark"] .badge-formula { background: var(--accent-purple-soft); 
 .p50-mod-card {
   background: var(--bg-surface); border: 1px solid var(--border-hairline); border-left: 4px solid var(--accent-rf);
   border-radius: var(--radius-md); padding: 14px 16px; margin-bottom: 14px; box-shadow: var(--shadow-sm);
-  max-width: 100%; overflow-wrap: break-word;
+  min-width: 0; max-width: 100%; overflow-wrap: break-word;
 }
 .p50-mod-card.is-done { border-left-color: var(--signal-ok); }
-.p50-mini-list { margin: 6px 0; padding-left: 1.25rem; font-size: 13.5px; line-height: 1.6; }
-.p50-mini-list li { margin-bottom: 5px; }
+.p50-mini-list { margin: 6px 0; padding-left: 1.25rem; font-size: 13.5px; line-height: 1.6; min-width: 0; max-width: 100%; }
+.p50-mini-list li { margin-bottom: 5px; min-width: 0; max-width: 100%; overflow-wrap: break-word; }
 
 /* 警示横幅与 K1-K4 高危红警卡 */
 .banner-danger {
@@ -177,11 +181,12 @@ html[data-theme="dark"] .badge-formula { background: var(--accent-purple-soft); 
 .cal-card.cal-warning { border-left-color: var(--signal-amber); }
 .formula-box {
   background: var(--bg-elevated); border: 1px solid var(--border-hairline); border-radius: 8px;
-  padding: 8px 12px; margin: 8px 0; overflow-x: auto;
+  padding: 8px 12px; margin: 8px 0; overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch;
 }
+.katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding: 2px 0; -webkit-overflow-scrolling: touch; }
 
 /* 四合一知识卡片 */
-.kc-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.kc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .kc-card { border-top: 3px solid var(--accent-rf); }
 .kc-card.mastered { border-top-color: var(--signal-ok); }
 .kc-block { padding: 9px 12px; border-radius: 8px; margin-top: 8px; font-size: 14px; }
