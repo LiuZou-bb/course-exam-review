@@ -189,18 +189,20 @@
     const open2 = openSections.has("bp2");
     const open7 = openSections.has("bp7");
 
-    function renderOrigExampleFold(ex, key, titlePrefix) {
+    function renderOrigExampleFold(ex, key, titlePrefix, stemLabel) {
       if (!ex) return "";
       const isOpen = openSections.has(key);
+      const boxLabel = stemLabel || (ex.isTextbookOriginal ? "【教材原题 · 考场换数+画图】" : "【正文/PPT 考点拆解模板 · 考场按点设问】");
+      const openHint = ex.isTextbookOriginal ? "原地看母题原题与答案 ▼" : "原地看考点模板与答案 ▼";
       return `
         <details class="fold-box cluster-fold" data-p50="${key}" ${isOpen ? "open" : ""}>
           <summary>
             <span>📂 ${escHtml(titlePrefix)}：${escHtml(ex.originBadge || ex.title)}</span>
-            <span class="badge">${isOpen ? "点击收起 ▲" : "原地看原题与答案 ▼"}</span>
+            <span class="badge">${isOpen ? "点击收起 ▲" : openHint}</span>
           </summary>
           <div class="cluster-fold-body">
             <div class="card" style="padding:12px 14px;">
-              <div class="kc-block kc-def" style="margin-top:0;"><strong>【原题】</strong>${fmtRich(ex.problem)}</div>
+              <div class="kc-block kc-def" style="margin-top:0;"><strong>${escHtml(boxLabel)}</strong>${fmtRich(ex.problem)}</div>
               <ol class="p50-mini-list" style="margin-top:8px;">
                 ${(ex.steps || []).map((s) => `<li><strong>思路：</strong>${fmtRich(s.hint)}<div class="formula-box" style="margin:4px 0;">${fmtRich(s.derivation)}</div></li>`).join("")}
               </ol>
@@ -232,25 +234,26 @@
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="chip-list" style="margin-bottom:6px;">
               <span class="badge badge-rf">大题 1 · 第 2 章 (10分)</span>
+              <span class="badge badge-cyan">🔁 同考法换数+画图</span>
               <span class="badge badge-danger">非理想电感绝不漏 $R_0$</span>
             </div>
             <ol class="p50-mini-list" style="margin-bottom:4px;">
               ${((bp2 && bp2.fixedRoutine && bp2.fixedRoutine.steps) || []).map((s) => `<li>${fmtRich(s)}</li>`).join("")}
             </ol>
-            ${renderOrigExampleFold(ex2, "bp2", "P47 习题 2-3 原题与分步手算")}
+            ${renderOrigExampleFold(ex2, "bp2", "母题演练", "【教材 P47 习题 2-3 原题 · 考场换数+画图】")}
           </div>
 
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="chip-list" style="margin-bottom:6px;">
               <span class="badge badge-rf">大题 4 · 第 7 章 (10分)</span>
-              <span class="badge badge-ok">4 块纯背诵高分模板</span>
+              <span class="badge badge-ok">📋 正文/PPT 拆解·无原题</span>
             </div>
             <ol class="p50-mini-list" style="margin-bottom:4px;">
               <li><strong>特点+三处改动</strong>：抑制<strong>寄生调幅</strong> + <strong>自动限幅</strong>；并大电容 $C_0$、$D_2$ 反接、断开 $d,e$ 取 $u_o=\\frac{1}{2}(U_{C4}-U_{C3})$。</li>
               <li><strong>三态极性（纠偏 P277）</strong>：$f&gt;f_c \\Rightarrow |\\dot{U}_{D1}|\\downarrow, |\\dot{U}_{D2}|\\uparrow, u_o&gt;0$；$f&lt;f_c \\Rightarrow u_o&lt;0$（与相位鉴频 S 曲线<strong>反相</strong>）。</li>
               <li><strong>四级信号链路</strong>：$\\text{FM} \\to \\text{PM-FM} \\to \\text{AM-FM} \\to u_\\Omega(t)$。</li>
             </ol>
-            ${renderOrigExampleFold(ex7, "bp7", "PPT 原文必背母题与答案")}
+            ${renderOrigExampleFold(ex7, "bp7", "背诵模板", "【正文/PPT 原话拆解模板 · 考场按点设问】")}
           </div>
         </div>
       </section>
@@ -273,8 +276,11 @@
         <div class="grid-2">
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="card-head" style="margin-bottom:6px;">
-              <span class="badge badge-rf">大题 2 · 第 4 章功放 (12分)</span>
-              <a href="#/big-problems?topic=bp-ch4" class="btn btn-sm">看原题 →</a>
+              <div class="chip-list">
+                <span class="badge badge-rf">大题 2 · 第 4 章功放 (12分)</span>
+                <span class="badge badge-amber">🆕 今年新考法·无原题</span>
+              </div>
+              <a href="#/big-problems?topic=bp-ch4" class="btn btn-sm">看同考法例题 →</a>
             </div>
             <ol class="p50-mini-list" style="margin-bottom:0;">
               <li>算 $\\alpha_0 = I_{C0}/I_{cM}$，在试卷摘录表反查 $\\theta_c$ 并读取 $\\alpha_1$；</li>
@@ -284,8 +290,11 @@
           </div>
           <div class="card" style="margin:0;background:var(--bg-elevated);padding:12px 13px;">
             <div class="card-head" style="margin-bottom:6px;">
-              <span class="badge badge-rf">大题 3 · 第 6 章包络检波 (12分)</span>
-              <a href="#/big-problems?topic=bp-ch6" class="btn btn-sm">看原题 →</a>
+              <div class="chip-list">
+                <span class="badge badge-rf">大题 3 · 第 6 章包络检波 (12分)</span>
+                <span class="badge badge-cyan">🎯 固定4问换数·无原题</span>
+              </div>
+              <a href="#/big-problems?topic=bp-ch6" class="btn btn-sm">看同考法例题 →</a>
             </div>
             <ol class="p50-mini-list" style="margin-bottom:0;">
               <li><strong>前 2 问纯送分</strong>：$f_c=\\frac{\\omega_c}{2\\pi},\\; F=\\frac{\\Omega}{2\\pi}$；$m_a=\\frac{U_{m\\max}-U_{m\\min}}{U_{m\\max}+U_{m\\min}}$（不用开方直接拿分）；</li>

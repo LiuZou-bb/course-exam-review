@@ -57,7 +57,7 @@
         {
           "id": "BP-CH2-EX1",
           "isTextbookOriginal": true,
-          "originBadge": "📘 教材原题：P47 习题 2-3",
+          "originBadge": "📘 教材原题：P47 习题 2-3（考场同考法换数+画图）",
           "tag": "教材 P47 习题 2-3 原题",
           "title": "已知 $f_0, L, Q_0$ 与并联电阻 $R$ 求 $C, R_p, Q_L, B_{0.7}$",
           "problem": "已知 LCR 并联谐振回路，谐振频率 $f_0 = 10\\text{ MHz}$。电感 $L$ 在 $f = 10\\text{ MHz}$ 时测得 $L = 3\\;\\mu\\text{H}$，$Q_0 = 100$，外接并联电阻 $R = 10\\text{ k}\\Omega$。试求回路谐振时的电容 $C$、有载谐振电阻 $R_p$、有载品质因数 $Q_L$ 及通频带 $B_{0.7}$。",
@@ -243,7 +243,7 @@
         {
           "id": "BP-CH4-EX2",
           "isTextbookOriginal": true,
-          "originBadge": "📘 教材原题：P144 习题 4-5",
+          "originBadge": "📘 教材原题关联：P144 习题 4-5（旧正向查表法）",
           "tag": "教材 P144 习题 4-5（1/2 口径反证铁例）",
           "title": "已知 $\\theta_c = 90^\\circ, I_{C0}, R_p, V_{CC}$ 反向求 $I_{cM}$ 及功率效率",
           "problem": "（教材 P144 习题 4-5 关联）某高频功放工作在临界状态，已知 $V_{CC} = 30\\text{ V}$，$R_p = 200\\;\\Omega$，$I_{C0} = 90\\text{ mA}$，导通角 $\\theta_c = 90^\\circ$。求 $I_{cM}, I_{c1m}, P_o, P_=, \\eta_c$，并验证若漏乘 $1/2$ 会出现何种荒谬结果。",
@@ -317,8 +317,8 @@
       "examples": [
         {
           "id": "BP-CH6-EX1",
-          "isTextbookOriginal": true,
-          "originBadge": "📘 教材原式母题：P185 + P209–212",
+          "isTextbookOriginal": false,
+          "originBadge": "🎯 同考法自编母题（串考教材 P185 + P209–212 四式）",
           "tag": "标准母题（表达式型 + 立方根自检）",
           "title": "给定 AM 表达式与 $R=10\\text{ k}\\Omega, r_d=100\\;\\Omega$ 求 $f_c, F, m_a, \\theta, K_d, u_o(t)$",
           "problem": "某二极管大信号包络检波器（忽略死区电压 $U_{BZ}=0$），二极管导通电阻 $r_d = 100\\;\\Omega$，负载电阻 $R = 10\\text{ k}\\Omega$。输入普通调幅波 $u_i(t) = 10(1 + 0.5\\cos 2\\pi\\times 10^3 t)\\cos(2\\pi\\times 10^6 t)\\;\\text{(V)}$。试求：(1) 载频 $f_c$、调制频率 $F$、包络最值与调幅指数 $m_a$；(2) 导通角 $\\theta$ 与电压传输系数 $K_d$；(3) 检波输出电压 $u_o(t)$（含直流分量与低频音频振幅）。",
@@ -553,8 +553,8 @@
       "examples": [
         {
           "id": "BP-CH7-EX1",
-          "isTextbookOriginal": true,
-          "originBadge": "📘 教材+PPT 原文必背母题（Slide 109–115）",
+          "isTextbookOriginal": false,
+          "originBadge": "📋 正文/PPT 考点拆解模板（P280–282 & Slide 109–115）",
           "tag": "综合分析必背母题（PPT Slide 109–115）",
           "title": "比例鉴频器特点、三处电路改动、信号形态变换链路与三态规律问答",
           "problem": "结合互感耦合相位鉴频器与比例鉴频器电路结构，回答：(1) 比例鉴频器相比相位鉴频器有哪些两大显著特点？电路上作了哪三处改动？(2) 写出调频信号经过比例鉴频器的逐级信号形态变换链路；(3) 说明 $f=f_c, f>f_c, f<f_c$ 三种情况下 $|\\dot{U}_{D1}|, |\\dot{U}_{D2}|$ 与输出 $u_o$ 的极性关系。",
