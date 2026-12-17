@@ -427,23 +427,23 @@
           "steps": [
             {
               "step": 1,
-              "hint": "对照标准式提取 $f_c, F, U_{cm}, m_a$ 并核验包络最值",
-              "derivation": "$$f_c = \\frac{2\\pi\\times 10^6}{2\\pi} = 1\\text{ MHz},\\quad F = \\frac{2\\pi\\times 10^3}{2\\pi} = 1\\text{ kHz},\\quad U_{cm} = 10\\text{ V},\\quad m_a = 0.5$$ $$U_{m\\max} = 10(1+0.5)=15\\text{ V},\\quad U_{m\\min}=10(1-0.5)=5\\text{ V},\\quad m_a = \\frac{15-5}{15+5}=0.5 \\le 1$$"
+              "hint": "对照教材 P185 式(6.1.4) 标准式 $u_i(t) = U_{cm}(1+m_a\\cos\\Omega t)\\cos\\omega_c t$ 求 $f_c, F, U_{m\\max}, U_{m\\min}, m_a$",
+              "derivation": "$$u_i(t) = U_{cm}(1+m_a\\cos\\Omega t)\\cos\\omega_c t \\implies U_{cm}=10\\text{ V},\\; \\omega_c=2\\pi\\times 10^6\\text{ rad/s},\\; \\Omega=2\\pi\\times 10^3\\text{ rad/s}$$ $$f_c = \\frac{\\omega_c}{2\\pi} = \\frac{2\\pi\\times 10^6}{2\\pi} = 1\\text{ MHz},\\quad F = \\frac{\\Omega}{2\\pi} = \\frac{2\\pi\\times 10^3}{2\\pi} = 1\\text{ kHz}$$ $$U_{m\\max} = U_{cm}(1+m_a) = 10\\times(1+0.5) = 15\\text{ V},\\quad U_{m\\min} = U_{cm}(1-m_a) = 10\\times(1-0.5) = 5\\text{ V}$$ $$m_a = \\frac{U_{m\\max}-U_{m\\min}}{U_{m\\max}+U_{m\\min}} = \\frac{15-5}{15+5} = 0.50 \\le 1\\;(\\text{无过调幅})$$"
             },
             {
               "step": 2,
-              "hint": "计算被开方数 $3\\pi r_d / R$，对照立方根参考选项自检得 $\\theta$（弧度）",
-              "derivation": "$$\\frac{3\\pi r_d}{R} = \\frac{3\\times 3.1416\\times 100}{10000} \\approx 0.09425 \\implies \\theta \\approx \\sqrt[3]{0.09425} \\approx 0.4551\\text{ rad}\\;(26.07^\\circ < 30^\\circ)$$"
+              "hint": "按口径 K3（$U_{BZ}=0$，教材 P211 式 6.5.16）列导通角公式 $\\theta \\approx \\sqrt[3]{\\frac{3\\pi r_d}{R}}$ 并对照立方根选项自检",
+              "derivation": "$$\\theta \\approx \\sqrt[3]{\\frac{3\\pi r_d}{R}} = \\sqrt[3]{\\frac{3\\times 3.1416\\times 100}{10000}} = \\sqrt[3]{0.09425} \\approx 0.4551\\text{ rad}\\;(26.07^\\circ < 30^\\circ)$$"
             },
             {
               "step": 3,
-              "hint": "由 $K_d = \\cos\\theta$（注意用弧度/对应角度！）求电压传输系数",
-              "derivation": "$$K_d = \\cos(0.4551\\text{ rad}) = \\cos(26.07^\\circ) \\approx 0.898\\;(\\text{与精确超越方程解 }0.9035\\text{ 偏差}<1\\%)$$"
+              "hint": "按教材 P212 式(6.5.19) 列公式 $K_d = \\cos\\theta$（注意弧度与角度制统一！）",
+              "derivation": "$$K_d = \\cos\\theta = \\cos(0.4551\\text{ rad}) = \\cos(26.07^\\circ) \\approx 0.8982$$"
             },
             {
               "step": 4,
-              "hint": "代入 $u_o(t) = K_d U_{cm}(1+m_a\\cos\\Omega t)$ 写出输出表达式",
-              "derivation": "$$u_o(t) = 0.898\\times 10(1 + 0.5\\cos 2\\pi\\times 10^3 t) = 8.98 + 4.49\\cos(2\\pi\\times 10^3 t)\\;\\text{(V)}$$"
+              "hint": "按教材 P212 式(6.5.18) 列输出电压公式 $u_o(t) = K_d U_{cm}(1+m_a\\cos\\Omega t)$ 及直流、音频分量公式",
+              "derivation": "$$u_o(t) = K_d U_{cm}(1+m_a\\cos\\Omega t) = 0.8982\\times 10(1 + 0.5\\cos 2\\pi\\times 10^3 t) \\approx 8.98 + 4.49\\cos(2\\pi\\times 10^3 t)\\;\\text{(V)}$$ $$U_{o0} = K_d U_{cm} = 0.8982\\times 10 \\approx 8.98\\text{ V},\\quad U_{\\Omega o m} = K_d m_a U_{cm} = 0.8982\\times 0.5\\times 10 \\approx 4.49\\text{ V}$$"
             }
           ],
           "finalAnswer": "$f_c=1\\text{ MHz},\\; F=1\\text{ kHz},\\; m_a=0.5,\\; \\theta\\approx 0.4551\\text{ rad} (26.07^\\circ),\\; K_d\\approx 0.8982,\\; u_o(t)\\approx 8.98(1+0.5\\cos 2\\pi\\times 10^3 t)\\text{ V}$（直流 $8.98\\text{ V}$，低频振幅 $4.49\\text{ V}$）",
@@ -498,21 +498,21 @@
           "steps": [
             {
               "step": 1,
-              "hint": "由包络最值公式反推 $U_{cm}$ 与 $m_a$",
-              "derivation": "$$U_{cm} = \\frac{U_{m\\max}+U_{m\\min}}{2} = \\frac{16+4}{2} = 10\\text{ V},\\quad m_a = \\frac{16-4}{16+4} = 0.60 \\le 1$$"
+              "hint": "列包络最值公式 $U_{cm} = \\frac{U_{m\\max}+U_{m\\min}}{2}$ 与 $m_a = \\frac{U_{m\\max}-U_{m\\min}}{U_{m\\max}+U_{m\\min}}$ 求载波峰值与调幅指数",
+              "derivation": "$$U_{cm} = \\frac{U_{m\\max}+U_{m\\min}}{2} = \\frac{16+4}{2} = 10\\text{ V}$$ $$m_a = \\frac{U_{m\\max}-U_{m\\min}}{U_{m\\max}+U_{m\\min}} = \\frac{16-4}{16+4} = 0.60 \\le 1$$"
             },
             {
               "step": 2,
-              "hint": "手算 $3\\pi r_d / R$ 并匹配立方根自检选项求 $\\theta$ 与 $K_d$",
-              "derivation": "$$\\frac{3\\pi r_d}{R} = \\frac{3\\times 3.1416\\times 100}{20000} \\approx 0.04712 \\implies \\theta \\approx \\sqrt[3]{0.04712} \\approx 0.3612\\text{ rad}\\;(20.70^\\circ)$$ $$K_d = \\cos(0.3612\\text{ rad}) \\approx 0.9355\\;(\\text{精确值 }0.93547)$$"
+              "hint": "按口径 K3 列公式 $\\theta \\approx \\sqrt[3]{\\frac{3\\pi r_d}{R}}$ 与 $K_d = \\cos\\theta$，并匹配立方根选项自检",
+              "derivation": "$$\\theta \\approx \\sqrt[3]{\\frac{3\\pi r_d}{R}} = \\sqrt[3]{\\frac{3\\times 3.1416\\times 100}{20000}} = \\sqrt[3]{0.04712} \\approx 0.3612\\text{ rad}\\;(20.70^\\circ < 30^\\circ)$$ $$K_d = \\cos\\theta = \\cos(0.3612\\text{ rad}) = \\cos(20.70^\\circ) \\approx 0.9355$$"
             },
             {
               "step": 3,
-              "hint": "计算直流输出与低频音频振幅（对比发现 $R$ 增大一倍后 $\\theta$ 更小、$K_d$ 更接近 1）",
-              "derivation": "$$U_{o0} = K_d U_{cm} = 0.93547\\times 10 \\approx 9.35\\text{ V},\\quad U_{\\Omega o m} = K_d m_a U_{cm} = 0.93547\\times 0.6\\times 10 \\approx 5.61\\text{ V}$$ $$u_o(t) \\approx 9.35 + 5.61\\cos(4\\pi\\times 10^3 t)\\;\\text{(V)}$$"
+              "hint": "列公式 $U_{o0}=K_d U_{cm}$、$U_{\\Omega o m}=K_d m_a U_{cm}$、$\\Omega=2\\pi F$ 与 $u_o(t)=K_d U_{cm}(1+m_a\\cos\\Omega t)$ 得出结果",
+              "derivation": "$$U_{o0} = K_d U_{cm} = 0.9355\\times 10 = 9.355 \\approx 9.36\\text{ V},\\quad U_{\\Omega o m} = K_d m_a U_{cm} = 0.9355\\times 0.60\\times 10 = 5.613 \\approx 5.61\\text{ V}$$ $$\\Omega = 2\\pi F = 2\\pi\\times 2\\times 10^3 = 4\\pi\\times 10^3\\text{ rad/s}$$ $$u_o(t) = K_d U_{cm}(1+m_a\\cos\\Omega t) = U_{o0} + U_{\\Omega o m}\\cos\\Omega t \\approx 9.36 + 5.61\\cos(4\\pi\\times 10^3 t)\\;\\text{(V)}$$"
             }
           ],
-          "finalAnswer": "$U_{cm}=10\\text{ V},\\; m_a=0.60,\\; \\theta\\approx 0.3612\\text{ rad} (20.70^\\circ),\\; K_d\\approx 0.9355,\\; U_{o0}\\approx 9.35\\text{ V},\\; U_{\\Omega o m}\\approx 5.61\\text{ V}$",
+          "finalAnswer": "$U_{cm}=10\\text{ V},\\; m_a=0.60,\\; \\theta\\approx 0.3612\\text{ rad} (20.70^\\circ),\\; K_d\\approx 0.9355,\\; U_{o0}\\approx 9.36\\text{ V},\\; U_{\\Omega o m}\\approx 5.61\\text{ V}$",
           "scoringPoints": [
             "正确反推 $U_{cm}=10\\text{ V}$ 与 $m_a=0.6$（3分）",
             "算对 $3\\pi r_d/R=0.04712$ 并匹配 $\\theta\\approx 0.361\\text{ rad}$（4分）",
